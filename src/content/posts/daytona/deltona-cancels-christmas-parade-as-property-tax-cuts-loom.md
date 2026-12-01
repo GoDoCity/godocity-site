@@ -1,6 +1,6 @@
 ---
 title: "Christmas Spirit Wins: Deltona's Holiday Parade Is Back On Thanks to Community Support!"
-pubDate: 2026-11-23
+pubDate: 2026-12-01
 author: Charles King
 category: City
 subtopic: Holiday
