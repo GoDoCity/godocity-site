@@ -4,7 +4,7 @@ pubDate: 2026-11-23
 author: Charles King
 category: City
 subtopic: Holiday
-sponsorTier: Featured
+sponsorTier: ''
 tags:
   - Deltona, Volusia County, Amendment 3, Property Taxes, Christmas Parade, Local Government, City Budget
 description: Deltona has canceled its Dec. 12 Christmas parade, citing projected revenue losses from Amendment 3. City officials warn that more community events and services could face cuts.
