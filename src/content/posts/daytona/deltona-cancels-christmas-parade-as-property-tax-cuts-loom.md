@@ -1,56 +1,95 @@
 ---
-title: Deltona Cancels Christmas Parade as Property Tax Cuts Loom
+title: "Christmas Spirit Wins: Deltona's Holiday Parade Is Back On Thanks to Community Support!"
 pubDate: 2026-11-23
 author: Charles King
 category: City
 subtopic: Holiday
-sponsorTier: ''
+sponsorTier: Featured
 tags:
-  - Deltona, Volusia County, Amendment 3, Property Taxes, Christmas Parade, Local Government, City Budget
-description: Deltona has canceled its Dec. 12 Christmas parade, citing projected revenue losses from Amendment 3. City officials warn that more community events and services could face cuts.
+  - Deltona
+  - Christmas
+  - Holiday Parade
+  - Christmas 2026
+  - Family Fun
+  - Holiday Events
+  - Community Spirit
+  - West Volusia
+  - Volusia County
+  - Good News
+description: Christmas magic returns to Deltona! Thanks to an outpouring of community support, the annual Holiday Parade is back on for December 12, bringing families together for an evening of festive lights, music and holiday cheer.
 thumbnail: ''
-heroImage: /images/Deltona Xmas canceled.jpg
+heroImage: /images/Delton xmas parade.jpg
 city: daytona
-featured: false
+featured: true
 showTableOfContents: false
 ---
 
-Deltona residents hoping to celebrate the holidays at the city's annual Christmas parade will have to make other plans.
+Sometimes the best Christmas stories aren't found in holiday movies — they happen right here in our own community.
 
-The city has canceled its Dec. 12 parade, citing anticipated revenue losses following the passage of Florida's Amendment 3 earlier this month.
+Just when it seemed that one of Deltona's cherished holiday traditions would be missing from this year's celebrations, the community came together to make sure the Christmas spirit would shine brightly once again.
 
-City Manager Doc Dougherty announced the decision Saturday, warning that the financial impact could extend well beyond the holiday season. Nearly all city-sponsored events are effectively canceled, he said, with the exception of two 5K races that pay for themselves.
+**Deltona's 2026 Holiday Parade is officially back on!**
 
-The announcement came just six days before the parade's registration deadline, leaving prospective participants and families with an unexpected change in holiday plans.
+Families can once again circle Saturday, December 12, on their calendars and look forward to an evening filled with festive lights, holiday music, smiling faces and Christmas cheer.
 
-### Deltona Facing Millions in Budget Cuts
+## A Community That Came Together
 
-Dougherty estimates the city will need to cut approximately $12 million from its budget in 2027, followed by another $5 million in 2028. By 2030, the cumulative reductions could exceed $23 million.
+The annual parade was initially canceled in November as the City of Deltona faced anticipated budget challenges following the passage of Florida's Amendment 3.
 
-Deltona faces a particular challenge because much of its tax base comes from residential properties rather than commercial development. With fewer businesses contributing property tax revenue, changes to residential property taxes could have an outsized effect on the city's finances.
+But what happened next was a wonderful reminder of the power of community.
 
-Amendment 3 passed statewide on Nov. 3 with 61.98% of the vote.
+Local organizations stepped forward, offering their time, volunteers and resources to help preserve the holiday tradition while reducing the financial burden on the city.
 
-While the measure received broad voter support, local governments are now assessing what the resulting revenue reductions could mean for their budgets.
+On November 23, Deltona City Manager Doc Dougherty announced that the parade would move forward after all.
 
-### Could Other Volusia County Cities Be Next?
+The city's financial challenges haven't disappeared, but the willingness of community organizations to lend a helping hand has made it possible for families to continue enjoying this special holiday tradition.
 
-Deltona's decision raises questions for other communities across Volusia County.
+In a season centered around generosity and giving, it's hard to imagine a more fitting example of the Christmas spirit.
 
-Daytona Beach, Ormond Beach, Port Orange, DeLand and neighboring municipalities all depend on property taxes to help fund local operations, although their revenue sources and financial circumstances vary.
+## Sounds of the Season
 
-Whether those cities will face similar cuts to community events or public services remains unclear.
+This year's parade theme, **Sounds of the Season**, celebrates the music and joyful atmosphere that make the holidays so special.
 
-For Deltona, the cancellation of the Christmas parade is an immediate consequence of the city's anticipated financial challenges. But the larger concern is what other programs and services could be affected in the coming years.
+It's an opportunity for families, friends and neighbors to gather along Deltona Boulevard, enjoy the festivities and create memories that will last well beyond the holiday season.
 
-### What Happens Now?
+For children, it's the excitement of colorful floats and Christmas lights. For parents and grandparents, it's another opportunity to share a holiday tradition with the next generation.
 
-Questions remain about which additional events will be eliminated and whether community organizations might be able to take over some of the city's traditional celebrations.
+And for Deltona, it's a celebration of what can happen when a community comes together.
 
-It is also unclear how the cancellation will affect groups that have already made preparations to participate in the parade.
+## 2026 Deltona Holiday Parade Details
 
-For families who attend the event each year, the cancellation means losing a familiar holiday tradition. For city officials, it may be the beginning of a much more difficult conversation about what Deltona can afford.
+**Date:** Saturday, December 12, 2026
 
-**GoDoDaytona will continue following how Amendment 3 affects local budgets and community services throughout Volusia County.**
+**Time:** 6:00 p.m.
 
-_Source: News Daytona Beach (WNDB). Budget projections attributed to Deltona City Manager Doc Dougherty._
+**Theme:** Sounds of the Season
+
+**Location:** Deltona Boulevard
+
+**Starting Location:** Deltona Plaza, 1200 Deltona Boulevard, Deltona, FL 32725
+
+**Admission:** Free for spectators
+
+Families are encouraged to arrive early, bring folding chairs and enjoy the festive atmosphere.
+
+Be sure to check the city's official website for any updated parade information, traffic restrictions or road closures before heading out.
+
+[Official City of Deltona Holiday Parade Information](https://www.deltonafl.gov/715/Holiday-Parade)
+
+## More Than Just a Parade
+
+Community events like this are about much more than decorated floats, holiday songs and Christmas lights.
+
+They're about bringing people together. They're about neighbors helping neighbors, local organizations giving back and families creating traditions that become part of their lives.
+
+This year's Deltona Holiday Parade carries an especially meaningful message: even when circumstances are challenging, a community working together can accomplish something wonderful.
+
+At **goDoDaytona**, we celebrate the individuals, volunteers and organizations who contribute their time and energy to making Volusia County such a special place to live, work and visit.
+
+So grab your Christmas hats, gather your family, invite your friends and head to Deltona on December 12.
+
+**The lights will shine, the music will play, and the Christmas spirit will once again fill the streets of Deltona.**
+
+Thank you to everyone who helped make it possible.
+
+Merry Christmas, Deltona!
