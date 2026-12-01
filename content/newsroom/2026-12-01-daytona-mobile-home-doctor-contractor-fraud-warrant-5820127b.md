@@ -1,42 +1,43 @@
 ---
-kind: "candidate"
+kind: candidate
 title: "'Mobile Home Doctor' contractor fraud warrant"
-date: "2026-12-01"
-city: "daytona"
-rank: 4
-story_score: 58
-engagement_score: 55
-effective_score: 57
-geo_score: 70
-band: "marginal"
-tone: "negative"
+date: 2026-12-01
+city: daytona
+community: DeBary
+effective_score: 70
+story_score: 70
+engagement_score: 70
+tone: negative
 routine_admin: false
-community: "DeBary"
-location: "DeBary"
-category: "Public Safety"
+geo_score: 70
+rank: 4
+band: marginal
+location: DeBary
+category: Public Safety
 possible_headline: "'Mobile Home Doctor' Wanted for Defrauding DeBary Homeowners"
-newsletter_angle: "A cautionary consumer-protection story with a catchy villain nickname — useful warning for homeowners hiring contractors, especially older residents."
-suggested_angle: "Frame as a consumer-protection alert: how to vet contractors and report fraud, tied to the Mobile Home Doctor warrant."
-source_quality: "Regional Media"
-new_or_update: "NEW"
+newsletter_angle: A cautionary consumer-protection story with a catchy villain nickname — useful warning for homeowners hiring contractors, especially older residents.
+suggested_angle: 'Frame as a consumer-protection alert: how to vet contractors and report fraud, tied to the Mobile Home Doctor warrant.'
+source_quality: Regional Media
+new_or_update: NEW
 original_reporting: false
-primary_source_name: "WESH 2 News"
-primary_source_url: "https://www.wesh.com/article/mobile-home-doctor-wanted-for-contractor-fraud-volusia-deputies-say/74570691"
-date_first_reported: "2026-12-01T02:36:00+00:00"
-image: "https://kubrick.htvapps.com/htv-prod/images/a50926f3-fcd4-458e-95ee-8f8271185195.jpg"
+original_reporting_note: ''
+primary_source_name: WESH 2 News
+primary_source_url: https://www.wesh.com/article/mobile-home-doctor-wanted-for-contractor-fraud-volusia-deputies-say/74570691
+date_first_reported: 2026-12-01T02:36:00+00:00
+image: https://kubrick.htvapps.com/htv-prod/images/a50926f3-fcd4-458e-95ee-8f8271185195.jpg
 key_facts:
-  - "Arrest warrant issued for Eric Ledezma, 48, 'Mobile Home Doctor'"
-  - "Seven residents of King's Lake mobile home park filed reports"
-  - "Company is Mobile Home Doctor LLC"
-  - "Charges include grand theft from persons 65+"
-  - "Ledezma remains at large as of Monday night"
+  - Arrest warrant issued for Eric Ledezma, 48, 'Mobile Home Doctor'
+  - Seven residents of King's Lake mobile home park filed reports
+  - Company is Mobile Home Doctor LLC
+  - Charges include grand theft from persons 65+
+  - Ledezma remains at large as of Monday night
 checklist:
-  - "Current status of the search/arrest"
-  - "Total dollar amount allegedly taken"
-  - "Whether more victims have come forward"
-  - "Any response from Ledezma or his company"
-  - "Exact number and nature of charges"
-article_id: "5820127b-af4c-4d74-a396-68958d82c357"
+  - Current status of the search/arrest
+  - Total dollar amount allegedly taken
+  - Whether more victims have come forward
+  - Any response from Ledezma or his company
+  - Exact number and nature of charges
+article_id: 5820127b-af4c-4d74-a396-68958d82c357
 ---
 
 ## Why it matters
