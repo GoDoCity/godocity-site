@@ -56,7 +56,7 @@ const PERKS = [
               <button class="sbBtn" id="sbBtn" type="submit">Sign up free</button>
             </div>
             <div class="sbHp" aria-hidden="true">
-              <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+              <label>Leave this empty <input type="text" name="nl_hp" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore /></label>
             </div>
             <p class="sbMsg" id="sbMsg" role="status" aria-live="polite"></p>
             <p class="sbFine">100% free. Unsubscribe anytime from any issue. See our <a href="/daytona/legal/privacy-policy/">privacy policy</a>.</p>
@@ -99,6 +99,7 @@ const PERKS = [
     var ERRORS = {
       invalid: "That doesn't look like a valid email address.",
       rejected: "We couldn't add that address. Please check it and try again.",
+      unsubscribed: "That address unsubscribed earlier, so we can't re-add it automatically. Email daytona@godocity.com and we'll restore it.",
       not_configured: "Sign-ups are briefly unavailable. Please try again soon.",
       error: "Something went wrong on our end. Please try again.",
     };
@@ -132,7 +133,7 @@ const PERKS = [
       fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email, website: form.website.value, source: "subscribe-page" }),
+        body: JSON.stringify({ email: email, nl_hp: form.nl_hp.value, source: "subscribe-page" }),
       })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (d) {

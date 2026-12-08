@@ -1,15 +1,19 @@
 /**
  * functions/api/subscribe.js — newsletter sign-up.
  *
- * POST /api/subscribe   (JSON {email, source?, website?} or form-urlencoded)
- *   → 200 {ok:true, status:"created"|"existing"}
- *   → 400 {ok:false, error}  invalid / refused address
+ * POST /api/subscribe   (JSON {email, source?, nl_hp?} or form-urlencoded)
+ *   → 200 {ok:true, status:"created"|"existing"}  only when MailerLite reports
+ *                                                  the subscriber active
+ *   → 400 {ok:false, error}  invalid / refused / previously unsubscribed
  *   → 503 {ok:false, error}  MAILERLITE_API_KEY not bound in Pages env
  *   → 502 {ok:false, error}  MailerLite failed
  *
  * GET never subscribes: link scanners and prefetchers follow URLs, so the
  * /daytona/subscribe/?email= page POSTs here from its script instead.
- * `website` is a honeypot field — filled in = bot, silently accepted.
+ * `nl_hp` is a honeypot field — filled in = bot, silently accepted. It used to
+ * be named `website`, which browser autofill can fill for real people, who
+ * then saw a success screen without being subscribed. The legacy name is no
+ * longer read.
  */
 import { subscribeToNewsletter } from "../_lib/mailerlite.js";
 
@@ -33,7 +37,10 @@ export async function onRequestPost({ request, env }) {
     return Response.redirect(url.toString(), 303);
   };
 
-  if (data.website) return back("created") || json({ ok: true, status: "created" }); // honeypot
+  if (data.nl_hp) { // honeypot
+    console.warn("[subscribe] honeypot tripped; not subscribing");
+    return back("created") || json({ ok: true, status: "created" });
+  }
 
   const result = await subscribeToNewsletter(env, data.email, {
     ip: request.headers.get("cf-connecting-ip") || undefined,
@@ -45,6 +52,8 @@ export async function onRequestPost({ request, env }) {
   switch (result.reason) {
     case "invalid":
       return json({ ok: false, error: "That doesn't look like a valid email address." }, 400);
+    case "unsubscribed":
+      return json({ ok: false, error: "That address unsubscribed earlier, so we can't re-add it automatically. Email daytona@godocity.com and we'll restore it." }, 400);
     case "rejected":
       return json({ ok: false, error: "We couldn't add that address. Please check it and try again." }, 400);
     case "not_configured":

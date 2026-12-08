@@ -26,8 +26,10 @@ export function normalizeEmail(raw) {
 /**
  * Upsert `email` into the newsletter group.
  * Returns { ok: true, status: "created" | "existing" } or
- *         { ok: false, reason: "not_configured" | "invalid" | "rejected" | "error", detail? }.
- * Never throws.
+ *         { ok: false, reason: "not_configured" | "invalid" | "unsubscribed" | "rejected" | "error", detail? }.
+ * ok:true means MailerLite reports the subscriber as active in the group: a
+ * 2xx alone is not trusted, because an upsert of an unsubscribed/bounced
+ * address can answer 200 while leaving it off the list. Never throws.
  */
 export async function subscribeToNewsletter(env, rawEmail, { ip, source } = {}) {
   const email = normalizeEmail(rawEmail);
@@ -51,12 +53,25 @@ export async function subscribeToNewsletter(env, rawEmail, { ip, source } = {}) 
       },
       body: JSON.stringify(body),
     });
-    if (res.status === 201) return { ok: true, status: "created" };
-    if (res.status === 200) return { ok: true, status: "existing" };
     const text = await res.text().catch(() => "");
+    if (res.status === 200 || res.status === 201) {
+      let sub = null;
+      try { sub = JSON.parse(text)?.data ?? null; } catch {}
+      const state = sub?.status;
+      const inGroup = !Array.isArray(sub?.groups) || sub.groups.some((g) => String(g.id) === String(body.groups[0]));
+      if (state === "active" && inGroup) {
+        return { ok: true, status: res.status === 201 ? "created" : "existing" };
+      }
+      console.warn(`[mailerlite] subscribe ${res.status} but status=${state} inGroup=${inGroup} (${source ?? "unknown"})`);
+      return { ok: false, reason: state === "unsubscribed" ? "unsubscribed" : "rejected", detail: res.status };
+    }
     console.warn(`[mailerlite] subscribe ${res.status} (${source ?? "unknown"}):`, text.slice(0, 300));
-    // 422 = MailerLite refused the address (typo'd domain, role account, etc.)
-    return { ok: false, reason: res.status === 422 ? "rejected" : "error", detail: res.status };
+    // 422 = MailerLite refused the address: previously unsubscribed (it won't
+    // re-import those, by design), typo'd domain, role account, etc.
+    if (res.status === 422) {
+      return { ok: false, reason: /unsubscribed/i.test(text) ? "unsubscribed" : "rejected", detail: 422 };
+    }
+    return { ok: false, reason: "error", detail: res.status };
   } catch (err) {
     console.warn("[mailerlite] subscribe failed:", err?.message ?? err);
     return { ok: false, reason: "error" };
