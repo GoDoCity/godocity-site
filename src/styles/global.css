@@ -62,6 +62,13 @@
   /* Brand-blue link color — resolves legacy var(--link) usages (.railMore,
      card hovers, CTAs) that previously fell back to inherited black. */
   --link: var(--theme-accent, #0077be);
+
+  /* ── GoDoDaytona palette: navy / blue / coral (replaces legacy yellow) ──
+     Contrast on white: navy 13.8:1, blue 4.8:1. Coral is a fill only
+     (2.8:1 as text) — put navy text on it (5.0:1). */
+  --brand-navy:  #0a2b5e;
+  --brand-blue:  var(--theme-accent, #0077be);
+  --brand-coral: #ff6b6b;
 }
 
 /* =========================

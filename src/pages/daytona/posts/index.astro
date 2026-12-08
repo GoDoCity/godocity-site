@@ -171,7 +171,7 @@ function tagSlugFromRaw(raw) {
       font-weight: 900;
       letter-spacing: .12em;
       font-size: 12px;
-      color: rgba(255,220,80,.95);
+      color: var(--brand-blue);
       text-transform: uppercase;
     }
 
@@ -237,7 +237,7 @@ function tagSlugFromRaw(raw) {
     .postKicker {
       font-size: 10px; font-weight: 800;
       letter-spacing: .10em; text-transform: uppercase;
-      color: rgba(255,220,80,.95); margin-bottom: 5px; line-height: 1;
+      color: var(--brand-blue); margin-bottom: 5px; line-height: 1;
       pointer-events: auto;
       position: relative; z-index: 3;
     }
@@ -282,7 +282,7 @@ function tagSlugFromRaw(raw) {
       z-index: 3;
     }
 
-    /* Smaller pills + ~30% faded yellow */
+    /* Smaller pills: navy text on a light brand-blue tint (11.8:1) */
     .topicPill {
       display: inline-flex;
       align-items: center;
@@ -294,17 +294,16 @@ function tagSlugFromRaw(raw) {
       letter-spacing: .02em;
       text-decoration: none;
 
-      color: #111;
-      background: rgba(255, 220, 80, 0.65); /* faded */
-      border: 1px solid rgba(255, 220, 80, 0.65); /* faded */
-      box-shadow: 0 0 0 1px rgba(0,0,0,0.06) inset;
+      color: var(--brand-navy);
+      background: color-mix(in srgb, var(--brand-blue) 12%, #fff);
+      border: 1px solid color-mix(in srgb, var(--brand-blue) 35%, transparent);
 
       transition: transform .08s ease, filter .12s ease, opacity .12s ease;
     }
 
     .topicPill:hover {
       transform: translateY(-1px);
-      filter: brightness(1.03);
+      background: color-mix(in srgb, var(--brand-blue) 20%, #fff);
     }
 
     .topicPill:active {
@@ -341,9 +340,10 @@ function tagSlugFromRaw(raw) {
       letter-spacing: .04em;
       padding: 6px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255,220,80,.65);
-      color: rgba(255,220,80,.95);
-      background: rgba(255,220,80,.12);
+      /* Solid coral fill + navy text (5.0:1) */
+      border: 1px solid var(--brand-coral);
+      color: var(--brand-navy);
+      background: var(--brand-coral);
       white-space: nowrap;
     }
   </style>
