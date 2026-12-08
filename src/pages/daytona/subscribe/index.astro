@@ -114,6 +114,8 @@ const PERKS = [
         doneTitle.textContent = "You're already on the list";
         doneBody.textContent = "That address is already subscribed. Your next GoDoDaytona arrives at 6:15 AM on the next Monday, Wednesday or Friday.";
       }
+      input.value = "";
+      input.removeAttribute("aria-invalid");
       form.hidden = true;
       done.hidden = false;
       doneTitle.focus();
