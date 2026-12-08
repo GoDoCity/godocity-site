@@ -13,8 +13,8 @@ tags:
   - Holidays
   - Community
 description: An Ormond Beach neighborhood is bringing Christmas Vacation to life with elaborate holiday displays, hot chocolate and a little neighborhood camaraderie.
-thumbnail: /images/Hammock Lane Holiday Lights Map.png
-heroImage: /images/OB Hammock Xmas 2026.png
+thumbnail: /images/hammock-lane-holiday-lights-map.webp
+heroImage: /images/ob-hammock-xmas-2026.webp
 city: daytona
 featured: true
 showTableOfContents: false
