@@ -245,11 +245,11 @@ const rest = hero ? posts.filter((p) => p.slug !== hero.slug) : posts;
   /* ── Layout tokens (scoped — not :root) ── */
   .topicLayout, .topicHeader, .topicMain, .pageWrap {
     --card-radius: 18px;
-    --card-border: rgba(255,255,255,.10);
+    --card-border: var(--card-line);
     --card-border-hover: color-mix(in srgb, var(--brand-blue) 35%, transparent);
-    --card-bg: rgba(255,255,255,.035);
-    --card-bg-hover: rgba(255,255,255,.05);
-    --shadow-soft: 0 10px 30px rgba(0,0,0,.24);
+    --card-bg: var(--card-surface);
+    --card-bg-hover: var(--card-surface-hover);
+    --shadow-soft: 0 10px 30px rgba(10,43,94,.10);
     --lift: translateY(-2px);
     --ease: 160ms ease;
   }
@@ -303,7 +303,7 @@ const rest = hero ? posts.filter((p) => p.slug !== hero.slug) : posts;
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand-blue) 10%, transparent), var(--shadow-soft);
   }
 
-  .heroMedia { position: relative; overflow: hidden; background: rgba(255,255,255,.02); }
+  .heroMedia { position: relative; overflow: hidden; background: var(--theme-hover, #f0f4f8); }
   .heroMedia::after {
     content: "";
     position: absolute;

@@ -25,18 +25,18 @@ const colorMap: Record<string, string> = {
   coast: "#7B61FF",
   drive: "#00E676",
   surf:  "#FF4081",
-  local: "#FFD600",
+  local: "#ff6b6b",
 };
 
 const textMap: Record<string, string> = {
   coast: "#fff",
   drive: "#000",
   surf:  "#fff",
-  local: "#000",
+  local: "#0a2b5e",
 };
 
 const topic      = topicMap[section] ?? "";
-const brandColor = colorMap[section] ?? "#ffd24a";
+const brandColor = colorMap[section] ?? "#ff6b6b";
 const brandText  = textMap[section]  ?? "#fff";
 
 type RibbonItem = { label: string; href: string; id: string };
@@ -358,8 +358,8 @@ function authorSlug(name: string): string {
       background-color: #060810;
       background-size: cover;
       background-position: center;
-      border-top: 4px solid var(--brand-color, #ffd24a);
-      border-bottom: 4px solid var(--brand-color, #ffd24a);
+      border-top: 4px solid var(--brand-color, var(--brand-coral));
+      border-bottom: 4px solid var(--brand-color, var(--brand-coral));
     }
     .ghCategoryBanner--coast { background-image: url('/images/ormond-beach-beach.jpg'); }
     .ghCategoryBanner--drive { background-image: url('/images/the-loop.webp'); }
@@ -400,9 +400,9 @@ function authorSlug(name: string): string {
       -webkit-font-smoothing: antialiased;
       text-shadow:
         0 0 4px #fff,
-        0 0 14px var(--brand-color, #ffd24a),
-        0 0 32px var(--brand-color, #ffd24a),
-        0 0 60px var(--brand-color, #ffd24a);
+        0 0 14px var(--brand-color, var(--brand-coral)),
+        0 0 32px var(--brand-color, var(--brand-coral)),
+        0 0 60px var(--brand-color, var(--brand-coral));
     }
     .ghBannerCategory {
       font-family: "Montserrat", "Century Gothic", AppleGothic, Arial, sans-serif;
@@ -495,7 +495,7 @@ function authorSlug(name: string): string {
       color: var(--text);
       margin: 0 0 32px;
       padding-bottom: 14px;
-      border-bottom: 2px solid var(--brand-color, #ffd24a);
+      border-bottom: 2px solid var(--brand-color, var(--brand-coral));
     }
     .ghCatEmpty {
       font-size: 1rem;
@@ -513,7 +513,7 @@ function authorSlug(name: string): string {
     .ghExtLinks { display: flex; flex-direction: column; gap: 10px; }
     .ghExtLinkCard {
       display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px;
-      border: 1px solid var(--border); border-left: 4px solid var(--brand-color, #ffd24a);
+      border: 1px solid var(--border); border-left: 4px solid var(--brand-color, var(--brand-coral));
       border-radius: 10px; background: var(--panel); text-decoration: none;
       transition: box-shadow 160ms;
     }

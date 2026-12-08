@@ -603,7 +603,7 @@ window.addEventListener('load', function () {
 
   var summary = document.createElement("summary");
   summary.className = "gl-itoc-summary";
-  summary.innerHTML = '<svg class="gl-itoc-hamburger" aria-hidden="true" width="18" height="13" viewBox="0 0 18 13" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="18" height="2" rx="1" fill="#ffd24a"/><rect x="0" y="5.5" width="18" height="2" rx="1" fill="#ffd24a"/><rect x="0" y="11" width="18" height="2" rx="1" fill="#ffd24a"/></svg>In this guide <span class="gl-itoc-chevron" aria-hidden="true">&#8250;</span>';
+  summary.innerHTML = '<svg class="gl-itoc-hamburger" aria-hidden="true" width="18" height="13" viewBox="0 0 18 13" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="18" height="2" rx="1" fill="#0077be"/><rect x="0" y="5.5" width="18" height="2" rx="1" fill="#0077be"/><rect x="0" y="11" width="18" height="2" rx="1" fill="#0077be"/></svg>In this guide <span class="gl-itoc-chevron" aria-hidden="true">&#8250;</span>';
   details.appendChild(summary);
 
   var list = document.createElement("ul");
@@ -911,7 +911,7 @@ window.addEventListener('load', function () {
   /* ════ INLINE TABLE OF CONTENTS (injected by JS before first h2) ════ */
   :global(.gl-itoc) {
     background-color: transparent !important;
-    border: 2px solid #ffd24a !important;
+    border: 2px solid var(--brand-blue) !important;
     border-radius: 12px;
     padding: 14px 20px 14px !important;
     margin-bottom: 32px;
@@ -1182,7 +1182,7 @@ window.addEventListener('load', function () {
   /* ════ VOTING BANNER ════════════════════════════════════════════════════
      Rendered between the hero section and the main content grid.
      Three visual states driven by votingStatus:
-       "open"      → bold yellow CTA
+       "open"      → bold brand-blue CTA
        "tallying"  → muted gray holding state
        "published" → celebration state with results link
   ══════════════════════════════════════════════════════════════════════ */
@@ -1193,7 +1193,7 @@ window.addEventListener('load', function () {
     margin-bottom: 28px;
     border: 2px solid var(--brand1);
   }
-  .vBanner--open      { background: rgba(249,217,0,.08);  border-color: var(--brand1); }
+  .vBanner--open      { background: color-mix(in srgb, var(--brand-blue) 8%, transparent);  border-color: var(--brand1); }
   .vBanner--tallying  { background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.15); }
   .vBanner--published { background: rgba(0,200,120,.07);  border-color: #00c878; }
 

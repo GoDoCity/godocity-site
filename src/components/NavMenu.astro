@@ -41,7 +41,7 @@ const guideItems = [
   { label: "COAST",      emoji: "🌊", href: `${cityBase}/guides/coast/`, key: "coast",      color: "#bf94ff" },
   { label: "DRIVE",      emoji: "🚗", href: `${cityBase}/guides/drive/`, key: "drive",      color: "#00ff9d" },
   { label: "SURF",       emoji: "🏄", href: `${cityBase}/guides/surf/`,  key: "surf",       color: "#ff6ad5" },
-  { label: "LOCAL",      emoji: "⭐", href: `${cityBase}/guides/local/`, key: "local",      color: "#ffef78" },
+  { label: "LOCAL",      emoji: "⭐", href: `${cityBase}/guides/local/`, key: "local",      color: "#ff6b6b" },
 ];
 
 const diyItems = [
@@ -409,6 +409,8 @@ const pills = [
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--guide-color) 35%, transparent);
   }
   .guideIcon { font-size: 18px; flex-shrink: 0; }
+  /* LOCAL = coral; coral text is 2.8:1 on white, so its hover label goes navy */
+  .guideDropItem[data-guide="local"]:hover { color: var(--brand-navy); }
   .guideItemLabel {
     font-family: 'Monoton', cursive;
     font-size: 11.5px;

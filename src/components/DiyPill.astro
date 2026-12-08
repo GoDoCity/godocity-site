@@ -311,12 +311,12 @@ const topicLabel = topic
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 0 24px;
-    background: rgba(255,210,74,.12);
+    background: color-mix(in srgb, var(--brand-blue) 8%, transparent);
   }
   @media (max-width: 540px) { .materialGrid { grid-template-columns: 1fr; } }
   .materialItem {
     display: flex; align-items: flex-start; gap: 10px;
-    padding: 9px 0; border-bottom: 1px solid rgba(255,210,74,.22);
+    padding: 9px 0; border-bottom: 1px solid color-mix(in srgb, var(--brand-blue) 22%, transparent);
     font-size: 14px; color: #1a1a1a; font-weight: 600; line-height: 1.4;
   }
   .materialItem:last-child { border-bottom: none; }
@@ -332,7 +332,7 @@ const topicLabel = topic
 
   /* ── 5 — Steps ── */
   .diySteps {
-    background: rgba(255,210,74,.07);
+    background: color-mix(in srgb, var(--brand-blue) 6%, transparent);
     border: 1.5px solid var(--brand1);
     border-radius: 13px; padding: 0; overflow: hidden;
     margin-bottom: 36px;
@@ -346,7 +346,7 @@ const topicLabel = topic
   .stepList { list-style: none; margin: 0; padding: 8px 20px 4px; display: grid; gap: 0; }
   .stepItem {
     display: flex; align-items: flex-start; gap: 18px;
-    padding: 12px 0; border-bottom: 1px solid rgba(255,210,74,.2);
+    padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--brand-blue) 22%, transparent);
   }
   .stepItem:last-child { border-bottom: none; }
   .stepNum {
@@ -373,7 +373,7 @@ const topicLabel = topic
   .communityNote {
     margin: 0 0 36px; padding: 0;
     border: 1.5px solid var(--brand1); border-radius: 13px;
-    background: rgba(255,210,74,.07); overflow: hidden; display: block;
+    background: color-mix(in srgb, var(--brand-blue) 6%, transparent); overflow: hidden; display: block;
   }
   .cnLabel {
     display: flex; align-items: center; gap: 7px;

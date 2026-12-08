@@ -212,11 +212,11 @@ function articleHref(post) {
 <style>
   :root {
     --card-radius: 18px;
-    --card-border: rgba(255,255,255,.10);
+    --card-border: var(--card-line);
     --card-border-hover: rgba(0,119,190,.30);
-    --card-bg: rgba(255,255,255,.035);
-    --card-bg-hover: rgba(255,255,255,.05);
-    --shadow-soft: 0 10px 30px rgba(0,0,0,.24);
+    --card-bg: var(--card-surface);
+    --card-bg-hover: var(--card-surface-hover);
+    --shadow-soft: 0 10px 30px rgba(10,43,94,.10);
     --lift: translateY(-2px);
     --ease: 160ms ease;
   }
@@ -266,7 +266,7 @@ function articleHref(post) {
     border-color: var(--card-border-hover);
     box-shadow: 0 0 0 1px rgba(0,119,190,.08), var(--shadow-soft);
   }
-  .heroMedia { position: relative; overflow: hidden; background: rgba(255,255,255,.02); }
+  .heroMedia { position: relative; overflow: hidden; background: var(--theme-hover, #f0f4f8); }
   .heroImg { width: 100%; height: 100%; display: block; aspect-ratio: 4/3; object-fit: cover; }
   .heroBody { padding: 18px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
   .heroKicker {
@@ -296,18 +296,18 @@ function articleHref(post) {
   .stRowTitle { font-weight: 900; font-size: 17px; line-height: 1.18; letter-spacing: -0.01em; }
   .stRowDesc { margin-top: 7px; opacity: .84; font-size: 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .stRowMeta { margin-top: 9px; opacity: .58; font-size: 12.5px; }
-  .stThumbWrap { aspect-ratio: 4/3; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); }
+  .stThumbWrap { aspect-ratio: 4/3; border-radius: 14px; overflow: hidden; border: 1px solid var(--card-line); background: var(--theme-hover, #f0f4f8); }
   .stThumb { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .stRowHidden { display: none; }
   .stLoadMore {
     display: block; width: 100%; margin-top: 14px; padding: 14px;
-    border-radius: var(--card-radius); border: 1px solid rgba(255,255,255,.12);
-    background: rgba(255,255,255,.04); color: inherit;
+    border-radius: var(--card-radius); border: 1px solid var(--card-line);
+    background: var(--card-surface-hover); color: inherit;
     font-weight: 800; font-size: 14px; cursor: pointer;
     transition: background var(--ease), border-color var(--ease);
   }
-  .stLoadMore:hover { background: rgba(255,255,255,.07); border-color: rgba(0,119,190,.30); }
+  .stLoadMore:hover { background: var(--card-surface-hover); border-color: rgba(0,119,190,.30); }
 
   /* ── Coming Soon empty state ── */
   .comingSoon {

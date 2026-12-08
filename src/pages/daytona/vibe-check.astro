@@ -154,7 +154,7 @@ const vibeCheck = getVibeCheck("daytona");
     box-sizing: border-box;
     position: relative;
   }
-  /* Full-bleed yellow framing lines spanning the entire banner width */
+  /* Full-bleed brand framing lines spanning the entire banner width */
   .vibe-hero::before,
   .vibe-hero::after {
     content: "";
@@ -162,7 +162,7 @@ const vibeCheck = getVibeCheck("daytona");
     left: 0;
     width: 100%;
     height: 2px;
-    background: #FFD24A;
+    background: var(--brand-coral);
   }
   .vibe-hero::before { top: 0; }
   .vibe-hero::after  { bottom: 0; }
@@ -203,7 +203,7 @@ const vibeCheck = getVibeCheck("daytona");
   .vibe-hero__divider {
     width: 40px;
     height: 3px;
-    background: #FFD24A;
+    background: var(--brand-coral);
     margin: 20px auto 0;
     border-radius: 2px;
   }
@@ -423,7 +423,7 @@ const vibeCheck = getVibeCheck("daytona");
   }
   .vppCard:hover {
     border-color: var(--brand1);
-    box-shadow: 0 0 0 1px rgba(255, 210, 74, 0.15), 0 6px 20px rgba(0,0,0,.25);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand-blue) 15%, transparent), 0 6px 20px rgba(0,0,0,.25);
   }
   .vppLogoWrap {
     width: 100%; aspect-ratio: 16/7; overflow: hidden;
@@ -439,7 +439,7 @@ const vibeCheck = getVibeCheck("daytona");
     padding: 2px 8px; border-radius: 999px;
     font-size: 11px; font-weight: 900; letter-spacing: .08em;
     background: rgba(11, 13, 16, 0.72); color: var(--brand1);
-    border: 1px solid rgba(255, 210, 74, 0.45);
+    border: 1px solid color-mix(in srgb, var(--brand-blue) 45%, transparent);
     backdrop-filter: blur(4px);
     width: fit-content;
   }

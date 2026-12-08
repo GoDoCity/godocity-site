@@ -139,7 +139,7 @@ const mapId = `imap-${Math.random().toString(36).slice(2, 8)}`;
           popupAnchor: [0, -26],
         });
       } else {
-        /* Standard numbered yellow pin */
+        /* Standard numbered coral pin */
         pinIcon = window.L.divIcon({
           className: '',
           html: '<div class="imap-pin" aria-label="Location ' + pin.num + '">' + pin.num + '</div>',
@@ -168,7 +168,7 @@ const mapId = `imap-${Math.random().toString(36).slice(2, 8)}`;
         var lbl = pin.articleTitle ? 'Read: ' + pin.articleTitle : 'Read Guide \u2192';
         popup += '<br><a href="' + pin.articleHref + '"'
           + ' style="display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;'
-          + 'color:#000;background:#f9d900;padding:4px 10px;border-radius:6px;'
+          + 'color:#0a2b5e;background:#ff6b6b;padding:4px 10px;border-radius:6px;'
           + 'text-decoration:none;line-height:1.4;">' + lbl + '</a>';
       } else {
         /* Event map → link to Eventbrite URL if available, else anchor to list item */
@@ -176,7 +176,7 @@ const mapId = `imap-${Math.random().toString(36).slice(2, 8)}`;
         var detailTarget = pin.url ? ' target="_blank" rel="noopener noreferrer"' : '';
         popup += '<br><a href="' + detailHref + '"' + detailTarget
           + ' style="display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;'
-          + 'color:#000;background:#f9d900;padding:4px 10px;border-radius:6px;'
+          + 'color:#0a2b5e;background:#ff6b6b;padding:4px 10px;border-radius:6px;'
           + 'text-decoration:none;line-height:1.4;">View Details \u2192</a>';
       }
 
@@ -260,20 +260,20 @@ const mapId = `imap-${Math.random().toString(36).slice(2, 8)}`;
     min-height: inherit !important;
   }
 
-  /* ── Numbered yellow pin ── */
+  /* ── Numbered coral pin (navy number on coral = 5.0:1) ── */
   :global(.imap-pin) {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: #f9d900;
-    border: 2.5px solid #000;
+    background: var(--brand-coral, #ff6b6b);
+    border: 2.5px solid var(--brand-navy, #0a2b5e);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     text-align: center;
     line-height: 25px;   /* (30px height − 2 × 2.5px border) */
     font-size: 12px;
     font-weight: 900;
     font-family: Arial, Helvetica, sans-serif;
-    color: #000;
+    color: var(--brand-navy, #0a2b5e);
     transition: transform 120ms ease;
   }
 
