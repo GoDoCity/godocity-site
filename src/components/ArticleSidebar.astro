@@ -26,9 +26,9 @@ interface Props {
 
 const { city, pageType = "Content" } = Astro.props;
 
-const vipMailto    = `mailto:ads@godoevents.com?subject=${encodeURIComponent(`GoDo ${pageType} — VIP Headliner Slot`)}&body=${encodeURIComponent(`Hi GoDo Team,\n\nI'm interested in the VIP Headliner slot ($375/wk) on the GoDo ${pageType} section.\n\nPlease send availability and next steps.\n\nThanks!`)}`;
-const hiMailto     = `mailto:ads@godoevents.com?subject=${encodeURIComponent(`GoDo ${pageType} — High-Impact Listing`)}&body=${encodeURIComponent(`Hi GoDo Team,\n\nI'm interested in the High-Impact Listing slot ($225/wk) on the GoDo ${pageType} section.\n\nPlease send availability and next steps.\n\nThanks!`)}`;
-const spotMailto   = `mailto:ads@godoevents.com?subject=${encodeURIComponent(`GoDo ${pageType} — Content Spotlight`)}&body=${encodeURIComponent(`Hi GoDo Team,\n\nI'm interested in the Content Spotlight slot ($150/wk) on the GoDo ${pageType} section.\n\nPlease send availability and next steps.\n\nThanks!`)}`;
+const vipMailto    = `mailto:sales@godocity.com?subject=${encodeURIComponent(`GoDo ${pageType} — VIP Headliner Slot`)}&body=${encodeURIComponent(`Hi GoDo Team,\n\nI'm interested in the VIP Headliner slot ($375/wk) on the GoDo ${pageType} section.\n\nPlease send availability and next steps.\n\nThanks!`)}`;
+const hiMailto     = `mailto:sales@godocity.com?subject=${encodeURIComponent(`GoDo ${pageType} — High-Impact Listing`)}&body=${encodeURIComponent(`Hi GoDo Team,\n\nI'm interested in the High-Impact Listing slot ($225/wk) on the GoDo ${pageType} section.\n\nPlease send availability and next steps.\n\nThanks!`)}`;
+const spotMailto   = `mailto:sales@godocity.com?subject=${encodeURIComponent(`GoDo ${pageType} — Content Spotlight`)}&body=${encodeURIComponent(`Hi GoDo Team,\n\nI'm interested in the Content Spotlight slot ($150/wk) on the GoDo ${pageType} section.\n\nPlease send availability and next steps.\n\nThanks!`)}`;
 const cityCap      = getShortName(city); // "Daytona" not "Daytona Beach"
 const cityConfig   = getCityConfig(city);
 const vibeCheckText = cityConfig?.vibeCheckText ?? "What's happening in your city this week?";

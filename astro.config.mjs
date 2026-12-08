@@ -62,6 +62,54 @@ function generateRedirects() {
   };
 }
 
+// Email-safe JPEG twins: every dist/images/**/*.webp gets a sibling .jpg.
+// The GoDoDaytona newsletter (godoevents-site scripts/build-newsletter.ts)
+// swaps a CMS hero's .webp for this .jpg, because Outlook for Windows and
+// some older mail clients can't render WebP and show a broken image.
+// Site pages keep serving the WebP.
+function emailJpegTwins() {
+  return {
+    name: "email-jpeg-twins",
+    hooks: {
+      "astro:build:done": async ({ dir }) => {
+        let sharp;
+        try {
+          sharp = (await import("sharp")).default;
+        } catch {
+          // Never fail a deploy over this: the newsletter keeps the WebP when no twin exists.
+          console.warn("[email-jpeg-twins] sharp unavailable — no JPEG twins this build");
+          return;
+        }
+        const root = join(fileURLToPath(dir), "images");
+        if (!existsSync(root)) return;
+        const webps = [];
+        const walk = async (d) => {
+          for (const e of await readdir(d, { withFileTypes: true })) {
+            const p = join(d, e.name);
+            if (e.isDirectory()) await walk(p);
+            else if (/\.webp$/i.test(e.name)) webps.push(p);
+          }
+        };
+        await walk(root);
+        let made = 0;
+        for (const src of webps) {
+          const out = src.replace(/\.webp$/i, ".jpg");
+          if (existsSync(out)) continue; // a hand-made JPEG with that name wins
+          try {
+            await sharp(src).flatten({ background: "#ffffff" })
+              .resize({ width: 1200, withoutEnlargement: true })
+              .jpeg({ quality: 82, mozjpeg: true }).toFile(out);
+            made++;
+          } catch (err) {
+            console.warn(`[email-jpeg-twins] skipped ${src}: ${err.message}`);
+          }
+        }
+        console.log(`[email-jpeg-twins] ${made} JPEG twin(s) for ${webps.length} WebP image(s)`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: "https://godocity.com",
   trailingSlash: "always",
@@ -70,5 +118,5 @@ export default defineConfig({
       entrypoint: "astro/assets/services/noop"
     }
   },
-  integrations: [generateRedirects()],
+  integrations: [generateRedirects(), emailJpegTwins()],
 });

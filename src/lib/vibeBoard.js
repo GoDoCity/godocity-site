@@ -35,7 +35,7 @@ export const DEFAULT_VIBE_HERO = "/images/vibe-cafe-hero.webp";
  * to NOTIFY_EMAIL in functions/api/vibe-submit.js until the @godocity.com
  * mailboxes are live.
  */
-export const DEFAULT_VIBE_CONTACT = "vibe@godocity.com";
+export const DEFAULT_VIBE_CONTACT = "daytona@godocity.com";
 
 /**
  * Community posting rules, worded for one city. Shown in the submit modal

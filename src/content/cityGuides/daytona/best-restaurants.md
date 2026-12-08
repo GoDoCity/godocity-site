@@ -178,6 +178,6 @@ moreGuides:
   All content lives in the frontmatter above.
   
   If you want a free-form editorial note to appear BELOW the list items
-  (e.g. "Last updated February 2026. Send tips to tips@godocity.com"),
+  (e.g. "Last updated February 2026. Send tips to daytona@godocity.com"),
   write it here and the template will render it after spot #10.
 -->
