@@ -57,7 +57,7 @@ const hasCoords = typeof lat === "number" && typeof lon === "number";
           <span class="wxKicker">Today in {city}</span>
         </div>
         <div class="wxNow">
-          <span class="wxNowIcon" data-wx-icon aria-hidden="true">🌡️</span>
+          <span class="wxNowIcon" data-wx-icon aria-hidden="true"></span>
           <span class="wxNowTemp" data-wx-temp>--°</span>
           <div class="wxNowMeta">
             <span class="wxCond" data-wx-cond>Loading forecast…</span>
@@ -73,7 +73,7 @@ const hasCoords = typeof lat === "number" && typeof lon === "number";
         {Array.from({ length: 6 }).map(() => (
           <li class="wxHour wxHour--skeleton">
             <span class="wxHourLabel">&nbsp;</span>
-            <span class="wxHourIcon" aria-hidden="true">·</span>
+            <span class="wxHourIcon" aria-hidden="true"></span>
             <span class="wxHourTemp">--°</span>
           </li>
         ))}
@@ -84,40 +84,23 @@ const hasCoords = typeof lat === "number" && typeof lon === "number";
 )}
 
 <script>
-  // ── WMO weather code → icon + human description ──────────────────────────
+  // Icons: the newsletter forecast's line-art set, as inline SVG (src/lib/wxIcons.ts).
+  import { wxIconKey, wxIconSvg } from "../lib/wxIcons";
+
+  // ── WMO weather code → human description ─────────────────────────────────
   // https://open-meteo.com/en/docs — `weather_code` field
-  type WxMeta = { icon: string; label: string };
-  const WMO: Record<number, WxMeta> = {
-    0:  { icon: "☀️", label: "Clear" },
-    1:  { icon: "🌤️", label: "Mostly Sunny" },
-    2:  { icon: "⛅", label: "Partly Cloudy" },
-    3:  { icon: "☁️", label: "Overcast" },
-    45: { icon: "🌫️", label: "Fog" },
-    48: { icon: "🌫️", label: "Rime Fog" },
-    51: { icon: "🌦️", label: "Light Drizzle" },
-    53: { icon: "🌦️", label: "Drizzle" },
-    55: { icon: "🌦️", label: "Heavy Drizzle" },
-    56: { icon: "🌧️", label: "Freezing Drizzle" },
-    57: { icon: "🌧️", label: "Freezing Drizzle" },
-    61: { icon: "🌦️", label: "Light Rain" },
-    63: { icon: "🌧️", label: "Rain" },
-    65: { icon: "🌧️", label: "Heavy Rain" },
-    66: { icon: "🌧️", label: "Freezing Rain" },
-    67: { icon: "🌧️", label: "Freezing Rain" },
-    71: { icon: "🌨️", label: "Light Snow" },
-    73: { icon: "🌨️", label: "Snow" },
-    75: { icon: "❄️", label: "Heavy Snow" },
-    77: { icon: "🌨️", label: "Snow Grains" },
-    80: { icon: "🌦️", label: "Light Showers" },
-    81: { icon: "🌧️", label: "Showers" },
-    82: { icon: "⛈️", label: "Violent Showers" },
-    85: { icon: "🌨️", label: "Snow Showers" },
-    86: { icon: "🌨️", label: "Snow Showers" },
-    95: { icon: "⛈️", label: "Thunderstorm" },
-    96: { icon: "⛈️", label: "Storm w/ Hail" },
-    99: { icon: "⛈️", label: "Storm w/ Hail" },
+  const WMO_LABEL: Record<number, string> = {
+    0: "Clear", 1: "Mostly Sunny", 2: "Partly Cloudy", 3: "Overcast",
+    45: "Fog", 48: "Rime Fog",
+    51: "Light Drizzle", 53: "Drizzle", 55: "Heavy Drizzle", 56: "Freezing Drizzle", 57: "Freezing Drizzle",
+    61: "Light Rain", 63: "Rain", 65: "Heavy Rain", 66: "Freezing Rain", 67: "Freezing Rain",
+    71: "Light Snow", 73: "Snow", 75: "Heavy Snow", 77: "Snow Grains",
+    80: "Light Showers", 81: "Showers", 82: "Violent Showers", 85: "Snow Showers", 86: "Snow Showers",
+    95: "Thunderstorm", 96: "Storm w/ Hail", 99: "Storm w/ Hail",
   };
-  const describe = (code: number): WxMeta => WMO[code] ?? { icon: "🌡️", label: "—" };
+  /** Clear skies read "Sunny" by day and "Clear" after dark, like the newsletter's alt text. */
+  const describe = (code: number, isDay: boolean): string =>
+    code === 0 ? (isDay ? "Sunny" : "Clear") : code === 1 && !isDay ? "Mostly Clear" : WMO_LABEL[code] ?? "—";
 
   const round = (n: number) => Math.round(n);
 
@@ -141,10 +124,11 @@ const hasCoords = typeof lat === "number" && typeof lon === "number";
     }
 
     // ── Current ──
-    const meta = describe(cur.weather_code);
-    setText(bar, "[data-wx-icon]", meta.icon);
+    const curDay = cur.is_day !== 0;
+    const iconEl = bar.querySelector<HTMLElement>("[data-wx-icon]");
+    if (iconEl) iconEl.innerHTML = wxIconSvg(wxIconKey(cur.weather_code, curDay), 56);
     setText(bar, "[data-wx-temp]", `${round(cur.temperature_2m)}°`);
-    setText(bar, "[data-wx-cond]", meta.label);
+    setText(bar, "[data-wx-cond]", describe(cur.weather_code, curDay));
 
     const hi = daily?.temperature_2m_max?.[0];
     const lo = daily?.temperature_2m_min?.[0];
@@ -163,13 +147,15 @@ const hasCoords = typeof lat === "number" && typeof lon === "number";
 
     const rows: string[] = [];
     for (let i = start; i < start + 6 && i < hourly.time.length; i++) {
-      const hm = describe(hourly.weather_code[i]);
+      const code = hourly.weather_code[i];
+      const isDay = hourly.is_day?.[i] !== 0;
       const label = i === start ? "Now" : fmtHour(hourly.time[i]);
+      const temp = `${round(hourly.temperature_2m[i])}°`;
       rows.push(
-        `<li class="wxHour">
-           <span class="wxHourLabel">${label}</span>
-           <span class="wxHourIcon" aria-hidden="true">${hm.icon}</span>
-           <span class="wxHourTemp">${round(hourly.temperature_2m[i])}°</span>
+        `<li class="wxHour" aria-label="${label}: ${describe(code, isDay)}, ${temp}">
+           <span class="wxHourLabel" aria-hidden="true">${label}</span>
+           <span class="wxHourIcon">${wxIconSvg(wxIconKey(code, isDay), 32)}</span>
+           <span class="wxHourTemp" aria-hidden="true">${temp}</span>
          </li>`
       );
     }
@@ -190,9 +176,9 @@ const hasCoords = typeof lat === "number" && typeof lon === "number";
       "https://api.open-meteo.com/v1/forecast" +
       `?latitude=${encodeURIComponent(lat)}` +
       `&longitude=${encodeURIComponent(lon)}` +
-      "&current=temperature_2m,apparent_temperature,weather_code" +
+      "&current=temperature_2m,apparent_temperature,weather_code,is_day" +
       "&daily=temperature_2m_max,temperature_2m_min" +
-      "&hourly=temperature_2m,weather_code" +
+      "&hourly=temperature_2m,weather_code,is_day" +
       "&temperature_unit=fahrenheit&timezone=auto&forecast_days=2";
     try {
       const res = await fetch(url);
@@ -265,15 +251,18 @@ const hasCoords = typeof lat === "number" && typeof lon === "number";
     gap: 12px;
   }
   .wxNowIcon {
-    font-size: 40px;
-    line-height: 1;
+    display: inline-flex;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
   }
+  .wxNowIcon :global(svg) { display: block; width: 56px; height: 56px; }
   .wxNowTemp {
     font-size: 44px;
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.03em;
-    color: var(--text);
+    color: var(--brand-navy, #0a2b5e);
     font-variant-numeric: tabular-nums;
   }
   .wxNowMeta {
@@ -284,13 +273,13 @@ const hasCoords = typeof lat === "number" && typeof lon === "number";
   .wxCond {
     font-size: 16px;
     font-weight: 800;
-    color: var(--text);
+    color: var(--brand-navy, #0a2b5e);
     line-height: 1.1;
   }
   .wxHiLo {
     font-size: 12px;
     font-weight: 600;
-    color: var(--faint);
+    color: #475569;
     line-height: 1.1;
   }
 
@@ -314,7 +303,10 @@ const hasCoords = typeof lat === "number" && typeof lon === "number";
     min-width: 0;
     overflow-x: auto;
   }
-  .wxHour {
+  /* Hour cells are injected by the script (innerHTML), so they carry no Astro
+     scope attribute: their rules must be :global() under the scoped list,
+     or none of them apply and the strip collapses into one inline row. */
+  .wxHourly :global(.wxHour) {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -326,23 +318,25 @@ const hasCoords = typeof lat === "number" && typeof lon === "number";
     border-radius: 12px;
     transition: background 140ms;
   }
-  .wxHour:hover { background: color-mix(in srgb, var(--brand1) 8%, transparent); }
-  .wxHour--skeleton { opacity: 0.5; }
-  .wxHourLabel {
+  .wxHourly :global(.wxHour:hover) { background: color-mix(in srgb, var(--brand1) 8%, transparent); }
+  .wxHourly :global(.wxHour--skeleton) { opacity: 0.5; }
+  .wxHourly :global(.wxHourLabel) {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--faint);
+    color: #475569;
   }
-  .wxHourIcon {
-    font-size: 24px;
-    line-height: 1;
+  .wxHourly :global(.wxHourIcon) {
+    display: block;
+    width: 32px;
+    height: 32px;
   }
-  .wxHourTemp {
+  .wxHourly :global(.wxHourIcon svg) { display: block; width: 32px; height: 32px; }
+  .wxHourly :global(.wxHourTemp) {
     font-size: 15px;
     font-weight: 800;
-    color: var(--text);
+    color: var(--brand-navy, #0a2b5e);
     font-variant-numeric: tabular-nums;
   }
 
@@ -366,7 +360,7 @@ const hasCoords = typeof lat === "number" && typeof lon === "number";
       align-self: stretch;
     }
     .wxHourly { gap: 4px; }
-    .wxHour { min-width: 54px; }
+    .wxHourly :global(.wxHour) { min-width: 54px; }
   }
 
   /* ── Clean White theme — swap brand accent for neutral slate ── */
