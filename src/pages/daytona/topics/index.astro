@@ -1,0 +1,181 @@
+---
+/**
+ * /daytona/topics/ — browse every Daytona topic hub.
+ *
+ * Topic hubs themselves are /daytona/<slug>/ (src/pages/[city]/[topic]/index.astro).
+ * A post belongs to a topic when one of its tags, or its category, normalises
+ * to the topic key — the same rule the hub pages use, so counts here match.
+ */
+import Base from "../../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const CITY = "daytona";
+
+const tagKey = (raw: unknown) =>
+  String(raw ?? "").toLowerCase().trim().replace(/\s*&\s*/g, " ").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+const tagSlug = (key: string) => key.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const tagLabel = (key: string) => key.split(" ").filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+
+const getPostDate = (p: any) => p?.data?.pubDate ?? p?.data?.date ?? p?.data?.published ?? p?.data?.updated ?? null;
+const thumb = (p: any) =>
+  String(p?.data?.thumbnail ?? p?.data?.heroImage ?? p?.data?.heroimage ?? p?.data?.image ?? "").trim() || "/images/old-mural-backup.png";
+const fmt = (d: any) => (d ? new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
+
+const posts = (await getCollection("posts"))
+  .filter((p: any) => (p.data.city ?? p.id?.split("/")[0] ?? "").toLowerCase().trim() === CITY)
+  .sort((a: any, b: any) => new Date(getPostDate(b) ?? 0).getTime() - new Date(getPostDate(a) ?? 0).getTime());
+
+const keysOf = (p: any) => {
+  const keys = new Set<string>((Array.isArray(p.data.tags) ? p.data.tags : []).map(tagKey).filter(Boolean));
+  if (typeof p.data.category === "string" && p.data.category.trim()) keys.add(tagKey(p.data.category));
+  return keys;
+};
+
+/* The nine canonical topics, in nav order (src/components/NavMenu.astro). */
+const TOPICS = [
+  { key: "business", slug: "business", label: "Business", blurb: "Openings, closings, and the people building Daytona's economy." },
+  { key: "city", slug: "city", label: "City", blurb: "Local government, public safety, and what's changing around town." },
+  { key: "culture", slug: "culture", label: "Culture", blurb: "Arts, music, festivals, and the stories behind them." },
+  { key: "food", slug: "food", label: "Food", blurb: "Where to eat, what's new, and the kitchens worth the drive." },
+  { key: "history", slug: "history", label: "History", blurb: "Speed, sand, and the past that shaped the World's Most Famous Beach." },
+  { key: "real estate", slug: "real-estate", label: "Real Estate", blurb: "Neighborhoods, development, and the local housing market." },
+  { key: "sports", slug: "sports", label: "Sports", blurb: "Racing, school sports, and everything competitive in the 386." },
+  { key: "travel outdoors", slug: "travel-outdoors", label: "Travel & Outdoors", blurb: "Beaches, trails, rivers, and weekend escapes." },
+  { key: "wellness", slug: "wellness", label: "Wellness", blurb: "Health, fitness, and living well on the coast." },
+];
+
+const topics = TOPICS.map((t) => {
+  const matched = posts.filter((p: any) => keysOf(p).has(t.key));
+  return { ...t, count: matched.length, latest: matched[0] ?? null };
+});
+
+/* Popular tags beyond the nine topics: each has its own hub at /daytona/<slug>/. */
+const canon = new Set(TOPICS.map((t) => t.key).concat(["events", "diy"]));
+const tagCounts = new Map<string, number>();
+for (const p of posts) for (const k of keysOf(p)) if (!canon.has(k)) tagCounts.set(k, (tagCounts.get(k) ?? 0) + 1);
+const popular = [...tagCounts.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 24);
+
+const SECTIONS = [
+  { label: "Latest Posts", href: "/daytona/posts/", note: "Every story, newest first" },
+  { label: "Guides", href: "/daytona/guides/", note: "Coast, Drive, Surf & Local" },
+  { label: "DIY", href: "/daytona/diy/", note: "Clean, paint, craft & more" },
+  { label: "Events", href: "https://godoevents-site.pages.dev/daytona/events/", note: "What's happening this week" },
+  { label: "Vibe Board", href: "/daytona/vibe/", note: "What locals are saying" },
+];
+---
+
+<Base title="Topics — GoDoDaytona" subtitle="Browse GoDoDaytona stories by topic: business, city, culture, food, history, real estate, sports, travel & outdoors, and wellness." cityBase="daytona">
+  <section class="section">
+    <div class="container topicsWrap">
+      <p class="tpKicker">GoDo Daytona / Topics</p>
+      <h1 class="tpTitle">Browse Daytona by topic</h1>
+      <p class="tpIntro">{posts.length} local stories, sorted into the topics Daytona Beach cares about. Pick one to dive in.</p>
+
+      <ul class="tpGrid">
+        {topics.map((t) => (
+          <li class="tpCard">
+            <a class="tpCardLink" href={`/daytona/${t.slug}/`} aria-label={`${t.label}: ${t.count} ${t.count === 1 ? "story" : "stories"}`}></a>
+            <div class="tpThumb">
+              {t.latest ? <img src={thumb(t.latest)} alt="" loading="lazy" decoding="async" /> : <div class="tpThumbEmpty"></div>}
+            </div>
+            <div class="tpBody">
+              <div class="tpHead">
+                <h2 class="tpName">{t.label}</h2>
+                <span class="tpCount">{t.count} {t.count === 1 ? "story" : "stories"}</span>
+              </div>
+              <p class="tpBlurb">{t.blurb}</p>
+              {t.latest ? (
+                <p class="tpLatest"><span class="tpLatestLabel">Latest</span> {t.latest.data.title}<span class="tpDate"> · {fmt(getPostDate(t.latest))}</span></p>
+              ) : (
+                <p class="tpLatest tpLatestEmpty">New stories coming soon.</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <h2 class="tpSection">More ways to explore</h2>
+      <ul class="tpSections">
+        {SECTIONS.map((s) => (
+          <li><a class="tpSectionCard" href={s.href}><span class="tpSectionName">{s.label} <span aria-hidden="true">→</span></span><span class="tpSectionNote">{s.note}</span></a></li>
+        ))}
+      </ul>
+
+      {popular.length > 0 && (
+        <>
+          <h2 class="tpSection">Popular tags</h2>
+          <div class="tpTags">
+            {popular.map(([k, n]) => (
+              <a class="tpTag" href={`/daytona/${tagSlug(k)}/`}>{tagLabel(k)} <span class="tpTagN">{n}</span></a>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+
+  <style>
+    .topicsWrap { max-width: 1100px; }
+    .tpKicker {
+      margin: 0 0 10px; font-weight: 900; letter-spacing: .12em; font-size: 12px;
+      color: var(--brand-blue); text-transform: uppercase;
+    }
+    .tpTitle { margin: 0 0 8px; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.05; color: var(--brand-navy); }
+    .tpIntro { margin: 0 0 28px; color: #334155; font-size: 17px; max-width: 640px; }
+
+    .tpGrid {
+      list-style: none; margin: 0 0 44px; padding: 0;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px;
+    }
+    .tpCard {
+      position: relative; display: flex; flex-direction: column; overflow: hidden;
+      border: 1px solid var(--card-line); border-radius: 14px;
+      background: var(--card-surface); box-shadow: var(--card-shadow);
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .tpCard:hover { border-color: var(--card-line-hover); background: var(--card-surface-hover); transform: translateY(-2px); }
+    .tpCard:focus-within { outline: 3px solid color-mix(in srgb, var(--brand-blue) 45%, transparent); outline-offset: 2px; }
+    .tpCardLink { position: absolute; inset: 0; z-index: 2; border-radius: 14px; }
+    .tpCardLink:focus { outline: none; }
+    .tpThumb { aspect-ratio: 16/8; background: var(--theme-hover, #f0f4f8); border-bottom: 3px solid var(--brand-coral); }
+    .tpThumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tpThumbEmpty { width: 100%; height: 100%; background: linear-gradient(135deg, color-mix(in srgb, var(--brand-blue) 14%, #fff), #fff); }
+    .tpBody { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .tpHead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .tpName { margin: 0; font-size: 21px; line-height: 1.15; font-weight: 900; color: var(--brand-navy); }
+    .tpCount {
+      flex-shrink: 0; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      color: var(--brand-navy); background: color-mix(in srgb, var(--brand-blue) 12%, #fff);
+      border: 1px solid color-mix(in srgb, var(--brand-blue) 35%, transparent);
+    }
+    .tpBlurb { margin: 0; font-size: 14.5px; line-height: 1.45; color: #334155; }
+    .tpLatest { margin: auto 0 0; padding-top: 8px; border-top: 1px solid var(--card-line); font-size: 14px; line-height: 1.4; color: #1e293b; font-weight: 600; }
+    .tpLatestLabel { font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-blue); margin-right: 4px; }
+    .tpDate { color: #475569; font-weight: 500; }
+    .tpLatestEmpty { color: #475569; font-weight: 500; }
+
+    .tpSection { margin: 0 0 14px; font-size: 22px; font-weight: 900; color: var(--brand-navy); }
+    .tpSections {
+      list-style: none; margin: 0 0 40px; padding: 0;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px;
+    }
+    .tpSectionCard {
+      display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 14px 16px; text-decoration: none;
+      border: 1px solid var(--card-line); border-left: 4px solid var(--brand-blue); border-radius: 12px;
+      background: var(--card-surface); box-shadow: var(--card-shadow);
+    }
+    .tpSectionCard:hover { border-color: var(--card-line-hover); border-left-color: var(--brand-coral); background: var(--card-surface-hover); }
+    .tpSectionName { font-weight: 900; font-size: 16px; color: var(--brand-navy); }
+    .tpSectionNote { font-size: 13.5px; color: #475569; }
+
+    .tpTags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+    .tpTag {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; text-decoration: none; color: var(--brand-navy);
+      background: color-mix(in srgb, var(--brand-blue) 12%, #fff);
+      border: 1px solid color-mix(in srgb, var(--brand-blue) 35%, transparent);
+    }
+    .tpTag:hover { background: color-mix(in srgb, var(--brand-blue) 20%, #fff); }
+    .tpTagN { font-size: 11px; font-weight: 700; color: #334155; }
+  </style>
+</Base>

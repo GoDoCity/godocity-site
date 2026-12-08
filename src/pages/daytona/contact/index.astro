@@ -1,0 +1,123 @@
+---
+/**
+ * /daytona/contact/ — how to reach the GoDoDaytona team.
+ *
+ * Addresses: only inboxes Cloudflare Email Routing actually forwards on
+ * godocity.com (daytona@, sales@, info@ — see godoevents-site CLAUDE.md).
+ * Add a new address there before listing it here.
+ */
+import Base from "../../../layouts/Base.astro";
+
+const NEWSROOM = "daytona@godocity.com";
+const SALES = "sales@godocity.com";
+const GENERAL = "info@godocity.com";
+const mail = (to: string, subject: string) => `mailto:${to}?subject=${encodeURIComponent(subject)}`;
+
+const WAYS = [
+  {
+    kicker: "Newsroom",
+    title: "Send a story tip",
+    body: "Saw something we should cover? Road closure, new opening, neighborhood news — tell us. Tips can be anonymous.",
+    primary: { label: "Submit a tip", href: "/daytona/connect/" },
+    email: { to: NEWSROOM, subject: "Story tip for GoDoDaytona" },
+  },
+  {
+    kicker: "Events",
+    title: "List your event",
+    body: "Hosting something in Greater Daytona? Add it to our events calendar and it can land in the newsletter's Things to Do.",
+    primary: { label: "Submit an event", href: "/submit-event/" },
+    email: { to: NEWSROOM, subject: "Event listing for GoDoDaytona" },
+  },
+  {
+    kicker: "Advertising",
+    title: "Reach local readers",
+    body: "Newsletter sponsorships, sidebar placements, and sponsored stories for Daytona businesses. 5,000+ local inboxes.",
+    primary: { label: "See ad options", href: "/daytona/advertise/" },
+    email: { to: SALES, subject: "Advertising with GoDoDaytona" },
+  },
+  {
+    kicker: "Everything else",
+    title: "General questions & corrections",
+    body: "Spotted an error, have feedback, or want to work with us? We read every message and correct mistakes promptly.",
+    primary: { label: "Editorial policy", href: "/daytona/legal/editorial-policy/" },
+    email: { to: GENERAL, subject: "Message for GoDoDaytona" },
+  },
+];
+---
+
+<Base title="Contact — GoDoDaytona" subtitle="Contact the GoDoDaytona team: send a news tip, list an event, advertise locally, or ask a question." cityBase="daytona">
+  <section class="section">
+    <div class="container ctWrap">
+      <p class="ctKicker">GoDo Daytona / Contact</p>
+      <h1 class="ctTitle">Get in touch with GoDoDaytona</h1>
+      <p class="ctIntro">We're a local team covering Daytona Beach, Ormond Beach, Port Orange, New Smyrna and the rest of the 386. Here's the fastest way to reach the right person.</p>
+
+      <ul class="ctGrid">
+        {WAYS.map((w) => (
+          <li class="ctCard">
+            <p class="ctCardKicker">{w.kicker}</p>
+            <h2 class="ctCardTitle">{w.title}</h2>
+            <p class="ctCardBody">{w.body}</p>
+            <div class="ctActions">
+              <a class="ctBtn" href={w.primary.href}>{w.primary.label} <span aria-hidden="true">→</span></a>
+              <a class="ctEmail" href={mail(w.email.to, w.email.subject)}>{w.email.to}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="ctBand">
+        <div>
+          <h2 class="ctBandTitle">Get Daytona in your inbox</h2>
+          <p class="ctBandBody">Local news, things to do, and the stories behind them — Monday, Wednesday and Friday mornings.</p>
+        </div>
+        <a class="ctBandBtn" href="/daytona/subscribe/">Subscribe free</a>
+      </div>
+
+      <div class="ctSocial">
+        <span class="ctSocialLabel">Follow along</span>
+        <a href="https://instagram.com/godo.daytona" rel="noopener">Instagram</a>
+        <a href="https://facebook.com/GoDoDaytona" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .ctWrap { max-width: 1000px; }
+    .ctKicker { margin: 0 0 10px; font-weight: 900; letter-spacing: .12em; font-size: 12px; color: var(--brand-blue); text-transform: uppercase; }
+    .ctTitle { margin: 0 0 8px; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.05; color: var(--brand-navy); }
+    .ctIntro { margin: 0 0 28px; color: #334155; font-size: 17px; max-width: 660px; }
+
+    .ctGrid { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .ctCard {
+      display: flex; flex-direction: column; padding: 20px 20px 18px;
+      border: 1px solid var(--card-line); border-top: 4px solid var(--brand-blue); border-radius: 14px;
+      background: var(--card-surface); box-shadow: var(--card-shadow);
+    }
+    .ctCard:nth-child(3) { border-top-color: var(--brand-coral); }
+    .ctCardKicker { margin: 0 0 4px; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-blue); }
+    .ctCardTitle { margin: 0 0 8px; font-size: 21px; line-height: 1.2; font-weight: 900; color: var(--brand-navy); }
+    .ctCardBody { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: #334155; }
+    .ctActions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+    .ctBtn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px;
+      font-weight: 800; font-size: 14px; text-decoration: none; color: #fff; background: var(--brand-navy);
+    }
+    .ctBtn:hover { background: var(--brand-blue); }
+    .ctEmail { font-size: 14px; font-weight: 700; color: var(--brand-blue); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+
+    .ctBand {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      margin: 0 0 22px; padding: 22px 24px; border-radius: 14px;
+      background: var(--brand-navy); border-bottom: 4px solid var(--brand-coral);
+    }
+    .ctBandTitle { margin: 0 0 4px; font-size: 22px; font-weight: 900; color: #fff; }
+    .ctBandBody { margin: 0; color: #dbe7f3; font-size: 15px; }
+    .ctBandBtn { padding: 11px 20px; border-radius: 999px; font-weight: 900; text-decoration: none; color: var(--brand-navy); background: var(--brand-coral); white-space: nowrap; }
+    .ctBandBtn:hover { background: #ff8585; }
+
+    .ctSocial { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 15px; }
+    .ctSocialLabel { font-weight: 900; color: var(--brand-navy); }
+    .ctSocial a { color: var(--brand-blue); font-weight: 700; }
+  </style>
+</Base>
