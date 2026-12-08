@@ -435,7 +435,7 @@ const shortName = getShortName(city);
       form.querySelectorAll("[name]").forEach((el) => {
         if (!el.name) return;
         /* Checkboxes carry a static value="on"; send their checked state instead
-           so the desk / Beehiiv receives a real true|false opt-in flag. */
+           so the desk / MailerLite receives a real true|false opt-in flag. */
         if (el.type === "checkbox") {
           params.set(el.name, el.checked ? "true" : "false");
         } else {

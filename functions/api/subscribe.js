@@ -1,0 +1,67 @@
+/**
+ * functions/api/subscribe.js — newsletter sign-up.
+ *
+ * POST /api/subscribe   (JSON {email, source?, website?} or form-urlencoded)
+ *   → 200 {ok:true, status:"created"|"existing"}
+ *   → 400 {ok:false, error}  invalid / refused address
+ *   → 503 {ok:false, error}  MAILERLITE_API_KEY not bound in Pages env
+ *   → 502 {ok:false, error}  MailerLite failed
+ *
+ * GET never subscribes: link scanners and prefetchers follow URLs, so the
+ * /daytona/subscribe/?email= page POSTs here from its script instead.
+ * `website` is a honeypot field — filled in = bot, silently accepted.
+ */
+import { subscribeToNewsletter } from "../_lib/mailerlite.js";
+
+export async function onRequestPost({ request, env }) {
+  let data = {};
+  const type = request.headers.get("content-type") || "";
+  const isJson = type.includes("application/json");
+  try {
+    if (isJson) data = await request.json();
+    else data = Object.fromEntries(new URLSearchParams(await request.text()));
+  } catch {
+    return json({ ok: false, error: "Couldn't read that request." }, 400);
+  }
+
+  // A plain (no-JS) form post gets sent back to the page with a status flag
+  // instead of a JSON body. The email is not echoed into that URL.
+  const back = (status) => {
+    if (isJson) return null;
+    const url = new URL("/daytona/subscribe/", request.url);
+    url.searchParams.set("status", status);
+    return Response.redirect(url.toString(), 303);
+  };
+
+  if (data.website) return back("created") || json({ ok: true, status: "created" }); // honeypot
+
+  const result = await subscribeToNewsletter(env, data.email, {
+    ip: request.headers.get("cf-connecting-ip") || undefined,
+    source: String(data.source || "subscribe-page").slice(0, 40),
+  });
+
+  if (!isJson) return back(result.ok ? result.status : result.reason);
+  if (result.ok) return json({ ok: true, status: result.status });
+  switch (result.reason) {
+    case "invalid":
+      return json({ ok: false, error: "That doesn't look like a valid email address." }, 400);
+    case "rejected":
+      return json({ ok: false, error: "We couldn't add that address. Please check it and try again." }, 400);
+    case "not_configured":
+      console.error("[subscribe] MAILERLITE_API_KEY is not set for this Pages environment");
+      return json({ ok: false, error: "Sign-ups are briefly unavailable. Please try again soon." }, 503);
+    default:
+      return json({ ok: false, error: "Something went wrong on our end. Please try again." }, 502);
+  }
+}
+
+export function onRequestGet() {
+  return json({ ok: false, error: "Use POST." }, 405);
+}
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}

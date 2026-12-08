@@ -1,20 +1,218 @@
 ---
+/**
+ * /daytona/subscribe/ — GoDoDaytona newsletter sign-up (MailerLite).
+ *
+ * Every "Sign up" form on the site GETs here with ?email=. This page is
+ * static, so the email is handled client-side: the field is prefilled and the
+ * script POSTs it to /api/subscribe (functions/api/subscribe.js), which holds
+ * the MailerLite key server-side. A bare GET never subscribes anyone — only
+ * the page script (which link scanners don't run) or a form submit does.
+ * The email is then stripped from the address bar.
+ *
+ * Without JS the form posts straight to /api/subscribe, which 303s back here
+ * with ?status=created|existing|invalid|rejected|not_configured|error.
+ */
 import Base from "../../../layouts/Base.astro";
-const title = "Subscribe";
-const subtitle = "Get GoDoDaytona in your inbox.";
+
+const PERKS = [
+  { title: "Local news that matters", body: "The Daytona-area stories worth your morning, summed up so you can read them in minutes." },
+  { title: "Things to do", body: "Concerts, markets, festivals and free events across Volusia, grouped by day." },
+  { title: "City Hall in 30 seconds", body: "Council votes, permits and public meetings boiled down to a line each." },
+  { title: "The forecast", body: "Today's beach-day weather at a glance before you head out the door." },
+];
 ---
-<Base title={title} subtitle={subtitle} cityBase="daytona" />
 
-<section class="section">
-  <div class="container">
-    <h1 class="h1">Subscribe</h1>
-    <p class="lede">Coming soon. Daily/weekly highlights of the best local Daytona content.</p>
+<Base
+  title="Subscribe — GoDoDaytona"
+  subtitle="Get the free GoDoDaytona newsletter: Daytona news, events and weather in your inbox every Monday, Wednesday and Friday morning."
+  cityBase="daytona"
+>
+  <section class="section">
+    <div class="container sbWrap">
+      <div class="sbHero">
+        <div class="sbIntro">
+          <p class="sbKicker">GoDo Daytona / Newsletter</p>
+          <h1 class="sbTitle">Good News, Daytona.</h1>
+          <p class="sbLede">
+            The free GoDoDaytona newsletter lands in your inbox at <strong>6:15 AM every Monday, Wednesday and Friday</strong>:
+            the local stories, events and forecast for Daytona Beach, Ormond Beach, Port Orange, New Smyrna and the rest of the 386.
+          </p>
+        </div>
 
-    <div class="card card-pad" style="margin-top:14px;">
-      <div class="kicker">Newsletter</div>
-      <p class="lede" style="margin:8px 0 0;">
-        This form will be connected to your email provider (Beehiiv/Mailchimp/ConvertKit).
-      </p>
+        <div class="sbCard" id="sbCard">
+          <form class="sbForm" id="sbForm" action="/api/subscribe" method="post" novalidate>
+            <label class="sbLabel" for="sbEmail">Your email address</label>
+            <div class="sbRow">
+              <input
+                class="sbInput"
+                id="sbEmail"
+                type="email"
+                name="email"
+                autocomplete="email"
+                inputmode="email"
+                placeholder="you@example.com"
+                required
+              />
+              <button class="sbBtn" id="sbBtn" type="submit">Sign up free</button>
+            </div>
+            <div class="sbHp" aria-hidden="true">
+              <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <p class="sbMsg" id="sbMsg" role="status" aria-live="polite"></p>
+            <p class="sbFine">100% free. Unsubscribe anytime from any issue. See our <a href="/daytona/legal/privacy-policy/">privacy policy</a>.</p>
+          </form>
+
+          <div class="sbDone" id="sbDone" hidden>
+            <p class="sbDoneIcon" aria-hidden="true">✓</p>
+            <h2 class="sbDoneTitle" id="sbDoneTitle" tabindex="-1">You're in!</h2>
+            <p class="sbDoneBody" id="sbDoneBody">Look for your first GoDoDaytona at 6:15 AM on the next Monday, Wednesday or Friday.</p>
+            <p class="sbDoneTip">Tip: add <strong>daytona@godocity.com</strong> to your contacts so we don't land in spam.</p>
+            <a class="sbDoneLink" href="/daytona/">Back to GoDoDaytona →</a>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sbH2">What's inside every issue</h2>
+      <ul class="sbPerks">
+        {PERKS.map((p) => (
+          <li class="sbPerk">
+            <h3 class="sbPerkTitle">{p.title}</h3>
+            <p class="sbPerkBody">{p.body}</p>
+          </li>
+        ))}
+      </ul>
     </div>
-  </div>
-</section>
+  </section>
+
+  <script is:inline>
+  (function () {
+    var form = document.getElementById("sbForm");
+    var input = document.getElementById("sbEmail");
+    var btn = document.getElementById("sbBtn");
+    var msg = document.getElementById("sbMsg");
+    var done = document.getElementById("sbDone");
+    var doneTitle = document.getElementById("sbDoneTitle");
+    var doneBody = document.getElementById("sbDoneBody");
+    if (!form) return;
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var ERRORS = {
+      invalid: "That doesn't look like a valid email address.",
+      rejected: "We couldn't add that address. Please check it and try again.",
+      not_configured: "Sign-ups are briefly unavailable. Please try again soon.",
+      error: "Something went wrong on our end. Please try again.",
+    };
+
+    function showError(text) {
+      msg.textContent = text;
+      msg.className = "sbMsg sbMsg--err";
+      input.setAttribute("aria-invalid", "true");
+    }
+
+    function showDone(status) {
+      if (status === "existing") {
+        doneTitle.textContent = "You're already on the list";
+        doneBody.textContent = "That address is already subscribed. Your next GoDoDaytona arrives at 6:15 AM on the next Monday, Wednesday or Friday.";
+      }
+      form.hidden = true;
+      done.hidden = false;
+      doneTitle.focus();
+    }
+
+    function submit(email) {
+      email = (email || "").trim();
+      if (!EMAIL_RE.test(email)) { showError(ERRORS.invalid); input.focus(); return; }
+      btn.disabled = true;
+      btn.textContent = "Signing you up…";
+      msg.textContent = "";
+      msg.className = "sbMsg";
+      input.removeAttribute("aria-invalid");
+      fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, website: form.website.value, source: "subscribe-page" }),
+      })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (d) {
+          if (d && d.ok) showDone(d.status);
+          else showError((d && d.error) || ERRORS.error);
+        })
+        .catch(function () { showError("Couldn't reach the server. Check your connection and try again."); })
+        .finally(function () { btn.disabled = false; btn.textContent = "Sign up free"; });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      submit(input.value);
+    });
+
+    // Arrivals from the site's other sign-up forms (?email=) or a no-JS post (?status=).
+    var params = new URLSearchParams(location.search);
+    var incoming = params.get("email");
+    var status = params.get("status");
+    if (incoming || status) {
+      history.replaceState(null, "", location.pathname + location.hash); // keep the address out of history
+    }
+    if (status === "created" || status === "existing") {
+      showDone(status);
+    } else if (status) {
+      showError(ERRORS[status] || ERRORS.error);
+    } else if (incoming) {
+      input.value = incoming.trim();
+      submit(incoming);
+    }
+  })();
+  </script>
+
+  <style>
+    .sbWrap { max-width: 1000px; }
+    .sbHero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; margin: 0 0 36px; }
+    .sbKicker { margin: 0 0 10px; font-weight: 900; letter-spacing: .12em; font-size: 12px; color: var(--brand-blue); text-transform: uppercase; }
+    .sbTitle { margin: 0 0 12px; font-size: clamp(34px, 5vw, 52px); line-height: 1.04; color: var(--brand-navy); }
+    .sbLede { margin: 0; color: #334155; font-size: 17px; line-height: 1.55; }
+    .sbLede strong { color: var(--brand-navy); }
+
+    .sbCard {
+      padding: 24px; border-radius: 16px; background: var(--card-surface);
+      border: 1px solid var(--card-line); border-top: 4px solid var(--brand-coral); box-shadow: var(--card-shadow);
+    }
+    .sbLabel { display: block; margin: 0 0 8px; font-weight: 800; font-size: 14px; color: var(--brand-navy); }
+    .sbRow { display: flex; gap: 10px; flex-wrap: wrap; }
+    .sbInput {
+      flex: 1 1 220px; min-width: 0; min-height: 48px; padding: 0 14px; font-size: 16px; color: #0f172a;
+      border: 1.5px solid #94a3b8; border-radius: 10px; background: #fff;
+    }
+    .sbInput:focus { outline: 3px solid color-mix(in srgb, var(--brand-blue) 35%, transparent); outline-offset: 1px; border-color: var(--brand-blue); }
+    .sbInput[aria-invalid="true"] { border-color: #b91c1c; }
+    .sbBtn {
+      flex: 0 0 auto; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer;
+      font-weight: 900; font-size: 15px; color: #fff; background: var(--brand-navy);
+    }
+    .sbBtn:hover { background: var(--brand-blue); }
+    .sbBtn:disabled { opacity: .7; cursor: progress; }
+    .sbHp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .sbMsg { min-height: 1.2em; margin: 10px 0 0; font-size: 14px; font-weight: 700; }
+    .sbMsg--err { color: #b91c1c; }
+    .sbFine { margin: 6px 0 0; font-size: 13px; color: #475569; }
+    .sbFine a { color: var(--brand-blue); }
+
+    .sbDone { text-align: center; }
+    .sbDoneIcon {
+      width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 26px; font-weight: 900; color: var(--brand-navy); background: var(--brand-coral);
+    }
+    .sbDoneTitle { margin: 0 0 8px; font-size: 26px; color: var(--brand-navy); outline: none; }
+    .sbDoneBody, .sbDoneTip { margin: 0 0 10px; font-size: 15px; line-height: 1.5; color: #334155; }
+    .sbDoneLink { font-weight: 800; color: var(--brand-blue); }
+
+    .sbH2 { margin: 0 0 14px; font-size: 24px; color: var(--brand-navy); }
+    .sbPerks { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .sbPerk { padding: 18px; border-radius: 14px; background: var(--card-surface); border: 1px solid var(--card-line); border-top: 4px solid var(--brand-blue); box-shadow: var(--card-shadow); }
+    .sbPerkTitle { margin: 0 0 6px; font-size: 17px; font-weight: 900; color: var(--brand-navy); }
+    .sbPerkBody { margin: 0; font-size: 14.5px; line-height: 1.5; color: #334155; }
+
+    @media (max-width: 760px) {
+      .sbHero { grid-template-columns: 1fr; gap: 20px; }
+    }
+  </style>
+</Base>

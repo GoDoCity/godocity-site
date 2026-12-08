@@ -16,13 +16,14 @@
  * from /daytona/vibe-check/admin/ (functions/api/vibe-posts-admin.js).
  *
  * Optional side effects (no-op when the env vars are missing):
- *   BEEHIIV_API_KEY + BEEHIIV_PUBLICATION_ID → subscribe the submitter
+ *   MAILERLITE_API_KEY (+ optional MAILERLITE_GROUP_ID) → subscribe Daytona submitters
  *   RESEND_API_KEY                           → notify the desk of a new post
  *
  * Pages env: SUPABASE_SERVICE_ROLE_KEY (secret), PUBLIC_SUPABASE_URL.
  */
 import { allCitySlugs, getDisplayName } from "../../src/lib/cityConfigs.js";
 import { VIBE_LIMITS, vibeCategory } from "../../src/lib/vibeBoard.js";
+import { subscribeToNewsletter } from "../_lib/mailerlite.js";
 import { hasServiceRole, jsonResponse, sb } from "../../src/lib/server/supabaseRest.js";
 
 /* Notification target — same desk inbox as submit.js / submit-tip.js */
@@ -70,7 +71,7 @@ export async function onRequestPost({ request, env }) {
 
   // Side effects never fail the submission.
   await Promise.allSettled([
-    subscribe(env, post.email),
+    subscribe(env, post.city, post.email, request.headers.get("cf-connecting-ip") || undefined),
     notifyDesk(env, post),
   ]);
 
@@ -92,25 +93,11 @@ function validate(p) {
   return null;
 }
 
-async function subscribe(env, email) {
-  if (!env.BEEHIIV_API_KEY || !env.BEEHIIV_PUBLICATION_ID) {
-    console.log("[vibe-submit] Newsletter sign-up (Beehiiv not configured — add manually):", email);
-    return;
-  }
-  const res = await fetch(
-    `https://api.beehiiv.com/v2/publications/${env.BEEHIIV_PUBLICATION_ID}/subscriptions`,
-    {
-      method: "POST",
-      headers: { Authorization: `Bearer ${env.BEEHIIV_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email,
-        reactivate_existing: true,
-        send_welcome_email: true,
-        utm_source: "vibe-board",
-      }),
-    }
-  );
-  if (!res.ok) console.warn("[vibe-submit] Beehiiv subscribe error:", res.status, await res.text().catch(() => ""));
+async function subscribe(env, city, email, ip) {
+  // The only live list is GoDoDaytona's; other cities have no group yet.
+  if (city !== "daytona") return;
+  const ml = await subscribeToNewsletter(env, email, { ip, source: "vibe-board" });
+  if (!ml.ok) console.warn("[vibe-submit] Newsletter sign-up not added:", ml.reason);
 }
 
 async function notifyDesk(env, p) {

@@ -12,6 +12,8 @@
  *                  newsletter-optin ("true" | "false") — daily-newsletter opt-in
  */
 
+import { subscribeToNewsletter } from "../_lib/mailerlite.js";
+
 /* Notification target — hard-coded, same as submit.js */
 const NOTIFY_EMAIL = "yellowcabking@msn.com";
 
@@ -46,38 +48,14 @@ export async function onRequestPost({ request, env }) {
       newsletter: wantsNewsletter,
     }, null, 2));
 
-    /* Optional Beehiiv subscribe — only fires when the opt-in box was checked
-       AND Beehiiv credentials are bound in the Cloudflare env. No-ops otherwise,
-       so the tip flow never breaks if Beehiiv isn't wired up yet. */
-    if (wantsNewsletter && env.BEEHIIV_API_KEY && env.BEEHIIV_PUBLICATION_ID) {
-      try {
-        const bhRes = await fetch(
-          `https://api.beehiiv.com/v2/publications/${env.BEEHIIV_PUBLICATION_ID}/subscriptions`,
-          {
-            method: "POST",
-            headers: {
-              "Authorization": `Bearer ${env.BEEHIIV_API_KEY}`,
-              "Content-Type":  "application/json",
-            },
-            body: JSON.stringify({
-              email:               d["tip-email"],
-              reactivate_existing: true,
-              send_welcome_email:  true,
-              utm_source:          "community-tip-form",
-            }),
-          }
-        );
-        if (!bhRes.ok) {
-          const t = await bhRes.text().catch(() => "");
-          console.warn("[submit-tip] Beehiiv subscribe error:", bhRes.status, t);
-        } else {
-          console.log("[submit-tip] Beehiiv subscribed:", d["tip-email"]);
-        }
-      } catch (bhErr) {
-        console.warn("[submit-tip] Beehiiv subscribe failed:", bhErr?.message ?? bhErr);
-      }
-    } else if (wantsNewsletter) {
-      console.log("[submit-tip] Newsletter opt-in (Beehiiv not configured — add manually):", d["tip-email"]);
+    /* Newsletter opt-in → MailerLite (functions/_lib/mailerlite.js). Never
+       fails the tip: without MAILERLITE_API_KEY it just logs the address. */
+    if (wantsNewsletter) {
+      const ml = await subscribeToNewsletter(env, d["tip-email"], {
+        ip: request.headers.get("cf-connecting-ip") || undefined,
+        source: "community-tip-form",
+      });
+      if (!ml.ok) console.warn("[submit-tip] Newsletter opt-in not added:", ml.reason);
     }
 
     /* Email via Resend — key bound from Cloudflare env */

@@ -43,7 +43,6 @@ const {
       </form>
       <div class="nlFine">100% free, unsubscribe anytime.</div>
     </div>
-    <div class="nlThanks" id="nlThanks" aria-live="polite">Thank you! You're on the list. ✓</div>
   </div>
   {showVibeCheck && (
     <a class="homeAlertBar" id="alertBand" href={vibeCheckUrl}>
@@ -52,19 +51,8 @@ const {
   )}
 </div>
 
-<script is:inline>
-(function () {
-  var form    = document.getElementById('nlForm');
-  var content = document.getElementById('nlContent');
-  var thanks  = document.getElementById('nlThanks');
-  if (!form) return;
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    content.style.display = 'none';
-    thanks.style.display  = 'flex';
-  });
-})();
-</script>
+<!-- The form GETs /{city}/subscribe/?email=…; that page POSTs the address to
+     /api/subscribe (MailerLite) and shows the confirmation. -->
 
 <style>
   /* ── Band shell ── */
@@ -264,18 +252,6 @@ const {
     font-style: italic;
     margin: 0;
   }
-  .nlThanks {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(29px, 3.2vw, 38px);
-    font-weight: 900;
-    color: #000;
-    text-align: center;
-    padding: 28px 2.5rem;
-    width: 100%;
-  }
-
   /* ── Vibe Check bar — full-width bottom strip ── */
   .homeAlertBar {
     position: relative;
