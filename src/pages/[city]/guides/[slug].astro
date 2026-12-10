@@ -740,7 +740,7 @@ window.addEventListener('load', function () {
     margin-bottom: 0.4rem;
   }
   /* Inline prose links styled globally — see global.css "Article prose hyperlinks". */
-  .guideMarkdown :global(img) {
+  .guideMarkdown :global(img:not(.md-img)) {
     display: block;
     margin: 40px auto;
     border-radius: 12px;
@@ -749,7 +749,7 @@ window.addEventListener('load', function () {
     aspect-ratio: 16 / 9;
     object-fit: cover;
   }
-  .guideMarkdown :global(figcaption) {
+  .guideMarkdown :global(figcaption:not(.md-caption)) {
     display: block;
     text-align: center;
     font-style: italic;

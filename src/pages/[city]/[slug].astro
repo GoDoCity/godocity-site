@@ -387,7 +387,7 @@ const CK_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
   }
   .articleBody :global(blockquote p) { margin: 0; }
   /* Images and figures */
-  .articleBody :global(img) {
+  .articleBody :global(img:not(.md-img)) {
     max-width: 100% !important;
     width: auto !important;
     height: auto !important;
@@ -395,8 +395,8 @@ const CK_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
     margin: 1.8em auto;
     border-radius: 0.5rem;
   }
-  .articleBody :global(figure) { margin: 2em 0; }
-  .articleBody :global(figcaption) {
+  .articleBody :global(figure:not(.md-figure)) { margin: 2em 0; }
+  .articleBody :global(figcaption:not(.md-caption)) {
     font-size: 13px; color: var(--faint); margin-top: 8px;
     text-align: center; font-style: italic;
   }

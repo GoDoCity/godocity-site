@@ -3,6 +3,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import rehypeEditorialImages from "./src/lib/rehype-editorial-images.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -117,6 +118,10 @@ export default defineConfig({
     service: {
       entrypoint: "astro/assets/services/noop"
     }
+  },
+  // Inline Body photos → <figure> + caption, lazy-loaded (see the plugin header).
+  markdown: {
+    rehypePlugins: [rehypeEditorialImages],
   },
   integrations: [generateRedirects(), emailJpegTwins()],
 });

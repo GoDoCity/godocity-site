@@ -7,6 +7,17 @@ backend:
 media_folder: "public/images"
 public_folder: "/images"
 
+# Uploads from any image field or the Body toolbar land in public/images/ and
+# are written into Markdown as /images/<file>. Astro copies public/ to dist/
+# unchanged, so the same path works in Sveltia's preview and on Cloudflare
+# Pages. slugify_filename turns "CDK photo 2.png" into "cdk-photo-2.png":
+# a space in ![alt](/images/CDK photo 2.png) breaks the Markdown image, so
+# the photo would vanish from the article.
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+
 # Global slug rules — applies to every collection's "{{slug}}" filename template.
 #
 # Sveltia defaults to `encoding: unicode`, which keeps emoji in the filename
