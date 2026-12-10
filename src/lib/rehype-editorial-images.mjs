@@ -60,7 +60,42 @@ function captionFromParagraph(p) {
 }
 
 /** Use in astro.config: markdown.rehypePlugins = rehypeEditorialImages (raw HTML parsed first). */
-export default [rehypeRaw, editorialImages];
+export default [rehypeRaw, editorialImages, spotLines];
+
+// ── Listicle spot lines ──────────────────────────────────────────────────
+// Roundups and guides introduce each place with one line:
+//   [AB Pho & Deli](https://…), 312 S. Peninsula Dr. | Vietnamese
+//   **Bee Fly Café**, 114 Live Oak St. | Café
+// A paragraph counts as a spot line only when it is exactly: one <a> or
+// <strong> name, then plain text holding a " | " category separator, short
+// (≤ SPOT_META_MAX chars). Body copy never has that shape, so it is left
+// alone. Output: <p class="spot-line"><a class="spot-name">…</a><span
+// class="spot-meta">, 312 S. Peninsula Dr. | Vietnamese</span></p>, styled
+// in global.css ("Listicle spot lines").
+const SPOT_META_MAX = 140;
+
+function spotLines() {
+  return (tree) => {
+    visit(tree, "element", (node) => {
+      if (node.tagName !== "p") return;
+      const kids = node.children.slice();
+      while (kids.length && isWhitespace(kids[0])) kids.shift();
+      const [name, ...rest] = kids;
+      if (!isEl(name, "a") && !isEl(name, "strong")) return;
+      if (!rest.length || !rest.every((c) => c.type === "text")) return;
+      const meta = rest.map((c) => c.value).join("");
+      if (!/\S\s*\|\s*\S/.test(meta) || meta.length > SPOT_META_MAX || /\n/.test(meta.trim())) return;
+      if (!/^\s*[,|–—-]/.test(meta)) return; // must continue the name: ", address | …" or " | category"
+      addClass(node, "spot-line");
+      addClass(name, "spot-name");
+      node.children = [
+        name,
+        { type: "element", tagName: "span", properties: { className: ["spot-meta"] }, children: [{ type: "text", value: meta }] },
+      ];
+      return SKIP;
+    });
+  };
+}
 
 function editorialImages() {
   return (tree) => {

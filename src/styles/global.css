@@ -579,3 +579,40 @@ figure.md-figure > figcaption.md-caption a { color: inherit; text-decoration: un
   figure.md-figure { margin: 1.25rem 0 1.5rem; }
   figure.md-figure > img.md-img { border-radius: 8px; max-height: none; }
 }
+
+/* =========================
+   Listicle spot lines (shared — every Markdown article body)
+   ========================= */
+/* "[AB Pho & Deli](…), 312 S. Peninsula Dr. | Vietnamese" — the line that
+   introduces each place in roundups and guides. The rehype pass in
+   src/lib/rehype-editorial-images.mjs tags it p.spot-line > .spot-name +
+   .spot-meta (only that exact shape; normal paragraphs are untouched), so
+   names read as bold, scannable headers like NOOGAtoday. Margins carry
+   !important because per-template scoped "p { margin }" rules otherwise
+   tie or win on specificity. */
+p.spot-line {
+  margin-top: 1.5rem !important;
+  margin-bottom: 0.35rem !important;
+  line-height: 1.4;
+}
+p.spot-line > .spot-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text, #111111);
+}
+p.spot-line > a.spot-name {
+  color: var(--theme-accent, #0077be);
+  text-decoration: none;
+}
+p.spot-line > a.spot-name:hover,
+p.spot-line > a.spot-name:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  filter: none;
+}
+p.spot-line > .spot-meta {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--faint, #6b7280);
+}
