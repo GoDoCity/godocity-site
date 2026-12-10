@@ -163,6 +163,59 @@ collections:
       - {label: "Show Table of Contents", name: "showTableOfContents", widget: "boolean", default: true}
       - {label: "Body", name: "body", widget: "markdown"}
 
+  # ── Newsletter Blocks ───────────────────────────────────────────────────
+  # Newsletter-only editorial (a 5-restaurant teaser, a weekend shortlist…)
+  # that never becomes a web page. Files are JSON under content/ at the repo
+  # root, outside src/content/, so Astro builds no page, list entry, sitemap
+  # row or redirect for them. The only output is the feed
+  # /daytona/newsletter-blocks.json (src/pages/daytona/newsletter-blocks.json.ts).
+  # The GoDoDaytona builder (godoevents-site scripts/build-newsletter.ts) reads
+  # that feed and runs each block in the edition whose send date matches.
+  - name: "newsletter-blocks"
+    label: "Newsletter Blocks"
+    label_singular: "Newsletter Block"
+    description: "Newsletter-only sections. They appear in the GoDoDaytona edition on their Edition Date and are never published on the website."
+    folder: "content/newsletter-blocks"
+    format: "json"
+    extension: "json"
+    create: true
+    delete: true
+    identifier_field: "headline"
+    slug: "{{edition}}-{{headline}}"
+    summary: "{{edition}} · {{headline}} ({{placement}})"
+    sortable_fields:
+      fields: ["edition", "headline"]
+      default:
+        field: "edition"
+        direction: "descending"
+    fields:
+      - {label: "Edition Date", name: "edition", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, hint: "The send date (Eastern) of the edition this block runs in. Editions go out Mon, Wed, Thu, Fri and Sat mornings; save by ~4 AM ET."}
+      - {label: "City", name: "city", widget: "hidden", default: "daytona"}
+      - {label: "Include in Edition", name: "enabled", widget: "boolean", default: true, hint: "Turn off to pull the block without deleting it."}
+      - label: "Placement"
+        name: "placement"
+        widget: "select"
+        default: "after-local-news"
+        options:
+          - {label: "Right after the Top Story", value: "after-top-story"}
+          - {label: "After Local News (Partner Spotlight slot)", value: "after-local-news"}
+      - {label: "Label", name: "label", widget: "string", default: "GoDo Picks", hint: "Small coral kicker above the headline, e.g. 'Where to Eat' or 'Weekend Plans'."}
+      - {label: "Headline", name: "headline", widget: "string"}
+      - {label: "Photo", name: "image", widget: "image", required: false, hint: "Optional. Landscape, at least 1200px wide. JPG or PNG is safest for email (WebP is swapped for a JPEG copy automatically)."}
+      - {label: "Intro", name: "intro", widget: "text", required: false, hint: "1–3 sentences. Plain text; blank line = new paragraph."}
+      - label: "Items"
+        name: "items"
+        widget: "list"
+        required: false
+        hint: "The numbered picks, e.g. five restaurants. Leave empty for a text-only block."
+        summary: "{{fields.name}}"
+        fields:
+          - {label: "Name", name: "name", widget: "string"}
+          - {label: "Note", name: "note", widget: "text", required: false, hint: "One or two sentences: what to order, why go."}
+          - {label: "Link", name: "url", widget: "string", required: false, hint: "Optional. Makes the name a link (website, menu, map)."}
+      - {label: "Button Text", name: "cta_label", widget: "string", required: false, hint: "e.g. 'See all 12 picks in the full guide →'. Shown only with a Button Link."}
+      - {label: "Button Link", name: "cta_url", widget: "string", required: false, hint: "Full URL, e.g. https://godocity-site.pages.dev/daytona/guides/<slug>/"}
+
   # ── Newsroom ────────────────────────────────────────────────────────────
   # Machine-generated story leads. The GoDoEVENTS newsroom pipeline (repo
   # GoDoCity/godoevents-site) scores each day's ingested articles against the
