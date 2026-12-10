@@ -15,7 +15,10 @@ const authorEnum = z.enum([
   "Kit A. Marlow",
   "Reese Montgomery",
   "Deb Davis",
-  "Logan King"
+  "Logan King",
+  // Unsigned/house pieces. Bylines show "Staff" as plain text (no profile
+  // link) — see src/lib/authors.ts.
+  "Staff"
 ]);
 
 const posts = defineCollection({

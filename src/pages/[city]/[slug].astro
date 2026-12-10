@@ -6,6 +6,7 @@
 import Base from "../../layouts/Base.astro";
 import InteractiveMap from "../../components/InteractiveMap.astro";
 import { getCollection, render } from "astro:content";
+import { isStaffAuthor } from "../../lib/authors";
 import ArticleSidebar from "../../components/ArticleSidebar.astro";
 import { getDisplayName, getShortName } from "../../lib/cityConfigs.js";
 
@@ -158,7 +159,9 @@ const CK_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
           <p class="articleByline">
             {dateStr && <span class="blDate">{dateStr}</span>}
             {dateStr && <span class="blSep" aria-hidden="true"> | </span>}
-            <a class="bylineAuthor" href={`/journalists/${authorSlug}/`}>{authorName}</a>
+            {isStaffAuthor(authorName)
+              ? <span class="bylineAuthor">{authorName}</span>
+              : <a class="bylineAuthor" href={`/journalists/${authorSlug}/`}>{authorName}</a>}
           </p>
         </header>
 

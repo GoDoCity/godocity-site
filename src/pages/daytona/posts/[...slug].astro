@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import { isStaffAuthor } from "../../../lib/authors";
 import ArticleSidebar from "../../../components/ArticleSidebar.astro";
 
 /* Featured flag normalization */
@@ -168,7 +169,9 @@ const subtopicLabel = tagLabelFromKey(subtopicKey).toUpperCase();
           <p class="byline">
             {pubText && <span class="bylineDate">{pubText}</span>}
             {pubText && <span class="bylineSep" aria-hidden="true"> | </span>}
-            <a class="bylineAuthor" href={`/daytona/journalists/${authorSlug}/`}>{author}</a>
+            {isStaffAuthor(author)
+              ? <span class="bylineAuthor">{author}</span>
+              : <a class="bylineAuthor" href={`/daytona/journalists/${authorSlug}/`}>{author}</a>}
           </p>
 
           {post.data.description && (

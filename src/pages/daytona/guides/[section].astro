@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import { isStaffAuthor } from "../../../lib/authors";
 import NewsletterBanner from "../../../components/NewsletterBanner.astro";
 
 export async function getStaticPaths() {
@@ -217,7 +218,9 @@ function authorSlug(name: string): string {
                         {g.data.description && <p class="ghCardDesc">{g.data.description}</p>}
                         {g.data.author && (
                           <div class="ghCardMeta">
-                            <a class="ghCardAuthor" href={`/authors/${authorSlug(g.data.author)}`}>{g.data.author}</a>
+                            {isStaffAuthor(g.data.author)
+                              ? <span class="ghCardAuthor">{g.data.author}</span>
+                              : <a class="ghCardAuthor" href={`/authors/${authorSlug(g.data.author)}`}>{g.data.author}</a>}
                           </div>
                         )}
                         <span class="ghCardCta">Read the guide →</span>
@@ -263,7 +266,9 @@ function authorSlug(name: string): string {
                     {g.data.description && <p class="ghCardDesc">{g.data.description}</p>}
                     {g.data.author && (
                       <div class="ghCardMeta">
-                        <a class="ghCardAuthor" href={`/authors/${authorSlug(g.data.author)}`}>{g.data.author}</a>
+                        {isStaffAuthor(g.data.author)
+                              ? <span class="ghCardAuthor">{g.data.author}</span>
+                              : <a class="ghCardAuthor" href={`/authors/${authorSlug(g.data.author)}`}>{g.data.author}</a>}
                       </div>
                     )}
                     <span class="ghCardCta">Read the guide →</span>

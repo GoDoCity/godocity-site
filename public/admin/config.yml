@@ -60,6 +60,7 @@ collections:
           - {label: "Dr. JK Miller",   value: "Dr. JK Miller"}
           - {label: "Kit Prescott",    value: "Kit Prescott"}
           - {label: "Kit A. Marlow",   value: "Kit A. Marlow"}
+          - {label: "Staff",            value: "Staff"}
           - {label: "Reese Montgomery",value: "Reese Montgomery"}
           - {label: "Deb Davis",       value: "Deb Davis"}
           - {label: "Logan King",      value: "Logan King"}
@@ -538,6 +539,7 @@ collections:
           - {label: "Dr. JK Miller",   value: "Dr. JK Miller"}
           - {label: "Kit Prescott",    value: "Kit Prescott"}
           - {label: "Kit A. Marlow",   value: "Kit A. Marlow"}
+          - {label: "Staff",            value: "Staff"}
           - {label: "Reese Montgomery",value: "Reese Montgomery"}
           - {label: "Deb Davis",       value: "Deb Davis"}
           - {label: "Logan King",      value: "Logan King"}
@@ -639,6 +641,7 @@ collections:
           - {label: "Reese Montgomery",  value: "Reese Montgomery"}
           - {label: "Deb Davis",         value: "Deb Davis"}
           - {label: "Logan King",        value: "Logan King"}
+          - {label: "Staff",            value: "Staff"}
       - label: "Subtopic"
         name: "subtopic"
         widget: "select"

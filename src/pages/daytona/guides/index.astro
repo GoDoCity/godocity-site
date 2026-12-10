@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import { isStaffAuthor } from "../../../lib/authors";
 import NewsletterBanner from "../../../components/NewsletterBanner.astro";
 
 const allGuides = await getCollection("guides");
@@ -203,7 +204,9 @@ const hasLiveAds = guideStripAds.length > 0;
                     )}
                     <div class="gd-feature-meta">
                       {feature.data.author && (
-                        <a class="gd-meta-author" href={`/daytona/journalists/${authorSlug(feature.data.author)}`}>{feature.data.author}</a>
+                        isStaffAuthor(feature.data.author)
+                          ? <span class="gd-meta-author">{feature.data.author}</span>
+                          : <a class="gd-meta-author" href={`/daytona/journalists/${authorSlug(feature.data.author)}`}>{feature.data.author}</a>
                       )}
                       {feature.data.date && <span class="gd-meta-date">{fmtDate(feature.data.date)}</span>}
                     </div>

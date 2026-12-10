@@ -1,5 +1,6 @@
 ---
 import { getDisplayName } from "../lib/cityConfigs.js";
+import { isStaffAuthor } from "../lib/authors";
 import ArticleSidebar from "./ArticleSidebar.astro";
 
 export interface Props {
@@ -100,7 +101,8 @@ const pubDateStr = pubDate
   ? new Date(pubDate).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
   : "";
 
-const authorSlug = author
+// "Staff" has no profile page: an empty slug renders it as plain text below.
+const authorSlug = author && !isStaffAuthor(author)
   ? author.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")
   : "";
 
