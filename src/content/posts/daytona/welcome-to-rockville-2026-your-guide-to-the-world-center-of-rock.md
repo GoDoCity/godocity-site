@@ -4,7 +4,7 @@ pubDate: 2026-04-27
 author: Kit A. Marlow
 category: Culture
 subtopic: Festivals
-sponsorTier: ''
+sponsorTier: None
 tags:
   - '#WelcomeToRockville'
   - '#DaytonaBeach'
