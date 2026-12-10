@@ -52,13 +52,25 @@ export const GET: APIRoute = async () => {
         // Sveltia stores the date-only field as "YYYY-MM-DD"; tolerate a full ISO value.
         edition: str(d.edition).slice(0, 10),
         enabled: d.enabled !== false,
-        placement: str(d.placement) === "after-top-story" ? "after-top-story" : "after-local-news",
+        // "lead" is the default; the retired "after-top-story" value also means lead.
+        placement: str(d.placement) === "after-local-news" ? "after-local-news" : "lead",
         label: str(d.label) || "GoDo Picks",
         headline: str(d.headline),
         image: absolutise(d.image),
+        photoCaption: str(d.photo_caption) || null,
         intro: str(d.intro) || null,
         items: items
-          .map((it) => ({ name: str(it.name), note: str(it.note) || null, url: str(it.url) || null }))
+          .map((it) => {
+            // Older entries put "address | category" on the note's first line.
+            let details = str(it.details);
+            let note = str(it.note);
+            const lines = note.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+            if (!details && lines.length > 1) {
+              details = lines[0];
+              note = lines.slice(1).join(" ");
+            }
+            return { name: str(it.name), details: details || null, note: note || null, url: str(it.url) || null };
+          })
           .filter((it) => it.name),
         cta: str(d.cta_label) && str(d.cta_url) ? { label: str(d.cta_label), url: str(d.cta_url) } : null,
       };

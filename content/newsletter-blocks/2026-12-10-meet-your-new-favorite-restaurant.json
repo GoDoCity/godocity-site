@@ -1,8 +1,8 @@
 {
-  "edition": "2026-12-10",
+  "edition": "2026-12-11",
   "city": "daytona",
   "enabled": true,
-  "placement": "after-top-story",
+  "placement": "lead",
   "label": "GoDo Picks",
   "headline": "Meet your new favorite restaurant",
   "image": "/images/billys-ob.jpg",

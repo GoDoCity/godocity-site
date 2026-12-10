@@ -195,23 +195,26 @@ collections:
       - label: "Placement"
         name: "placement"
         widget: "select"
-        default: "after-local-news"
+        default: "lead"
+        hint: "Lead Story replaces the day's top story (and holds back any Featured post for a later edition). Only one Lead Story runs per edition."
         options:
-          - {label: "Right after the Top Story", value: "after-top-story"}
-          - {label: "After Local News (Partner Spotlight slot)", value: "after-local-news"}
+          - {label: "Lead Story (Top of Edition)", value: "lead"}
+          - {label: "After Local News (lower-page feature)", value: "after-local-news"}
       - {label: "Label", name: "label", widget: "string", default: "GoDo Picks", hint: "Small coral kicker above the headline, e.g. 'Where to Eat' or 'Weekend Plans'."}
       - {label: "Headline", name: "headline", widget: "string"}
-      - {label: "Photo", name: "image", widget: "image", required: false, hint: "Optional. Landscape, at least 1200px wide. JPG or PNG is safest for email (WebP is swapped for a JPEG copy automatically)."}
+      - {label: "Photo", name: "image", widget: "image", required: false, hint: "Optional. One main photo at the top of the block. Landscape, at least 1200px wide. JPG or PNG is safest for email (WebP is swapped for a JPEG copy automatically)."}
+      - {label: "Photo Caption", name: "photo_caption", widget: "string", required: false, hint: "Optional. Small grey line under the photo, e.g. 'Photo courtesy of Billy's Tap Room & Grill'."}
       - {label: "Intro", name: "intro", widget: "text", required: false, hint: "1–3 sentences. Plain text; blank line = new paragraph."}
       - label: "Items"
         name: "items"
         widget: "list"
         required: false
-        hint: "The numbered picks, e.g. five restaurants. Leave empty for a text-only block."
+        hint: "The picks, e.g. five restaurants. Leave empty for a text-only block."
         summary: "{{fields.name}}"
         fields:
           - {label: "Name", name: "name", widget: "string"}
-          - {label: "Note", name: "note", widget: "text", required: false, hint: "One or two sentences: what to order, why go."}
+          - {label: "Address / Details", name: "details", widget: "string", required: false, hint: "Optional grey line under the name, e.g. '58 E. Granada Blvd., Ormond Beach | American'."}
+          - {label: "Note", name: "note", widget: "text", required: false, hint: "One or two sentences: what to order, why go. (Older entries: a first line with the address still shows as the details line.)"}
           - {label: "Link", name: "url", widget: "string", required: false, hint: "Optional. Makes the name a link (website, menu, map)."}
       - {label: "Button Text", name: "cta_label", widget: "string", required: false, hint: "e.g. 'See all 12 picks in the full guide →'. Shown only with a Button Link."}
       - {label: "Button Link", name: "cta_url", widget: "string", required: false, hint: "Full URL, e.g. https://godocity-site.pages.dev/daytona/guides/<slug>/"}
