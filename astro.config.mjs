@@ -121,7 +121,7 @@ export default defineConfig({
   },
   // Inline Body photos → <figure> + caption, lazy-loaded (see the plugin header).
   markdown: {
-    rehypePlugins: [rehypeEditorialImages],
+    rehypePlugins: rehypeEditorialImages, // [rehype-raw, editorial images]
   },
   integrations: [generateRedirects(), emailJpegTwins()],
 });

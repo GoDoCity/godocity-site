@@ -523,31 +523,39 @@ a.card:hover {
    plugin src/lib/rehype-editorial-images.mjs turns each image-only paragraph
    into figure.md-figure > img.md-img (+ figcaption.md-caption when the image
    has a title or an italic credit line under it), so listicle/guide photos
-   sit full-width under their H2/H3 with a credit tucked beneath — the
+   sit at the text measure under their H2/H3 with a credit tucked beneath — the
    6AM City look. Per-template img rules exclude .md-img so nothing fights
    this block. */
 figure.md-figure {
-  margin: 1.75rem 0 2rem;
+  /* The figure is sized to the reading measure, so the image and its
+     caption share one width and never run wider than the paragraphs. */
+  width: 100%;
+  max-width: 680px;
+  margin: 1.5rem 0 1.75rem;
   padding: 0;
 }
 h2 + figure.md-figure,
 h3 + figure.md-figure,
-h4 + figure.md-figure {
-  margin-top: 0.75rem; /* photo hugs its section heading */
+h4 + figure.md-figure,
+p + figure.md-figure {
+  margin-top: 0.75rem; /* photo hugs its restaurant heading / name line */
 }
 figure.md-figure > img.md-img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
-  max-height: min(72vh, 640px); /* tall portraits crop instead of taking over the page */
-  object-fit: cover;
+  aspect-ratio: 16 / 10;   /* one consistent editorial frame for every photo */
+  max-height: 425px;
+  object-fit: cover;       /* portraits and square logos crop to the centre */
   object-position: center;
   margin: 0;
   border-radius: 10px;
-  background: #eef1f5; /* placeholder tint while lazy images load */
+  background: #eef1f5;     /* placeholder tint while lazy images load */
   box-shadow: none;
 }
 figure.md-figure > figcaption.md-caption {
+  width: 100%;
   margin: 0.5rem 0 0;
   padding: 0 2px;
   font-size: 0.8125rem;
@@ -558,7 +566,16 @@ figure.md-figure > figcaption.md-caption {
 }
 figure.md-figure > figcaption.md-caption em { font-style: normal; }
 figure.md-figure > figcaption.md-caption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* Safety net: no body image (pasted HTML the plugin skips, images inside
+   lists) may render at its natural pixel size and overflow the column. */
+.postBody img,
+.gl-article img,
+.articleBody img,
+.guideMarkdown img {
+  max-width: 100%;
+  height: auto;
+}
 @media (max-width: 640px) {
   figure.md-figure { margin: 1.25rem 0 1.5rem; }
-  figure.md-figure > img.md-img { border-radius: 8px; max-height: 70vh; }
+  figure.md-figure > img.md-img { border-radius: 8px; max-height: none; }
 }

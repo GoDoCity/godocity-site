@@ -17,10 +17,20 @@
 //        ![Alt](/images/x.jpg)
 //        *Photo courtesy of Jane Doe*
 //
-// Every other image in the body (inside lists, mixed with text, raw HTML)
-// still gets loading="lazy" + decoding="async". Images with an inline style
-// attribute are hand-tuned HTML and are never wrapped. Styling lives in
+// Hand-written HTML figures — <figure><img …><figcaption>…</figcaption></figure>,
+// which editors paste into the Body — get the same classes, so they size and
+// caption exactly like Markdown images.
+//
+// Every other image in the body (inside lists, mixed with text) still gets
+// loading="lazy" + decoding="async". Images with an inline style attribute
+// are hand-tuned HTML and are never wrapped. Styling lives in
 // src/styles/global.css ("Inline article images").
+//
+// Raw HTML in Markdown is a single opaque "raw" node until rehype-raw parses
+// it, and Astro only runs rehype-raw AFTER user plugins. The default export
+// therefore parses it first; without that, pasted <img> tags were never seen
+// and rendered at their natural pixel size (a 2040px logo in a 945px column).
+import rehypeRaw from "rehype-raw";
 import { visit, SKIP } from "unist-util-visit";
 
 const CAPTION_MAX = 240; // a longer italic paragraph is prose, not a credit
@@ -49,7 +59,10 @@ function captionFromParagraph(p) {
   return kids[0].children;
 }
 
-export default function rehypeEditorialImages() {
+/** Use in astro.config: markdown.rehypePlugins = rehypeEditorialImages (raw HTML parsed first). */
+export default [rehypeRaw, editorialImages];
+
+function editorialImages() {
   return (tree) => {
     // Pass 1: lazy-load every image in the body.
     visit(tree, "element", (node) => {
@@ -59,7 +72,20 @@ export default function rehypeEditorialImages() {
       if (node.properties.decoding == null) node.properties.decoding = "async";
     });
 
-    // Pass 2: image-only paragraphs → <figure>, pulling in the caption.
+    // Pass 2: hand-written <figure> holding one image (+ optional figcaption).
+    visit(tree, "element", (node) => {
+      if (node.tagName !== "figure") return;
+      const kids = node.children.filter((c) => !isWhitespace(c));
+      const imgs = kids.filter((c) => isEl(c, "img"));
+      const rest = kids.filter((c) => !isEl(c, "img") && !isEl(c, "figcaption"));
+      if (imgs.length !== 1 || rest.length || imgs[0].properties.style) return;
+      addClass(node, "md-figure");
+      addClass(imgs[0], "md-img");
+      for (const c of kids) if (isEl(c, "figcaption")) addClass(c, "md-caption");
+      return SKIP;
+    });
+
+    // Pass 3: image-only paragraphs → <figure>, pulling in the caption.
     visit(tree, "element", (node, index, parent) => {
       if (node.tagName !== "p" || !parent || index == null) return;
 

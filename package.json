@@ -12,6 +12,7 @@
     "@supabase/supabase-js": "^2.99.2",
     "astro": "^4.16.7",
     "marked": "^18.0.7",
+    "rehype-raw": "^7.0.0",
     "zod": "^3.23.8"
   }
 }
