@@ -1,7 +1,7 @@
 ---
 title: 'Restaurant Roundup: Meet your new favorite Greater Daytona Beach restaurant'
 pubDate: 2026-12-11
-author: ''
+author: Deb Davis
 category: Food
 subtopic: Dining
 sponsorTier: Featured
