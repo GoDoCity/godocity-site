@@ -4,7 +4,7 @@ pubDate: 2026-12-11
 author: Charles King
 category: Food
 subtopic: Dining
-sponsorTier: None
+sponsorTier: Featured
 tags:
   - Restaurants
   - Dining
