@@ -6,30 +6,36 @@
   "label": "GoDo Picks",
   "headline": "Meet your new favorite restaurant",
   "image": "/images/billys-ob.jpg",
+  "photo_caption": "Photo Courtesy of Billy's Tap Room",
   "intro": "It's been a busy year for Greater Daytona Beach's dining scene. From long-awaited sliders to the return of a century-old local favorite, here are five spots worth checking out.",
   "items": [
     {
       "name": "Billy’s Tap Room & Grill",
+      "details": "",
       "note": "58 E. Granada Blvd., Ormond Beach | American\nThe historic Ormond Beach landmark reopened in April following renovations, with steaks, seafood and more than a century of local history.",
       "url": "https://billystaproom.com/"
     },
     {
       "name": "White Castle",
+      "details": "",
       "note": "1944 LPGA Blvd., Daytona Beach | Burgers\nThe wait for those famous little square burgers finally ended in September.",
       "url": "https://www.whitecastle.com/"
     },
     {
       "name": "Rustic Dough Works",
+      "details": "",
       "note": "817 E. International Speedway Blvd., Daytona Beach | Pizza\nFrom local farmers markets to its own beachside restaurant, this local business specializes in sourdough pizza.",
       "url": "https://rusticdoughworks.com/"
     },
     {
       "name": "The Shack at King's Seafood",
+      "details": "",
       "note": "5999 S. Ridgewood Ave., Port Orange | Seafood\nFresh fish sandwiches, shrimp po'boys and dockside dining — it doesn't get much more Florida than that.",
       "url": "https://kings-seafood.com/"
     },
     {
       "name": "Ronin Sushi & Bar",
+      "details": "",
       "note": "115 Live Oak St., New Smyrna Beach | Japanese\nThe longtime Daytona Beach sushi favorite expanded south in April with a second location.",
       "url": "https://roninsushibarnsb.com/"
     }
