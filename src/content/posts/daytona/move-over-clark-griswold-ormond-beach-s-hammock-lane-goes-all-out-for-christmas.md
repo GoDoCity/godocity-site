@@ -4,7 +4,7 @@ pubDate: 2026-12-07
 author: Charles King
 category: Events
 subtopic: Holiday
-sponsorTier: Featured
+sponsorTier: None
 tags:
   - Ormond Beach
   - Christmas
