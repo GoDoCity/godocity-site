@@ -13,7 +13,7 @@ tags:
   - '2026'
 description: Explore new restaurants, coffee shops and returning favorites that joined the Greater Daytona Beach dining scene in 2026.
 thumbnail: ''
-heroImage: ''
+heroImage: /images/billys-ob.jpg
 city: daytona
 featured: false
 showTableOfContents: true
@@ -34,6 +34,8 @@ With 2026 winding down, we're taking a look back at some of the year's restauran
 Located next to Tiano's Cucina Italiana at ONE DAYTONA, this wine bar and deli serves Italian sandwiches, charcuterie boards and specialty market goods.
 
 [Pink Fryday](https://www.google.com/maps/search/?api=1&query=Pink+Fryday+Daytona+Beach), 1808 W. International Speedway Blvd., Suite 205 | Korean, Desserts
+
+<figure><img src="/images/pink-friday.webp" alt="Pink Friday Korean donuts and fried chicken"><figcaption>Photo courtesy of Pink Friday</figcaption></figure>
 
 It's hard to miss the pink interior at this ONE DAYTONA newcomer, where Korean fried chicken shares the menu with mochi doughnuts, Japanese cream doughnuts and bubble tea.
 
@@ -89,6 +91,8 @@ A December addition to the beachside, serving the national chain's familiar line
 
 [Billy’s Tap Room & Grill](https://billystaproom.com/), 58 E. Granada Blvd. | American, Steakhouse
 
+<figure><img src="/images/billys-tr-bar-ob.jpg" alt="bar at Billy's Tap Room &amp; Grill in Ormond Beach"><figcaption>Photo courtesy of Billy's Tap Room & Grill</figcaption></figure>
+
 One of Ormond Beach's most recognizable landmarks is back. Established in 1922, Billy's reopened in April following renovations, with steaks, seafood and more than a century of local history.
 
 [Ellianos Coffee](https://www.ellianos.com/), 341 W. Granada Blvd. | Coffee
@@ -109,6 +113,8 @@ Dinner and a game of pool? The Palm Coast business expanded into Ormond Beach in
 
 [New Orleans Original Creole/Cajun Café](https://www.google.com/maps/search/?api=1&query=New+Orleans+Original+Cafe+188+East+Granada+Ormond+Beach), 188 E. Granada Blvd. | Cajun, Creole
 
+<figure><img src="/images/new-orleans-original-creole-cajun-cafe-ob.webp" alt="New Orleans Original Creole/Cajun Cafe"><figcaption>Photo courtesy of New Orleans Original Creole/Cajun Cafe</figcaption></figure>
+
 The former Gili's Kitchen location welcomed a taste of Louisiana this summer, with shrimp po'boys, charbroiled oysters, beignets, sno-balls and king cakes.
 
 ## Port Orange
@@ -122,6 +128,8 @@ Opened in April, this café serves smoothies, avocado toast, sandwiches and spec
 This May newcomer brings sushi, Thai dishes, ramen and hibachi together under one roof.
 
 [The Shack at King's Seafood](https://kings-seafood.com/), 5999 S. Ridgewood Ave. | Seafood
+
+<figure><img src="/images/the-shack-king-po.jpg" alt="The Shack King"><figcaption>Image courtesy of The Shack King</figcaption></figure>
 
 The longtime local seafood market added a dockside dining option in May, serving fish sandwiches, shrimp po'boys and other seafood favorites.
 
@@ -148,9 +156,6 @@ After years of serving sushi in Daytona Beach, Ronin expanded south in April wit
 [Bee Fly Grab N Go Café](https://www.facebook.com/BeeFlyGrabNGo), 114 Live Oak St. | Café, Italian-American
 
 Originally opened in Port Orange earlier this year, the locally owned café relocated to New Smyrna Beach's historic district in August, serving breakfast, paninis and Italian-inspired dishes.
-
-
-
 
 ## Did we miss your new favorite?
 
