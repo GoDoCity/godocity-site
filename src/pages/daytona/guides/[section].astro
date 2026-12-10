@@ -1,7 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
-import { isStaffAuthor } from "../../../lib/authors";
+import { journalistLinker } from "../../../lib/authors";
 import NewsletterBanner from "../../../components/NewsletterBanner.astro";
 
 export async function getStaticPaths() {
@@ -96,9 +96,8 @@ function guideSlug(g: (typeof allGuides)[number]) {
 function toAnchor(label: string): string {
   return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
-function authorSlug(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-}
+// Author → journalist profile, or null (plain text) when there is none.
+const authorHref = await journalistLinker();
 ---
 
 <Base
@@ -218,9 +217,9 @@ function authorSlug(name: string): string {
                         {g.data.description && <p class="ghCardDesc">{g.data.description}</p>}
                         {g.data.author && (
                           <div class="ghCardMeta">
-                            {isStaffAuthor(g.data.author)
-                              ? <span class="ghCardAuthor">{g.data.author}</span>
-                              : <a class="ghCardAuthor" href={`/authors/${authorSlug(g.data.author)}`}>{g.data.author}</a>}
+                            {authorHref(g.data.author)
+                              ? <a class="ghCardAuthor" href={authorHref(g.data.author)}>{g.data.author}</a>
+                              : <span class="ghCardAuthor">{g.data.author}</span>}
                           </div>
                         )}
                         <span class="ghCardCta">Read the guide →</span>
@@ -266,9 +265,9 @@ function authorSlug(name: string): string {
                     {g.data.description && <p class="ghCardDesc">{g.data.description}</p>}
                     {g.data.author && (
                       <div class="ghCardMeta">
-                        {isStaffAuthor(g.data.author)
-                              ? <span class="ghCardAuthor">{g.data.author}</span>
-                              : <a class="ghCardAuthor" href={`/authors/${authorSlug(g.data.author)}`}>{g.data.author}</a>}
+                        {authorHref(g.data.author)
+                              ? <a class="ghCardAuthor" href={authorHref(g.data.author)}>{g.data.author}</a>
+                              : <span class="ghCardAuthor">{g.data.author}</span>}
                       </div>
                     )}
                     <span class="ghCardCta">Read the guide →</span>

@@ -1,7 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
-import { isStaffAuthor } from "../../../lib/authors";
+import { journalistLinker } from "../../../lib/authors";
 import NewsletterBanner from "../../../components/NewsletterBanner.astro";
 
 const allGuides = await getCollection("guides");
@@ -15,9 +15,8 @@ function guideSlug(g: (typeof allGuides)[number]) {
 function fmtDate(d: Date) {
   return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 }
-function authorSlug(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-}
+// Author → journalist profile, or null (plain text) when there is none.
+const authorHref = await journalistLinker();
 function toAnchor(label: string): string {
   return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
@@ -204,9 +203,9 @@ const hasLiveAds = guideStripAds.length > 0;
                     )}
                     <div class="gd-feature-meta">
                       {feature.data.author && (
-                        isStaffAuthor(feature.data.author)
-                          ? <span class="gd-meta-author">{feature.data.author}</span>
-                          : <a class="gd-meta-author" href={`/daytona/journalists/${authorSlug(feature.data.author)}`}>{feature.data.author}</a>
+                        authorHref(feature.data.author)
+                          ? <a class="gd-meta-author" href={authorHref(feature.data.author)}>{feature.data.author}</a>
+                          : <span class="gd-meta-author">{feature.data.author}</span>
                       )}
                       {feature.data.date && <span class="gd-meta-date">{fmtDate(feature.data.date)}</span>}
                     </div>

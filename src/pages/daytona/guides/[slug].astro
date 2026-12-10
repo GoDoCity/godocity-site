@@ -1,7 +1,7 @@
 ---
 import GuideLayout from "../../../layouts/GuideLayout.astro";
 import { getCollection } from "astro:content";
-import { isStaffAuthor } from "../../../lib/authors";
+import { journalistLinker } from "../../../lib/authors";
 
 export async function getStaticPaths() {
   const allGuides = await getCollection("guides");
@@ -14,9 +14,8 @@ export async function getStaticPaths() {
 const { guide } = Astro.props;
 const { Content } = await guide.render();
 
-function authorSlug(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-}
+// Author → journalist profile, or null (plain text) when there is none.
+const authorHref = await journalistLinker();
 function toAnchor(label: string): string {
   return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
@@ -74,9 +73,9 @@ const pubDateISO = guide.data.date ? guide.data.date.toISOString() : null;
   <div class="sg-byline">
     <div class="sg-byline-left">
       {guide.data.author && (
-        isStaffAuthor(guide.data.author)
-          ? <span class="sg-author">{guide.data.author}</span>
-          : <a class="sg-author" href={`/daytona/journalists/${authorSlug(guide.data.author)}`}>{guide.data.author}</a>
+        authorHref(guide.data.author)
+          ? <a class="sg-author" href={authorHref(guide.data.author)}>{guide.data.author}</a>
+          : <span class="sg-author">{guide.data.author}</span>
       )}
       {pubDate && (
         <time class="sg-date" datetime={pubDateISO ?? undefined}>{pubDate}</time>
