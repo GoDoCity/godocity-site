@@ -16,7 +16,7 @@ description: An Ormond Beach neighborhood is bringing Christmas Vacation to life
 thumbnail: /images/hammock-lane-holiday-lights-map.webp
 heroImage: /images/ob-hammock-xmas-2026.webp
 city: daytona
-featured: true
+featured: false
 showTableOfContents: false
 ---
 
