@@ -8,11 +8,10 @@
  * routes never collide here (no daytona/connect.astro exists), so /daytona/connect/
  * renders through this file too.
  *
- * Submission handling: for now the form resolves LOCALLY — validate → show an
- * inline success panel, no navigation. The submit handler already POSTs to a
- * Cloudflare Pages Function at /api/submit-tip when one exists (see the fetch
- * block in the inline script); until that endpoint is deployed it falls back to
- * the local success state so the UX is complete end-to-end today.
+ * Submission handling: validate → POST to the Cloudflare Pages Function
+ * functions/api/submit-tip.js (stores the tip in Supabase community_tips and
+ * emails the desk) → inline success panel. If the server can't take the tip,
+ * the error is shown with the desk's email address — never a false success.
  */
 import Base from "../../layouts/Base.astro";
 import { allCitySlugs, getDisplayName, getShortName } from "../../lib/cityConfigs.js";
@@ -64,6 +63,8 @@ const shortName = getShortName(city);
           <p class="connectHidden" aria-hidden="true">
             <label>Leave this empty: <input name="bot-field" id="botField" tabindex="-1" autocomplete="off" /></label>
           </p>
+          <input type="hidden" name="city" value={city} />
+          <input type="hidden" name="startedAt" id="connectStartedAt" value="" />
 
           <div class="fieldRow">
             <div class="fieldGroup">
@@ -408,6 +409,8 @@ const shortName = getShortName(city);
     const errEl = document.getElementById("connectError");
     const resetBtn = document.getElementById("connectResetBtn");
     if (!form || !btn) return;
+    const startedAt = document.getElementById("connectStartedAt");
+    if (startedAt) startedAt.value = String(Date.now());
 
     /* Validate every [required] field; return the first error message or null. */
     function firstError() {
@@ -468,10 +471,9 @@ const shortName = getShortName(city);
       btn.disabled = true;
       btn.textContent = "Sending…";
 
-      /* POSTs to the Cloudflare Pages Function at functions/api/submit-tip.js,
-         which mirrors /api/submit (URLSearchParams + Resend email). On any
-         network/runtime failure we still fall through to the local success
-         state so the form is never a dead end for the user. */
+      /* POSTs to functions/api/submit-tip.js. Success only when the server
+         confirms it stored or delivered the tip; otherwise show why and how
+         to reach the desk directly. */
       try {
         const res = await fetch("/api/submit-tip", {
           method: "POST",
@@ -482,11 +484,15 @@ const shortName = getShortName(city);
         if (res.ok && data.ok) {
           showSuccess();
         } else {
-          throw new Error(data.error || "Submission failed.");
+          errEl.textContent = data.error || "We couldn't send your tip just now. Please try again or email daytona@godocity.com.";
+          btn.disabled = false;
+          btn.textContent = "Send Tip →";
         }
       } catch (fetchErr) {
-        console.warn("[connect] submit-tip fetch failed, showing local success:", fetchErr?.message ?? fetchErr);
-        showSuccess();
+        console.warn("[connect] submit-tip fetch failed:", fetchErr?.message ?? fetchErr);
+        errEl.textContent = "We couldn't reach the server. Please check your connection and try again, or email daytona@godocity.com.";
+        btn.disabled = false;
+        btn.textContent = "Send Tip →";
       }
     });
 

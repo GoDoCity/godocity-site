@@ -45,8 +45,8 @@ const CATEGORIES = [
         </div>
 
         <!--
-          Form submissions are handled by netlify/functions/submit-event.js
-          — no Netlify Forms required, no shadow form, no 405 errors.
+          Submissions POST to the Cloudflare Pages Function functions/api/submit.js,
+          which stores them in Supabase (event_submissions) and emails the desk.
         -->
         <div
           class="submitForm"
@@ -55,6 +55,7 @@ const CATEGORIES = [
           <p class="hidden" aria-hidden="true">
             <label>Don't fill this out: <input name="bot-field" id="botField" /></label>
           </p>
+          <input type="hidden" name="startedAt" id="eventStartedAt" value="" />
 
           {/* ── Section 1: Event Details ── */}
           <fieldset class="formSection">
@@ -390,6 +391,8 @@ const CATEGORIES = [
   var wrap  = document.getElementById("eventSubmitForm");
   var btn   = document.getElementById("submitBtn");
   var errEl = document.getElementById("formError");
+  var startedAt = document.getElementById("eventStartedAt");
+  if (startedAt) startedAt.value = String(Date.now());
 
   if (!wrap || !btn) return;
 
@@ -436,7 +439,7 @@ const CATEGORIES = [
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body:    collectBody(),
     })
-      .then(function (res) { return res.json(); })
+      .then(function (res) { return res.json().catch(function () { return { ok: false }; }); })
       .then(function (data) {
         if (data.ok) {
           window.location.href = "/submit-success/";
@@ -446,8 +449,9 @@ const CATEGORIES = [
       })
       .catch(function (fetchErr) {
         console.error("[submit-event] fetch error:", fetchErr);
-        errEl.textContent =
-          "Something went wrong — please try again or email us directly.";
+        errEl.textContent = (fetchErr && fetchErr.message && fetchErr.message !== "Submission failed." && !/fetch|network/i.test(fetchErr.message))
+          ? fetchErr.message
+          : "Something went wrong — please try again or email daytona@godocity.com.";
         btn.disabled    = false;
         btn.textContent = "Submit Event →";
       });

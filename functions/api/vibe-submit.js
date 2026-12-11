@@ -18,16 +18,19 @@
  * Optional side effects (no-op when the env vars are missing):
  *   MAILERLITE_API_KEY (+ optional MAILERLITE_GROUP_ID) → subscribe Daytona submitters
  *   RESEND_API_KEY                           → notify the desk of a new post
+ *     (addresses: NOTIFY_FROM, VIBE_NOTIFY_TO — see functions/_lib/notifications.js).
+ *     The outcome is recorded in vibe_posts.notify_status when those columns
+ *     exist (supabase/public_submissions.sql); failures are re-sent by
+ *     /api/notifications-retry. Moderation is unaffected either way.
  *
  * Pages env: SUPABASE_SERVICE_ROLE_KEY (secret), PUBLIC_SUPABASE_URL.
  */
-import { allCitySlugs, getDisplayName } from "../../src/lib/cityConfigs.js";
+import { allCitySlugs } from "../../src/lib/cityConfigs.js";
 import { VIBE_LIMITS, vibeCategory } from "../../src/lib/vibeBoard.js";
 import { subscribeToNewsletter } from "../_lib/mailerlite.js";
 import { hasServiceRole, jsonResponse, sb } from "../../src/lib/server/supabaseRest.js";
-
-/* Notification target — same desk inbox as submit.js / submit-tip.js */
-const NOTIFY_EMAIL = "yellowcabking@msn.com";
+import { sendNotification } from "../_lib/notifications.js";
+import { recordNotify } from "../_lib/submissions.js";
 
 export async function onRequestPost({ request, env }) {
   let d;
@@ -58,10 +61,11 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ ok: false, error: "Submissions are temporarily unavailable." }, 503);
   }
 
+  let stored;
   try {
-    await sb(env, "vibe_posts", {
+    [stored] = await sb(env, "vibe_posts", {
       method: "POST",
-      headers: { Prefer: "return=minimal" },
+      headers: { Prefer: "return=representation" },
       body: JSON.stringify(post),
     });
   } catch (err) {
@@ -72,7 +76,7 @@ export async function onRequestPost({ request, env }) {
   // Side effects never fail the submission.
   await Promise.allSettled([
     subscribe(env, post.city, post.email, request.headers.get("cf-connecting-ip") || undefined),
-    notifyDesk(env, post),
+    notifyDesk(env, { ...post, ...stored }),
   ]);
 
   return jsonResponse({ ok: true });
@@ -100,28 +104,9 @@ async function subscribe(env, city, email, ip) {
   if (!ml.ok) console.warn("[vibe-submit] Newsletter sign-up not added:", ml.reason);
 }
 
-async function notifyDesk(env, p) {
-  if (!env.RESEND_API_KEY) return;
-  const cat = vibeCategory(p.category);
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: "GoDoCity <onboarding@resend.dev>",
-      to: [NOTIFY_EMAIL],
-      subject: `New Vibe Board post awaiting review (${getDisplayName(p.city)})`,
-      html: `<p><strong>${esc(p.first_name)} ${esc(p.last_name)}</strong> · ${esc(cat?.label)} · ${esc(getDisplayName(p.city))}</p>
-             <p style="white-space:pre-line">${esc(p.message)}</p>
-             <p>Review it at <a href="https://godocity-site.pages.dev/daytona/vibe-check/admin/">the Vibe admin</a> → Vibe Board.</p>`,
-    }),
-  });
-  if (!res.ok) console.warn("[vibe-submit] Resend error:", res.status, await res.text().catch(() => ""));
-}
-
-function esc(s) {
-  return String(s ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+async function notifyDesk(env, row) {
+  const mail = await sendNotification(env, "vibe", row);
+  if (!mail.ok) console.warn("[vibe-submit] desk notification not sent:", mail.error);
+  // Record the outcome; a no-op (logged) until the notify_* columns exist.
+  await recordNotify(env, "vibe_posts", row, mail);
 }
