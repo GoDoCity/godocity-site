@@ -30,7 +30,10 @@ import { VIBE_LIMITS, vibeCategory } from "../../src/lib/vibeBoard.js";
 import { subscribeToNewsletter } from "../_lib/mailerlite.js";
 import { hasServiceRole, jsonResponse, sb } from "../../src/lib/server/supabaseRest.js";
 import { sendNotification } from "../_lib/notifications.js";
-import { recordNotify } from "../_lib/submissions.js";
+import { dedupeKeyOf, findDuplicate, ipHashOf, recentCount, recordNotify } from "../_lib/submissions.js";
+
+const RATE_LIMIT = 5;              // posts per IP …
+const RATE_WINDOW_MS = 60 * 60e3;  // … per hour
 
 export async function onRequestPost({ request, env }) {
   let d;
@@ -61,13 +64,20 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ ok: false, error: "Submissions are temporarily unavailable." }, 503);
   }
 
+  // Rate limit + duplicate check (ip_hash / dedupe_key columns from
+  // supabase/public_submissions.sql §D). Both fail open if the lookup errors.
+  const ipHash = await ipHashOf(request, env);
+  if ((await recentCount(env, "vibe_posts", ipHash, RATE_WINDOW_MS, RATE_LIMIT)) >= RATE_LIMIT) {
+    return jsonResponse({ ok: false, error: "You've shared several vibes in the last hour. Please try again a little later." }, 429);
+  }
+  // Only an exact resubmission of the same post within 24 h is collapsed; the
+  // first copy is already stored, queued for moderation and signed up.
+  const dedupeKey = await dedupeKeyOf("vibe", post.city, post.first_name, post.last_name, post.email, post.category, post.message);
+  if (await findDuplicate(env, "vibe_posts", dedupeKey)) return jsonResponse({ ok: true, duplicate: true });
+
   let stored;
   try {
-    [stored] = await sb(env, "vibe_posts", {
-      method: "POST",
-      headers: { Prefer: "return=representation" },
-      body: JSON.stringify(post),
-    });
+    stored = await insertPost(env, { ...post, ip_hash: ipHash, dedupe_key: dedupeKey });
   } catch (err) {
     console.error("[vibe-submit] insert failed:", err?.message ?? err);
     return jsonResponse({ ok: false, error: "Couldn't save your post — please try again." }, 502);
@@ -80,6 +90,21 @@ export async function onRequestPost({ request, env }) {
   ]);
 
   return jsonResponse({ ok: true });
+}
+
+/* Insert; if the §D columns aren't there yet, insert the original row so a
+   missed migration never blocks a post. */
+async function insertPost(env, row) {
+  const write = (body) =>
+    sb(env, "vibe_posts", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(body) });
+  try {
+    return (await write(row))[0];
+  } catch (err) {
+    if (!/ip_hash|dedupe_key/.test(String(err?.message))) throw err;
+    console.error("[ops-warning] vibe_posts is missing ip_hash/dedupe_key — run supabase/public_submissions.sql §D");
+    const { ip_hash, dedupe_key, ...original } = row;
+    return (await write(original))[0];
+  }
 }
 
 function clean(v) {

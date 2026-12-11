@@ -86,6 +86,28 @@ Variables and Secrets → Production**.
 | `VIBE_NOTIFY_TO` | Text | Optional | default: the city's `contactEmail` | Vibe Board |
 | `MAILERLITE_GROUP_ID` | Text | Optional | default GoDoDaytona Subscribers | newsletter opt-in |
 
+### Recipients per market
+
+Every recipient is resolved for the submission's market (its city slug, such as
+`daytona` or `asheville`). The first match wins:
+
+1. **A market-specific variable:** the name plus `_<MARKET>` in capitals, for
+   example `EVENTS_NOTIFY_TO_ASHEVILLE`, `ADVERTISE_INQUIRY_TO_DAYTONA` or
+   `NOTIFY_TO_ASHEVILLE`.
+2. **The general variable:** `EVENTS_NOTIFY_TO`, then `NOTIFY_TO`. (For ads,
+   `ADVERTISE_INQUIRY_TO`.)
+3. **The market's config:**
+   - Ads use `salesEmail` in `src/lib/advertiseConfig.js`.
+   - Events, tips and Vibe use `contactEmail` in `src/lib/cityConfigs.js`.
+4. **Built-in default:** `sales@godocity.com` for ads, `daytona@godocity.com`
+   for everything else.
+
+To route a new market, add its `contactEmail` / `salesEmail` to the config, or
+set one market-specific variable. Today only Daytona has a `contactEmail`, so
+the other cities fall back to daytona@godocity.com. Note that setting a
+**general** variable (step 2) routes every market without its own
+market-specific variable, which takes priority over the market config.
+
 The only new value you must add is `RESEND_API_KEY`. Leave the optional
 variables unset to use the defaults. Every sender address must be `@godocity.com`,
 the verified domain.
@@ -112,8 +134,12 @@ Invoke-RestMethod https://godocity-site.pages.dev/api/notifications-retry -Heade
 
 Expected result:
 - `resendKeySet: true` and `supabaseConfigured: true`.
-- Each form shows the `from` / `to` you intended, with no `error`. An error such
-  as "relation does not exist" means step 1 wasn't run against this project.
+- Each form shows its `from` address and a `to` address **per market**, with
+  no `error`. An error such as "relation does not exist" means step 1 wasn't
+  run against this project.
+- This endpoint only ever returns counts, row ids, configured addresses and
+  error text with any email address masked. It never returns secrets or
+  submission content.
 
 ---
 
@@ -126,13 +152,32 @@ Expected result:
 | 3 | Send a tip at `/daytona/connect/` with the newsletter box ticked | Success panel; email at daytona@; row in `community_tips`, `newsletter_status = subscribed` |
 | 4 | Post on `/daytona/vibe/` | Post pending in Vibe admin; email at daytona@; `vibe_posts.notify_status = sent` |
 | 5 | Resubmit #2 identically | Success shown, **no** second row or email (duplicate suppression) |
+| 5b | Resubmit #2 with one field changed (e.g. the description) | A **new** row and email: only identical resubmits are collapsed |
 | 6 | Reply to email #1 | Reply goes to the address typed in the form |
 | 7 | Failure drill: temporarily set `ADVERTISE_INQUIRY_TO` to an invalid address, redeploy, send #1 | Visitor still sees success; row has `notify_status = failed`; fix the variable, redeploy, run **Recovery** below; the email arrives and the row is `sent` |
+| 8 | Post the same Vibe message twice, then 5+ different posts within an hour | The second copy isn't duplicated in the admin queue; the 6th post in the hour gets "try again a little later" |
 
 Check the rows in **Supabase → Table Editor**. Because of RLS they're visible
 only there or with the service role.
 
 ---
+
+## Operational warnings
+
+If a submission can't be saved to Supabase but its email does go out, it is
+never silent. Two things happen:
+
+- **In the email:** the subject starts with `[NOT SAVED]`, and a red banner
+  says the email is the only copy. Keep that email.
+- **In the logs:** an error is written tagged `[ops-warning]`. Find it in
+  Cloudflare → Workers & Pages → godocity-site → the deployment →
+  **Functions → Real-time logs**, searching for `ops-warning`.
+
+`[ops-warning] LOST` means neither the save nor the email worked; the visitor
+was shown an error and asked to email directly. An `[ops-warning]` about
+`vibe_posts` missing `ip_hash`/`dedupe_key` means SQL Section D hasn't been
+run yet. Posts are still saved in that case, just without the rate limit and
+duplicate check.
 
 ## Recovery: failed notifications (no dashboard)
 
@@ -229,7 +274,7 @@ To mark a submission as handled, set its `status` column in the Table Editor:
   dates are checked server-side; enum values (budget, interests, Founding
   Partner tier) are checked against known lists. Control characters are
   stripped, and every value is HTML-escaped in the emails.
-- **Spam controls** (advertising, events, tips):
+- **Spam controls** (all four forms):
   - Honeypot field and a minimum 3-second fill time; both are answered with a
     fake success, so bots learn nothing.
   - Same-origin check on `Origin`.
@@ -238,11 +283,17 @@ To mark a submission as handled, set its `status` column in the Table Editor:
     - advertising: 5 per hour
     - events: 10 per hour
     - tips: 5 per hour
-- **Duplicates.** The same submission within 24 hours is accepted once. The
-  fingerprint is:
-  - ads: email + business + tier
-  - events: email + title + date
-  - tips: email + subject + text
-- **Vibe Board** keeps its original flow: validation, the honeypot, a pending
-  row, editor approval, and MailerLite sign-up. It has no rate limit or
-  duplicate check; moderation is its spam gate.
+    - Vibe Board: 5 per hour
+  - The fill-time and same-origin checks apply to ads, events and tips. Vibe
+    Board keeps its own honeypot.
+- **Duplicates.** Only an **identical** resubmission within 24 hours is
+  collapsed into the copy already stored. The fingerprint covers every field
+  the visitor typed, so any edit counts as a new submission.
+  - The earlier copy keeps its content and its own notification and retry.
+  - The visitor sees success, and the log records
+    `duplicate of <table> <id> accepted without a new row`.
+  - If the first copy was never stored, the resubmit is accepted as new.
+  - If the duplicate lookup itself fails, the submission is accepted.
+- **Vibe Board** keeps its flow: validation, the honeypot, a pending row,
+  editor approval, and MailerLite sign-up. A rate-limited or duplicate post
+  creates no row and no newsletter sign-up, which the first copy already did.

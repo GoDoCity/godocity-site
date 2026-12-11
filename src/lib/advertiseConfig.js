@@ -24,6 +24,8 @@ export const AD_PROGRAMS = {
   daytona: {
     brandName: "GoDoDaytona",
     regionName: "Greater Daytona Beach",
+    /** Where this market's advertising inquiries are emailed (env ADVERTISE_INQUIRY_TO[_<MARKET>] overrides). */
+    salesEmail: "sales@godocity.com",
 
     audienceStats: {
       eyebrow: "Our Audience",

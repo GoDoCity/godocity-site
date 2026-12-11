@@ -112,35 +112,38 @@ export async function recentCount(env, table, ipHash, windowMs, limit) {
   }
 }
 
-/** Same content already received in the last 24 h? Returns that row or null. */
+/**
+ * Exact same submission already STORED in the last 24 h? Returns that row or
+ * null. The key must cover every field the visitor typed (see callers), so
+ * only a true resubmit matches; the earlier row keeps the content and its own
+ * notification/retry, so nothing is lost. Lookup errors return null (accept).
+ */
 export async function findDuplicate(env, table, dedupeKey) {
   if (!dedupeKey || !canStore(env)) return null;
   try {
     const since = new Date(Date.now() - DUPLICATE_WINDOW_MS).toISOString();
     const rows = await sb(env, `${table}?select=id,notify_status&dedupe_key=eq.${dedupeKey}&created_at=gte.${encodeURIComponent(since)}&limit=1`);
-    return rows?.[0] ?? null;
+    const dup = rows?.[0] ?? null;
+    if (dup) console.log(`[submissions] duplicate of ${table} ${dup.id} accepted without a new row (notify_status=${dup.notify_status})`);
+    return dup;
   } catch (err) {
     console.warn(`[submissions] duplicate lookup on ${table} failed:`, err?.message ?? err);
     return null;
   }
 }
 
-/** Insert and return the stored row, or null (logged) when storage is unavailable. */
+/** Insert; returns { row } or { row: null, error } when it wasn't retained. */
 export async function storeRow(env, table, row) {
-  if (!canStore(env)) {
-    console.error(`[submissions] Supabase not configured — ${table} row not retained`);
-    return null;
-  }
+  if (!canStore(env)) return { row: null, error: "Supabase is not configured" };
   try {
     const [stored] = await sb(env, table, {
       method: "POST",
       headers: { Prefer: "return=representation" },
       body: JSON.stringify({ ...row, notify_status: "pending" }),
     });
-    return stored ?? null;
+    return stored ? { row: stored } : { row: null, error: "insert returned no row" };
   } catch (err) {
-    console.error(`[submissions] insert into ${table} failed:`, err?.message ?? err);
-    return null;
+    return { row: null, error: String(err?.message ?? err).slice(0, 300) };
   }
 }
 
@@ -169,13 +172,17 @@ export async function recordNotify(env, table, row, result) {
  * either `stored` or `notified` is true.
  */
 export async function retainAndNotify(env, kind, table, record) {
-  const row = await storeRow(env, table, record);
-  const mail = await sendNotification(env, kind, row ?? record);
+  const { row, error: storeError } = await storeRow(env, table, record);
+  // Retention failed → always an operational warning: logged with a fixed
+  // "[ops-warning]" tag (filter for it in Pages → Functions logs) AND printed
+  // at the top of the notification email, which is then the only copy.
+  if (!row) console.error(`[ops-warning] ${kind}: NOT retained in ${table} — ${storeError}`);
+  const mail = await sendNotification(env, kind, row ?? record, row ? {} : { retentionError: storeError });
   await recordNotify(env, table, row, mail);
   if (!row && !mail.ok) {
-    console.error(`[submissions] LOST ${kind}: not stored and not emailed`, mail.error);
+    console.error(`[ops-warning] LOST ${kind}: not retained and not emailed — ${mail.error}`);
   } else if (!mail.ok) {
-    console.error(`[submissions] ${kind} ${row.id} stored; notification failed (queued for retry):`, mail.error);
+    console.error(`[submissions] ${kind} ${row.id} stored; notification failed (queued for retry): ${mail.error}`);
   }
   return { stored: Boolean(row), notified: mail.ok, row };
 }

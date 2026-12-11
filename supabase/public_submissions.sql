@@ -141,17 +141,22 @@ grant select, insert, update, delete on public.community_tips to service_role;
 
 
 -- ────────────────────────────────────────────────────────────────────────────
--- SECTION D — Vibe Board: add notification tracking to the EXISTING table
+-- SECTION D — Vibe Board: notification tracking, rate limit and duplicate
+--   check columns on the EXISTING table.
 --   Additive only. Existing rows get NULL notify_status, so the retry job
 --   never emails about historical posts; new posts default to 'pending'.
 --   The public SELECT grant on vibe_posts lists columns explicitly, so these
---   new columns are NOT readable by anon.
+--   new columns (incl. ip_hash / dedupe_key) are NOT readable by anon.
 -- ────────────────────────────────────────────────────────────────────────────
 alter table public.vibe_posts add column if not exists notify_status          text;
 alter table public.vibe_posts add column if not exists notify_attempts        integer not null default 0;
 alter table public.vibe_posts add column if not exists notify_last_attempt_at timestamptz;
 alter table public.vibe_posts add column if not exists notify_error           text;
 alter table public.vibe_posts add column if not exists notified_at            timestamptz;
+alter table public.vibe_posts add column if not exists ip_hash                text check (char_length(ip_hash) = 64);
+alter table public.vibe_posts add column if not exists dedupe_key             text check (char_length(dedupe_key) = 64);
+create index if not exists vibe_posts_ip_idx     on public.vibe_posts (ip_hash, created_at desc);
+create index if not exists vibe_posts_dedupe_idx on public.vibe_posts (dedupe_key, created_at desc);
 alter table public.vibe_posts alter column notify_status set default 'pending';
 
 do $$ begin

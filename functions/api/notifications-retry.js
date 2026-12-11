@@ -9,6 +9,10 @@
  *      → configuration check (sender/recipient per form, whether the Resend
  *        key and Supabase are set; never the secret values) and, per table,
  *        how many rows are waiting for a retry or need manual review.
+ *        Recipients are listed per market (they're routing config, not secrets).
+ *
+ * Output never contains secrets or submission content: counts, row ids,
+ * addresses from config, and error text with any email address masked.
  *
  * POST /api/notifications-retry[?kind=advertise|event|tip|vibe][&limit=25][&dry=1]
  *      → re-sends notifications for rows with notify_status 'failed', or
@@ -18,11 +22,18 @@
  */
 
 import { checkAdminAuth, hasServiceRole, jsonResponse, sb } from "../../src/lib/server/supabaseRest.js";
+import { AD_PROGRAMS } from "../../src/lib/advertiseConfig.js";
+import { allCitySlugs } from "../../src/lib/cityConfigs.js";
 import { NOTIFICATION_KINDS, addressesFor, sendNotification } from "../_lib/notifications.js";
 import { recordNotify } from "../_lib/submissions.js";
 
 export const MAX_ATTEMPTS = 5;
 const STUCK_PENDING_MS = 10 * 60e3;
+
+/** Error text for the response: emails masked, length capped. */
+function safeError(e) {
+  return String(e?.message ?? e ?? "").replace(/[^\s@"'<>(),;:]+@[^\s@"'<>(),;:]+/g, "[email]").slice(0, 200);
+}
 
 /** Vibe posts only need a desk email while they are still awaiting moderation. */
 const EXTRA_FILTER = { vibe: "&status=eq.pending" };
@@ -41,12 +52,14 @@ export async function onRequestGet({ request, env }) {
   const forms = {};
   for (const kind of Object.keys(NOTIFICATION_KINDS)) {
     const { table } = NOTIFICATION_KINDS[kind];
-    const entry = { table, ...addressesFor(env, kind, { city: "daytona" }) };
+    const markets = kind === "advertise" ? Object.keys(AD_PROGRAMS) : allCitySlugs;
+    const entry = { table, from: addressesFor(env, kind, markets[0]).from, to: {} };
+    for (const m of markets) entry.to[m] = addressesFor(env, kind, m).to;
     try {
       entry.awaitingRetry = (await sb(env, retryablePath(kind, 500, "id")))?.length ?? 0;
       entry.needsReview = (await sb(env, `${table}?select=id&notify_status=eq.failed&notify_attempts=gte.${MAX_ATTEMPTS}${EXTRA_FILTER[kind] || ""}&limit=500`))?.length ?? 0;
     } catch (err) {
-      entry.error = String(err?.message ?? err).slice(0, 300);
+      entry.error = safeError(err);
     }
     forms[kind] = entry;
   }
@@ -78,7 +91,7 @@ export async function onRequestPost({ request, env }) {
     try {
       rows = (await sb(env, retryablePath(kind, limit))) ?? [];
     } catch (err) {
-      r.error = String(err?.message ?? err).slice(0, 300);
+      r.error = safeError(err);
       continue;
     }
     r.found = rows.length;
@@ -90,7 +103,7 @@ export async function onRequestPost({ request, env }) {
       if (mail.ok) r.sent++;
       else {
         r.failed++;
-        r.lastError = mail.error;
+        r.lastError = safeError(mail.error);
       }
     }
   }

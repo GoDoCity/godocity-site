@@ -59,8 +59,9 @@ export async function onRequestPost({ request, env }) {
       return fail(429, "We've received several submissions from your connection. Please try again later or email daytona@godocity.com.");
     }
 
-    // A double-click or resubmit of the same event within 24 h is accepted once.
-    const dedupeKey = await dedupeKeyOf("event", row.contact_email, row.title, row.start_date);
+    // Only an identical resubmit (every field the same) within 24 h collapses
+    // into the stored copy; any edit makes it a new submission.
+    const dedupeKey = await dedupeKeyOf("event", ...Object.values(row));
     if (await findDuplicate(env, TABLE, dedupeKey)) return json({ ok: true, duplicate: true });
 
     const result = await retainAndNotify(env, "event", TABLE, {

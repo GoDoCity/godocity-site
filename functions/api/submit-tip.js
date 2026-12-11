@@ -56,7 +56,8 @@ export async function onRequestPost({ request, env }) {
       return fail(429, "We've received several tips from your connection. Please try again later or email daytona@godocity.com.");
     }
 
-    const dedupeKey = await dedupeKeyOf("tip", row.email, row.subject, row.story);
+    // Only an identical resubmit (every field the same) within 24 h collapses.
+    const dedupeKey = await dedupeKeyOf("tip", ...Object.values(row));
     if (await findDuplicate(env, TABLE, dedupeKey)) return json({ ok: true, duplicate: true });
 
     // Newsletter opt-in first so its outcome is stored with the tip.

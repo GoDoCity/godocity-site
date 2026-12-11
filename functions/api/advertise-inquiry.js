@@ -82,8 +82,8 @@ export async function onRequestPost({ request, env }) {
       return reply(429, "rate_limited");
     }
 
-    // Same person + business + tier again within 24 h → accepted once.
-    const dedupeKey = await dedupeKeyOf("advertise", lead.email, lead.business_name, lead.founding_tier);
+    // Only an identical resubmit (every field the same) within 24 h collapses.
+    const dedupeKey = await dedupeKeyOf("advertise", ...Object.values(lead).map((v) => (Array.isArray(v) ? [...v].sort().join(",") : v)));
     if (await findDuplicate(env, TABLE, dedupeKey)) return reply(200, "ok");
 
     const result = await retainAndNotify(env, "advertise", TABLE, {
