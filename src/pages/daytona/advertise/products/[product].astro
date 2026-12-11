@@ -1,5 +1,9 @@
 ---
 import Base from "../../../../layouts/Base.astro";
+import { getAdProgram } from "../../../../lib/advertiseConfig.js";
+
+/** Audience reach per channel lives in advertiseConfig.js (single source). */
+type Channel = "newsletter" | "web" | "social" | "events" | "runOfSite";
 
 interface Product {
   slug: string;
@@ -7,7 +11,7 @@ interface Product {
   subtitle: string;
   valueHook: string;
   badge?: string;
-  specs: { reach: string; placement: string; leadTime: string };
+  specs: { channel: Channel; placement: string; leadTime: string };
   description: string[];
   mockupType: string;
   startingAt: string;
@@ -18,7 +22,7 @@ export function getStaticPaths() {
   const PRODUCTS: {
     slug: string; name: string; subtitle: string; valueHook: string;
     badge?: string;
-    specs: { reach: string; placement: string; leadTime: string };
+    specs: { channel: Channel; placement: string; leadTime: string };
     description: string[]; mockupType: string; startingAt: string; startingUnit: string;
   }[] = [
     {
@@ -28,7 +32,7 @@ export function getStaticPaths() {
       valueHook: "Seamlessly integrate your brand into the morning routine Daytona trusts.",
       badge: "Most Accessible",
       specs: {
-        reach: "5,000+ Subscribers",
+        channel: "newsletter",
         placement: "Morning Inbox",
         leadTime: "3 Business Days",
       },
@@ -48,7 +52,7 @@ export function getStaticPaths() {
       valueHook: "Command immediate attention as the first brand our readers see every morning.",
       badge: "Highest Visibility",
       specs: {
-        reach: "5,000+ Subscribers",
+        channel: "newsletter",
         placement: "Email Header — First Seen",
         leadTime: "5 Business Days",
       },
@@ -67,7 +71,7 @@ export function getStaticPaths() {
       subtitle: "Email Banner Ad",
       valueHook: "High-impact visual placement positioned in the heart of our daily conversation.",
       specs: {
-        reach: "5,000+ Subscribers",
+        channel: "newsletter",
         placement: "Mid-Email — After Lead Story",
         leadTime: "3 Business Days",
       },
@@ -87,7 +91,7 @@ export function getStaticPaths() {
       valueHook: "Large-format storytelling designed for maximum brand recall.",
       badge: "Maximum Format",
       specs: {
-        reach: "5,000+ Subscribers",
+        channel: "newsletter",
         placement: "Premium Mid-Email — Below Lead Story",
         leadTime: "5 Business Days",
       },
@@ -106,7 +110,7 @@ export function getStaticPaths() {
       subtitle: "Mini Article",
       valueHook: "A concise, powerful feature that puts your business front-and-center.",
       specs: {
-        reach: "10,000+ Monthly Readers",
+        channel: "web",
         placement: "Editorial Content Stream",
         leadTime: "5 Business Days",
       },
@@ -126,7 +130,7 @@ export function getStaticPaths() {
       badge: "Best for Authority",
       valueHook: "Your brand's full story, told through premium editorial that builds lasting community trust.",
       specs: {
-        reach: "10,000+ Monthly Readers",
+        channel: "web",
         placement: "Featured Editorial — With Social Amplification",
         leadTime: "7 Business Days",
       },
@@ -143,9 +147,9 @@ export function getStaticPaths() {
       slug: "local-feed",
       name: "The Local Feed",
       subtitle: "Social Feed Post",
-      valueHook: "Extend your reach into the social flow of Daytona's most active locals.",
+      valueHook: "Extend your reach into the social feeds of Daytona locals.",
       specs: {
-        reach: "10,000+ Followers",
+        channel: "social",
         placement: "Instagram & Facebook Feed",
         leadTime: "3 Business Days",
       },
@@ -165,7 +169,7 @@ export function getStaticPaths() {
       badge: "Full Omnichannel",
       valueHook: "Complete digital dominance across all GoDoDaytona channels for maximum saturation.",
       specs: {
-        reach: "25,000+ Monthly Pageviews",
+        channel: "runOfSite",
         placement: "Run-of-Site: Leaderboard + Sidebar + In-Feed",
         leadTime: "5 Business Days",
       },
@@ -182,17 +186,17 @@ export function getStaticPaths() {
       slug: "godo-vip",
       name: "GoDo VIP — The Headliner",
       subtitle: "Events Hub · GoDo Picks Top Slot",
-      valueHook: "Pin your event to the most-coveted editorial position in Daytona's live events discovery engine.",
+      valueHook: "Pin your event to the top editorial position in the GoDoDaytona events discovery engine.",
       badge: "VIP · Only 3 Slots",
       specs: {
-        reach: "76k+ Monthly Impressions",
+        channel: "events",
         placement: "GoDo Picks — Above The Fold, Every Visit",
         leadTime: "48 Hours",
       },
       description: [
         "GoDo VIP secures your event as one of three hand-curated GoDo Picks pinned to the absolute top of the Events Hub — the editorial zone every visitor hits before a single scroll. These aren't ranked by algorithm or filtered by keyword; they're personal recommendations from the GoDo editorial team. That distinction is worth more than a banner impression: it's endorsement, not advertising.",
         "Who it's for: local venues running ticketed shows, concert promoters launching on-sale periods, bars and restaurants promoting themed nights, and any event organizer who needs to generate urgency and drive attendance. If the success of your event depends on Daytona knowing about it before the week begins, this slot delivers that certainty. Your image, your date, your direct link — elevated with a pulsing Blueprint Blue border and a 'Trending' social-proof indicator that sets your card visually apart from everything below it.",
-        "Why it works: three slots, 76k+ monthly impressions, zero competition within the editorial zone. The GoDo Picks section sits above the Daily Lineup, above the filters, above every other piece of content on the page. First position on the most-visited events page in Daytona. Slots routinely sell out mid-week — book before Thursday for the following week's cycle.",
+        "Why it works: three slots, zero competition within the editorial zone. The GoDo Picks section sits above the Daily Lineup, above the filters, above every other piece of content on the page. First position on the GoDoDaytona events page. Slots routinely sell out mid-week — book before Thursday for the following week's cycle.",
       ],
       mockupType: "events-vip",
       startingAt: "$375",
@@ -205,7 +209,7 @@ export function getStaticPaths() {
       valueHook: "A full-width Daily Lineup card that commands twice the space and ten times the attention of a standard listing.",
       badge: "Maximum Real Estate",
       specs: {
-        reach: "76k+ Monthly Impressions",
+        channel: "events",
         placement: "Daily Lineup — Full-Width Featured Row",
         leadTime: "48 Hours",
       },
@@ -224,7 +228,7 @@ export function getStaticPaths() {
       subtitle: "Events Hub · In-Feed Native Placement",
       valueHook: "A native in-feed card that intercepts active event-seekers at the exact moment they're deciding what to do.",
       specs: {
-        reach: "76k+ Monthly Impressions",
+        channel: "events",
         placement: "In-Feed — After Events 3, 7 & 11",
         leadTime: "24 Hours",
       },
@@ -243,6 +247,9 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props as { product: Product };
+const program = getAdProgram("daytona")!;
+const reach = program.reach[product.specs.channel];
+const openRate = program.stat("openRate");
 ---
 
 <Base
@@ -279,8 +286,8 @@ const { product } = Astro.props as { product: Product };
       <div class="ppHeroRight" aria-hidden="true">
         <div class="ppHeroStats">
           <div class="ppHeroStat">
-            <span class="ppHeroStatNum">{product.specs.reach.split(' ')[0]}</span>
-            <span class="ppHeroStatLabel">{product.specs.reach.split(' ').slice(1).join(' ')}</span>
+            <span class="ppHeroStatNum">{reach.value}</span>
+            <span class="ppHeroStatLabel">{reach.label}</span>
           </div>
           <div class="ppHeroStatDivider"></div>
           <div class="ppHeroStat">
@@ -334,7 +341,7 @@ const { product } = Astro.props as { product: Product };
               </svg>
             </div>
             <div class="ppSpecContent">
-              <div class="ppSpecValue">{product.specs.reach}</div>
+              <div class="ppSpecValue">{reach.value} {reach.label}</div>
               <div class="ppSpecLabel">Reach</div>
             </div>
           </div>
@@ -751,7 +758,7 @@ const { product } = Astro.props as { product: Product };
                     <div class="ppIGLikes">847 likes</div>
                     <div class="ppIGCaption">
                       <span class="ppIGHandle ppIGHandle--cap">gododaytona</span>
-                      <span class="ppIGCaptionText"> Daytona's most engaged locals just discovered something worth knowing. Your brand, in their feed, at the right moment. 🌊 #daytonabeach #local</span>
+                      <span class="ppIGCaptionText"> Daytona locals just discovered something worth knowing. Your brand, in their feed, at the right moment. 🌊 #daytonabeach #local</span>
                     </div>
                     <span class="ppIGSponsored">Sponsored</span>
                   </div>
@@ -1042,12 +1049,12 @@ const { product } = Astro.props as { product: Product };
 
             {product.mockupType === "email-text" && (<>
               <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">Native editorial integration</strong><p class="ppAnnotBody">Lives inside the body copy — reads as a trusted local recommendation, not a banner.</p></div></div>
-              <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">Mobile optimized</strong><p class="ppAnnotBody">73% of our readers open on mobile. Text formats render perfectly on every device.</p></div></div>
-              <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">5,000+ daily readers</strong><p class="ppAnnotBody">Each insertion reaches the full subscriber base, Monday through Friday.</p></div></div>
+              <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">Mobile optimized</strong><p class="ppAnnotBody">Text formats render cleanly on every device, phone to desktop.</p></div></div>
+              <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">{openRate.value} average open rate</strong><p class="ppAnnotBody">Each insertion goes to the full newsletter list on its send date.</p></div></div>
             </>)}
 
             {product.mockupType === "email-header" && (<>
-              <div class="ppAnnot ppAnnot--primary"><div class="ppAnnotDot ppAnnotDot--lg"></div><div><strong class="ppAnnotTitle">Primary focal point</strong><p class="ppAnnotBody">The first element rendered on email open. Your brand captures 100% of initial attention before any editorial content.</p></div></div>
+              <div class="ppAnnot ppAnnot--primary"><div class="ppAnnotDot ppAnnotDot--lg"></div><div><strong class="ppAnnotTitle">Primary focal point</strong><p class="ppAnnotBody">The first element rendered on email open. Your brand is seen before any editorial content.</p></div></div>
               <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">100% above the fold</strong><p class="ppAnnotBody">Visible without scrolling on every device — desktop, mobile, and tablet.</p></div></div>
               <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">Exclusive placement</strong><p class="ppAnnotBody">One brand per send date. When you run, you're the only sponsor in this slot.</p></div></div>
             </>)}
@@ -1085,13 +1092,12 @@ const { product } = Astro.props as { product: Product };
             {product.mockupType === "display" && (<>
               <div class="ppAnnot ppAnnot--primary"><div class="ppAnnotDot ppAnnotDot--lg"></div><div><strong class="ppAnnotTitle">3 positions simultaneously</strong><p class="ppAnnotBody">Leaderboard above every article, sidebar alongside content, and in-feed between editorial blocks — all at once.</p></div></div>
               <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">Run-of-site or category targeting</strong><p class="ppAnnotBody">Reach the full audience across all sections, or focus on Food & Drink, Real Estate, or Events.</p></div></div>
-              <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">Real-time impression reporting</strong><p class="ppAnnotBody">Live dashboard access so you can see exactly how your campaign performs — and adjust mid-flight.</p></div></div>
             </>)}
 
             {product.mockupType === "events-vip" && (<>
               <div class="ppAnnot ppAnnot--primary"><div class="ppAnnotDot ppAnnotDot--lg"></div><div><strong class="ppAnnotTitle">GoDo Picks — absolute first position</strong><p class="ppAnnotBody">Your card is the first thing every Events Hub visitor sees, before any scrolling, before any other listing. Editorial endorsement, not an algorithm slot.</p></div></div>
               <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">Pulsing Blueprint Blue border</strong><p class="ppAnnotBody">The animated glow border and "Trending" eye indicator visually separate your card from every standard listing below — unmissable even mid-scroll.</p></div></div>
-              <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">3 slots only — sells out weekly</strong><p class="ppAnnotBody">One of just three curated GoDo Picks per week. Book by Thursday for the following week's cycle — slots don't last.</p></div></div>
+              <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">3 slots only</strong><p class="ppAnnotBody">One of just three curated GoDo Picks per week. Book by Thursday for the following week's cycle.</p></div></div>
             </>)}
 
             {product.mockupType === "events-hi" && (<>
@@ -1103,7 +1109,7 @@ const { product } = Astro.props as { product: Product };
             {product.mockupType === "events-spotlight" && (<>
               <div class="ppAnnot ppAnnot--primary"><div class="ppAnnotDot ppAnnotDot--lg"></div><div><strong class="ppAnnotTitle">Injected at positions 3, 7 &amp; 11</strong><p class="ppAnnotBody">Placed at the natural scroll pauses in the Daily Lineup — where readers stop, evaluate, and decide whether to click. Discovery-mode intent at maximum.</p></div></div>
               <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">Native editorial format</strong><p class="ppAnnotBody">Matches the visual spec of organic listings exactly. The "Sponsored" label meets transparency standards while the format reads as a trusted local recommendation.</p></div></div>
-              <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">76k+ monthly readers, intent audience</strong><p class="ppAnnotBody">These readers came here specifically to find something to attend — a fundamentally higher-intent posture than a social impression or display click.</p></div></div>
+              <div class="ppAnnot"><div class="ppAnnotDot"></div><div><strong class="ppAnnotTitle">Intent audience</strong><p class="ppAnnotBody">These readers came here specifically to find something to attend — a fundamentally higher-intent posture than a social impression or display click.</p></div></div>
             </>)}
 
           </div>{/* /.ppAnnotGroup */}
@@ -1238,14 +1244,8 @@ const { product } = Astro.props as { product: Product };
   }
   .ppSkel--xs   { height: 5px; }
   .ppSkel--sm   { height: 8px; }
-  .ppSkel--md   { height: 10px; }
-  .ppSkel--lg   { height: 13px; }
   .ppSkel--dark { background: #cdd3db; }
-  .ppSkel--link { background: color-mix(in srgb, var(--brand1, #0077be) 50%, transparent); }
-  .ppSkel--20   { width: 20%; }
-  .ppSkel--30   { width: 30%; }
   .ppSkel--40   { width: 40%; }
-  .ppSkel--45   { width: 45%; }
   .ppSkel--50   { width: 50%; }
   .ppSkel--55   { width: 55%; }
   .ppSkel--60   { width: 60%; }
@@ -1270,29 +1270,7 @@ const { product } = Astro.props as { product: Product };
     50%       { box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand1, #0077be) 18%, transparent); }
   }
 
-  .ppAdZoneLabel {
-    font-size: 8px; font-weight: 900; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--brand1, #0077be);
-    margin-bottom: 6px;
-  }
-  .ppAdZoneLabel--inside { position: absolute; top: 8px; left: 10px; }
-
-  .ppAdZonePremiumBadge {
-    display: inline-block; font-size: 8px; font-weight: 900; letter-spacing: .12em;
-    text-transform: uppercase; background: var(--brand1, #0077be); color: #fff;
-    padding: 2px 7px; border-radius: 4px; margin-bottom: 6px;
-  }
-
   /* ── Ad zone image placeholders ── */
-  .ppAdZoneImgLarge  { width: 100%; height: 56px; border-radius: 6px; background: color-mix(in srgb, var(--brand1, #0077be) 20%, #e5e7eb); }
-  .ppAdZoneImgMid    { width: 100%; height: 36px; border-radius: 6px; background: color-mix(in srgb, var(--brand1, #0077be) 20%, #e5e7eb); }
-  .ppAdZoneImgPremium { width: 100%; height: 72px; border-radius: 6px; background: color-mix(in srgb, var(--brand1, #0077be) 20%, #e5e7eb); margin-top: 24px; }
-  .ppAdZoneLeaderImg { width: 100%; height: 30px; border-radius: 5px; background: color-mix(in srgb, var(--brand1, #0077be) 20%, #e5e7eb); }
-  .ppAdZoneInFeedImg { width: 100%; height: 22px; border-radius: 5px; background: color-mix(in srgb, var(--brand1, #0077be) 20%, #e5e7eb); }
-  .ppAdZoneSidebarImg { width: 100%; height: 90px; border-radius: 5px; background: color-mix(in srgb, var(--brand1, #0077be) 20%, #e5e7eb); }
-  .ppAdZoneFeatureHero { width: 100%; height: 70px; border-radius: 6px; background: color-mix(in srgb, var(--brand1, #0077be) 20%, #e5e7eb); }
-
-  .ppAdZoneTextContent { display: flex; flex-direction: column; gap: 4px; }
 
   /* ── Breadcrumb ── */
   .ppBreadcrumb { background: #fff; border-bottom: 1px solid #e5e7eb; }
@@ -1495,23 +1473,8 @@ const { product } = Astro.props as { product: Product };
   }
 
   /* Device containers */
-  .ppDevice { box-shadow: 0 24px 80px rgba(0,0,0,.14); }
 
   /* Email device */
-  .ppEmailShell {
-    width: 100%; max-width: 440px;
-    background: #fff; border: 1px solid #e5e7eb;
-    border-radius: 14px; overflow: hidden;
-    padding: 16px; display: flex; flex-direction: column; gap: 14px;
-  }
-  .ppEmailTop { display: flex; flex-direction: column; gap: 12px; }
-  .ppEmailBrand { display: flex; align-items: center; gap: 10px; }
-  .ppEmailLogo {
-    width: 32px; height: 32px; border-radius: 8px;
-    background: var(--brand1, #0077be); flex-shrink: 0;
-  }
-  .ppEmailDivider { height: 1px; background: #f0f0f0; }
-  .ppEmailSection { display: flex; flex-direction: column; gap: 5px; }
 
   /* Browser device */
   .ppBrowserShell {
@@ -1519,7 +1482,6 @@ const { product } = Astro.props as { product: Product };
     background: #fff; border: 1px solid #e5e7eb;
     border-radius: 14px; overflow: hidden;
   }
-  .ppBrowserShell--wide { max-width: 620px; }
 
   .ppBrowserChrome {
     background: #f5f5f7; padding: 8px 12px;
@@ -1531,8 +1493,6 @@ const { product } = Astro.props as { product: Product };
     width: 7px; height: 7px; border-radius: 50%; background: #ddd; display: block;
   }
   .ppBrowserUrl { flex: 1; }
-
-  .ppBrowserBody { padding: 14px; display: flex; flex-direction: column; gap: 6px; }
 
   /* Phone device */
   .ppPhoneShell {
@@ -1550,43 +1510,13 @@ const { product } = Astro.props as { product: Product };
   }
 
   /* Social specific */
-  .ppSocialNav {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 4px;
-  }
-  .ppSocialPostHeader { display: flex; align-items: center; gap: 8px; }
-  .ppSocialAvatar {
-    width: 26px; height: 26px; border-radius: 50%;
-    background: var(--brand1, #0077be); flex-shrink: 0;
-  }
-  .ppSocialImg {
-    width: 100%; height: 88px; border-radius: 8px;
-    background: color-mix(in srgb, var(--brand1, #0077be) 20%, #e5e7eb);
-  }
-  .ppSocialCaption { display: flex; flex-direction: column; }
-  .ppSocialActions { display: flex; gap: 10px; }
-  .ppAdSponsoredTag {
-    font-size: 9px; color: #aaa; font-weight: 500;
-  }
-  .ppSocialSecondPost { opacity: .35; }
 
   /* Display layout */
-  .ppDisplayLayout { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
   .ppDisplayColumns { display: flex; gap: 10px; }
   .ppDisplayMain { flex: 1; display: flex; flex-direction: column; gap: 5px; }
   .ppDisplaySidebar { width: 70px; flex-shrink: 0; }
 
   /* Specific ad zone variants */
-  .ppAdZone--emailHeader  { }
-  .ppAdZone--emailBanner  { }
-  .ppAdZone--emailPremium { min-height: 110px; }
-  .ppAdZone--textAd       { }
-  .ppAdZone--miniArticle  { }
-  .ppAdZone--featureArticle { }
-  .ppAdZone--social       { }
-  .ppAdZone--leaderboard  { }
-  .ppAdZone--inFeed       { }
-  .ppAdZone--sidebar      { height: 100%; }
 
   /* ── Value Proposition ── */
   .ppDescGrid {

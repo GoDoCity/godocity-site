@@ -1,5 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { getAdProgram } from "../../lib/advertiseConfig.js";
+
+// Audience figures live in advertiseConfig.js (single source of truth).
+const program = getAdProgram("daytona")!;
+const openRate = program.stat("openRate").value;
+const eventsReach = program.reach.events;
 ---
 
 <Base
@@ -116,14 +122,14 @@ import Base from "../../layouts/Base.astro";
                 </div>
                 <div class="glpMockCallout glpMockCallout--vip">
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 1v4l2.5 2.5" stroke="#0077be" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="5" r="4" stroke="#0077be" stroke-width="1.2"/></svg>
-                  Your event pulses at the top of GoDo Picks with live view counts — the single most-coveted slot on the page.
+                  Your event pulses at the top of GoDo Picks with live view counts — the first slot on the page.
                 </div>
               </div>
             </div>
 
             <div class="glpLineItemDesc">
-              <p><strong>Who It's For:</strong> Concert promoters, venue managers, and regional event brands who need maximum turnout. The GoDo VIP Headliner pins your event to the editorial top of the most-visited section of GoDoDaytona — the GoDo Picks carousel — with an animated blue border that immediately signals priority to every visitor.</p>
-              <p><strong>Why It Works:</strong> GoDo Picks is the first thing an engaged reader scans after the hero. Your event card gets a pulsing Blueprint Blue border, a live Trending view counter, and an "Editor's Choice" badge that signals editorial endorsement. Across 76k+ monthly impressions, that visual priority translates directly into ticket sales and foot traffic.</p>
+              <p><strong>Who It's For:</strong> Concert promoters, venue managers, and regional event brands who need maximum turnout. The GoDo VIP Headliner pins your event to the editorial top of the GoDoDaytona Events Hub — the GoDo Picks carousel — with an animated blue border that immediately signals priority to every visitor.</p>
+              <p><strong>Why It Works:</strong> GoDo Picks is the first thing an engaged reader scans after the hero. Your event card gets a pulsing Blueprint Blue border, a live Trending view counter, and an "Editor's Choice" badge that signals editorial endorsement. That visual priority puts your event first in front of readers deciding where to go.</p>
             </div>
           </div>
 
@@ -134,7 +140,7 @@ import Base from "../../layouts/Base.astro";
               <div class="glpLineItemMeta">
                 <span class="glpLineItemBadge glpLineItemBadge--news">✉ 2× per month</span>
                 <h3 class="glpLineItemName">Dedicated Newsletter Mentions</h3>
-                <p class="glpLineItemWhere">Morning Briefing · 5,000+ Daily Inboxes · 42% Open Rate</p>
+                <p class="glpLineItemWhere">Morning Briefing · {openRate} Avg. Open Rate</p>
               </div>
               <div class="glpLineItemPrice">
                 <span class="glpLineItemPriceVal">$300</span>
@@ -166,14 +172,14 @@ import Base from "../../layouts/Base.astro";
                 </div>
                 <div class="glpMockCallout glpMockCallout--news">
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><rect x="1" y="2" width="8" height="6" rx="1.5" stroke="#0077be" stroke-width="1.2"/><path d="M1 4l4 2.5L9 4" stroke="#0077be" stroke-width="1.2"/></svg>
-                  Your mention appears twice per month — woven into the editorial flow where 5,000+ locals trust what they read.
+                  Your mention appears twice per month — woven into the editorial flow locals trust.
                 </div>
               </div>
             </div>
 
             <div class="glpLineItemDesc">
-              <p><strong>Who It's For:</strong> Any brand that wants recurring presence in the daily routine of Daytona's most engaged residents. Two mentions per month means you stay visible even between events — building name recognition and cultivating repeat attendance.</p>
-              <p><strong>Why It Works:</strong> With a 42% open rate, the GoDoDaytona morning briefing reaches people when they're actively planning their week. A native editorial mention in that context carries far more weight than a display ad — it reads as a recommendation, not an interruption. Two placements spaced through the month keeps your event top-of-mind from announcement to show night.</p>
+              <p><strong>Who It's For:</strong> Any brand that wants recurring presence in the morning routine of Daytona newsletter readers. Two mentions per month means you stay visible even between events — building name recognition and cultivating repeat attendance.</p>
+              <p><strong>Why It Works:</strong> With a {openRate} average open rate, the GoDoDaytona morning briefing reaches people when they're actively planning their week. A native editorial mention in that context carries far more weight than a display ad — it reads as a recommendation, not an interruption. Two placements spaced through the month keeps your event top-of-mind from announcement to show night.</p>
             </div>
           </div>
 
@@ -198,12 +204,12 @@ import Base from "../../layouts/Base.astro";
           </div>
           <div class="glpValueRow">
             <span class="glpValueRowName">★ GoDo VIP Headliner <em>(Events Hub)</em></span>
-            <span>76k+ monthly impressions</span>
+            <span>{eventsReach.value} · {eventsReach.label}</span>
             <span class="glpValueRowPrice">$375 / week</span>
           </div>
           <div class="glpValueRow">
             <span class="glpValueRowName">✉ Newsletter Mention × 2 <em>(Morning Briefing)</em></span>
-            <span>5,000+ inboxes · 42% open rate</span>
+            <span>{openRate} avg. open rate</span>
             <span class="glpValueRowPrice">$300 total</span>
           </div>
           <div class="glpValueRow glpValueRow--subtotal">

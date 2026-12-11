@@ -2,11 +2,20 @@
 import Base from "../../../layouts/Base.astro";
 import AdSlot from "../../../components/AdSlot.astro";
 import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
+import { getAdProgram, STAT_KIND_LABELS as statNote } from "../../../lib/advertiseConfig.js";
+import { INQUIRY_MESSAGES } from "../../../lib/advertiseInquiry.js";
+
+// Stats + Founding Partner content/availability live in advertiseConfig.js.
+const program = getAdProgram("daytona");
+const stats = program?.audienceStats;
+const fp = program?.foundingPartners;
+const openStat = program?.stat("openRate");
+const clickStat = program?.stat("clickRate");
 ---
 
 <Base
-  title="Advertise with GoDoDaytona | 2026 Media Kit"
-  subtitle="Partner with Daytona Beach's most engaged local audience."
+  title="Advertise with GoDoDaytona | Media Kit"
+  subtitle="Partner with an engaged, hyperlocal Greater Daytona Beach audience."
   cityBase="daytona"
 >
 
@@ -17,11 +26,13 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
     <div class="adHeroOverlay" aria-hidden="true"></div>
     <div class="adHeroInner">
       <p class="adHeroEyebrow">Media &amp; Partnership Opportunities</p>
-      <h1 class="adHeroTitle">Connect with Daytona's<br>Most Engaged Audience.</h1>
+      <h1 class="adHeroTitle">Connect with Daytona's<br>Engaged Local Audience.</h1>
       <p class="adHeroSub">We help local brands tell their stories to the people who make this city move.</p>
       <div class="adHeroCtas">
-        <a href="#contact" class="adBtnBlack">Request Our 2026 Media Kit</a>
-        <a href="#products" class="adBtnGhost">View Partnership Options ↓</a>
+        <a href="#contact" class="adBtnBlack">Request Our Media Kit</a>
+        {fp
+          ? <a href="#founding-partners" class="adBtnGhost">Founding Partner Program ↓</a>
+          : <a href="#products" class="adBtnGhost">View Partnership Options ↓</a>}
       </div>
     </div>
   </section>
@@ -83,7 +94,7 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
           <span class="adBundleItemIcon" aria-hidden="true">✉</span>
           <div class="adBundleItemBody">
             <strong class="adBundleItemName">2× Newsletter Mentions</strong>
-            <span class="adBundleItemNote">Native editorial integration · 5,000+ inboxes</span>
+            <span class="adBundleItemNote">Native editorial integration · morning newsletter</span>
           </div>
           <span class="adBundleItemVal">$300 value</span>
         </div>
@@ -126,7 +137,7 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
               </svg>
             </div>
             <h3 class="pillarName">The Daily</h3>
-            <p class="pillarDesc">Your essential morning briefing — curated Daytona news and stories delivered fresh every weekday to thousands of engaged inboxes.</p>
+            <p class="pillarDesc">Your essential morning briefing — curated Daytona news and stories delivered fresh to engaged local inboxes.</p>
           </div>
 
           <div class="pillarCard">
@@ -281,36 +292,82 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
     <!-- ═══════════════════════════════════════════
          4. PERFORMANCE STATS — The Proof
     ═══════════════════════════════════════════ -->
-    <section class="adSection adSection--dark">
+    {stats && (
+    <section class="adSection adSection--dark" id="audience">
       <div class="adWrap">
         <div class="adSectionHead adSectionHead--center adSectionHead--onDark">
-          <span class="adEyebrow adEyebrow--onDark">The Proof</span>
-          <h2 class="adTitle adTitle--onDark">Numbers that move the needle.</h2>
+          <span class="adEyebrow adEyebrow--onDark">{stats.eyebrow}</span>
+          <h2 class="adTitle adTitle--onDark">{stats.heading}</h2>
         </div>
         <div class="statsGrid">
-
-          <div class="statCard">
-            <div class="statNum">25,000+</div>
-            <div class="statLabel">Monthly Active Readers</div>
-            <div class="statNote">Across email, web &amp; social</div>
-          </div>
-
-          <div class="statCard statCard--featured">
-            <div class="statFeaturedLabel">Star Metric</div>
-            <div class="statNum">42%</div>
-            <div class="statLabel">Average Open Rate</div>
-            <div class="statNote">2× the industry average of 21%</div>
-          </div>
-
-          <div class="statCard">
-            <div class="statNum">10,000+</div>
-            <div class="statLabel">Social Media Followers</div>
-            <div class="statNote">Highly engaged local community</div>
-          </div>
-
+          {stats.items.map((s) => (
+            <div class={`statCard${s.featured ? " statCard--featured" : ""}`}>
+              <div class="statNum">{s.value}</div>
+              <div class="statLabel">{s.label}</div>
+              <div class={`statNote statNote--${s.kind}`}>{statNote[s.kind]}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
+    )}
+
+    <!-- ═══════════════════════════════════════════
+         4b. FOUNDING PARTNER PROGRAM (advertiseConfig.js)
+    ═══════════════════════════════════════════ -->
+    {fp && (
+    <section class="adSection fpSection" id="founding-partners">
+      <div class="adWrap">
+        <div class="adSectionHead adSectionHead--center fpHead">
+          <span class="adEyebrow">{fp.eyebrow}</span>
+          <h2 class="adTitle">{fp.headline}</h2>
+          <p class="adSubtitle fpLede">{fp.description}</p>
+          <p class="fpCount">
+            <span class="fpCountDot" aria-hidden="true"></span>
+            {fp.totalRemaining > 0
+              ? <>Limited to <strong>{fp.totalSlots}</strong> founding partnerships · <strong>{fp.totalRemaining}</strong> available</>
+              : <>All <strong>{fp.totalSlots}</strong> founding partnerships are taken — join the waitlist</>}
+          </p>
+        </div>
+
+        <div class="fpGrid">
+          {fp.tiers.map((t) => (
+            <article class={`fpCard fpCard--${t.id}${t.highlight ? " fpCard--highlight" : ""}${t.remaining === 0 ? " fpCard--full" : ""}`}>
+              {t.badge && <span class="fpRibbon">{t.badge}</span>}
+              <h3 class="fpName">{t.name}</h3>
+              <div class="fpPrice">
+                <span class="fpPriceNum">${t.price}</span>
+                <span class="fpPriceUnit">/ month</span>
+              </div>
+              <p class={`fpAvail${t.remaining === 0 ? " fpAvail--full" : ""}`}>
+                {t.remaining === 0
+                  ? "Fully claimed · Waitlist open"
+                  : `${t.remaining} of ${t.slots} partnerships available`}
+              </p>
+              <ul class="fpBenefits">
+                {t.includes && <li class="fpBenefit fpBenefit--includes">All {t.includes} benefits</li>}
+                {t.benefits.map((b) => <li class="fpBenefit">{b}</li>)}
+              </ul>
+              <a
+                href={`#contact`}
+                class="fpCta"
+                data-fp-tier={t.id}
+              >{t.remaining === 0 ? "Join the Waitlist" : fp.ctaLabel} →</a>
+            </article>
+          ))}
+        </div>
+
+        <ul class="fpTerms">
+          {fp.terms.map((term) => <li>{term}</li>)}
+        </ul>
+
+        <div class="fpMainCta">
+          <a href="#contact" class="fpMainBtn" data-fp-tier="">{fp.ctaLabel} →</a>
+          <p class="fpMainNote">Or email <a href="mailto:sales@godocity.com?subject=Founding%20Partner%20Program">sales@godocity.com</a></p>
+        </div>
+      </div>
+    </section>
+    )}
 
     <!-- ═══════════════════════════════════════════
          5. PARTNERSHIP PRODUCTS — 4 Cards
@@ -335,7 +392,7 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
               <span class="productBadge">Most Popular</span>
             </div>
             <h3 class="productName">Own the Morning</h3>
-            <p class="productDesc">Your brand in the inbox before the first coffee. Our daily briefing reaches thousands of local readers right as they start their day — primed, present, and ready to engage.</p>
+            <p class="productDesc">Your brand in the inbox before the first coffee. Our morning briefing reaches local readers right as they start their day — primed, present, and ready to engage.</p>
             <div class="productBestFor"><strong>Best for:</strong> Brand awareness &amp; direct response</div>
             <div class="productSlotPreview">
               <span class="slotLabel">Slot Preview</span>
@@ -583,131 +640,6 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
     </section>
 
     <!-- ═══════════════════════════════════════════
-         6b. LOGO STRIP — Building the Blueprint
-    ═══════════════════════════════════════════ -->
-    <section class="adSection adSection--logoStrip">
-      <div class="adWrap">
-        <div class="logoStripHead">
-          <span class="adEyebrow">Our Partners</span>
-          <h2 class="logoStripTitle">Building the Blueprint with Daytona's Best.</h2>
-          <p class="logoStripSub">These local brands chose GoDoDaytona to reach the audience that matters most.</p>
-        </div>
-        <div class="logoStripGrid">
-          <div class="logoStripItem" aria-label="Partner logo placeholder">
-            <div class="logoPlaceholder">
-              <svg width="44" height="20" viewBox="0 0 44 20" fill="none" aria-hidden="true">
-                <rect x="0" y="6" width="14" height="8" rx="2" fill="currentColor"/>
-                <rect x="17" y="2" width="10" height="16" rx="2" fill="currentColor" opacity=".6"/>
-                <rect x="30" y="4" width="14" height="12" rx="2" fill="currentColor" opacity=".35"/>
-              </svg>
-              <span>Daytona Partner</span>
-            </div>
-          </div>
-          <div class="logoStripItem" aria-label="Partner logo placeholder">
-            <div class="logoPlaceholder">
-              <svg width="40" height="20" viewBox="0 0 40 20" fill="none" aria-hidden="true">
-                <circle cx="10" cy="10" r="8" fill="currentColor"/>
-                <rect x="22" y="4" width="18" height="12" rx="2" fill="currentColor" opacity=".5"/>
-              </svg>
-              <span>Local Brand</span>
-            </div>
-          </div>
-          <div class="logoStripItem" aria-label="Partner logo placeholder">
-            <div class="logoPlaceholder">
-              <svg width="38" height="20" viewBox="0 0 38 20" fill="none" aria-hidden="true">
-                <rect x="0" y="0" width="16" height="20" rx="3" fill="currentColor" opacity=".55"/>
-                <rect x="20" y="5" width="18" height="10" rx="2" fill="currentColor"/>
-              </svg>
-              <span>Volusia Business</span>
-            </div>
-          </div>
-          <div class="logoStripItem" aria-label="Partner logo placeholder">
-            <div class="logoPlaceholder">
-              <svg width="42" height="20" viewBox="0 0 42 20" fill="none" aria-hidden="true">
-                <path d="M0 10 L8 2 L16 10 L8 18 Z" fill="currentColor" opacity=".6"/>
-                <rect x="20" y="3" width="22" height="14" rx="2" fill="currentColor"/>
-              </svg>
-              <span>Area Partner</span>
-            </div>
-          </div>
-          <div class="logoStripItem" aria-label="Partner logo placeholder">
-            <div class="logoPlaceholder">
-              <svg width="36" height="20" viewBox="0 0 36 20" fill="none" aria-hidden="true">
-                <circle cx="10" cy="10" r="9" fill="currentColor" opacity=".45"/>
-                <circle cx="26" cy="10" r="9" fill="currentColor" opacity=".7"/>
-              </svg>
-              <span>Local Favorite</span>
-            </div>
-          </div>
-          <div class="logoStripItem" aria-label="Partner logo placeholder">
-            <div class="logoPlaceholder">
-              <svg width="44" height="20" viewBox="0 0 44 20" fill="none" aria-hidden="true">
-                <rect x="0" y="7" width="20" height="6" rx="1.5" fill="currentColor" opacity=".5"/>
-                <rect x="24" y="2" width="20" height="16" rx="3" fill="currentColor"/>
-              </svg>
-              <span>Beach District Co.</span>
-            </div>
-          </div>
-        </div>
-        <p class="logoStripCta">Your logo here? <a href="#contact">Let's talk.</a></p>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════
-         7. TESTIMONIALS — What Our Partners Are Saying
-    ═══════════════════════════════════════════ -->
-    <section class="adSection adSection--testimonials">
-      <div class="adWrap">
-        <div class="adSectionHead adSectionHead--center">
-          <span class="adEyebrow">Partner Stories</span>
-          <h2 class="adTitle">What Our Partners Are Saying.</h2>
-        </div>
-        <div class="testimonialsGrid">
-
-          <figure class="testimonialCard">
-            <blockquote class="testimonialQuote">
-              "GoDoDaytona put our new restaurant in front of exactly the right people. We were fully booked within our first week of the campaign."
-            </blockquote>
-            <figcaption class="testimonialAuthor">
-              <div class="testimonialAvatar" aria-hidden="true">S</div>
-              <div>
-                <strong class="testimonialName">Sarah M.</strong>
-                <span class="testimonialRole">Owner, The Coastal Table</span>
-              </div>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonialCard testimonialCard--featured">
-            <blockquote class="testimonialQuote">
-              "The newsletter sponsorship delivered a 3× return on our investment in the first month. The audience engagement here is unlike anything else in Volusia County."
-            </blockquote>
-            <figcaption class="testimonialAuthor">
-              <div class="testimonialAvatar" aria-hidden="true">J</div>
-              <div>
-                <strong class="testimonialName">James R.</strong>
-                <span class="testimonialRole">Marketing Director, Volusia Realty Group</span>
-              </div>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonialCard">
-            <blockquote class="testimonialQuote">
-              "Working with GoDo felt like partnering with a neighbor who genuinely cares about the community as much as we do. That authenticity comes through."
-            </blockquote>
-            <figcaption class="testimonialAuthor">
-              <div class="testimonialAvatar" aria-hidden="true">P</div>
-              <div>
-                <strong class="testimonialName">Priya K.</strong>
-                <span class="testimonialRole">Director, Daytona Arts Alliance</span>
-              </div>
-            </figcaption>
-          </figure>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════
          8. SELF-SERVICE PRODUCT MENU
     ═══════════════════════════════════════════ -->
     <section class="adSection" id="self-service">
@@ -720,17 +652,21 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
 
         <!-- Impact Bar — GoDo Stats -->
         <div class="impactBar">
+          {clickStat && (
           <div class="impactStat">
-            <div class="impactNum">76k+</div>
-            <div class="impactLabel">Monthly Local Impressions</div>
-            <div class="impactTag">High-Trust Reach</div>
+            <div class="impactNum">{clickStat.value}</div>
+            <div class="impactLabel">{clickStat.label}</div>
+            <div class="impactTag">Readers Who Act</div>
           </div>
+          )}
           <div class="impactDivider" aria-hidden="true"></div>
+          {openStat && (
           <div class="impactStat impactStat--featured">
-            <div class="impactNum">42%</div>
-            <div class="impactLabel">Avg. Open Rate</div>
+            <div class="impactNum">{openStat.value}</div>
+            <div class="impactLabel">{openStat.label}</div>
             <div class="impactTag">Deep Engagement</div>
           </div>
+          )}
           <div class="impactDivider" aria-hidden="true"></div>
           <div class="impactStat">
             <div class="impactNum">Daytona</div>
@@ -770,12 +706,8 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
               <div class="catalogCardBody">
                 <span class="catalogCardBadge catalogCardBadge--pill">MOST POPULAR</span>
                 <h4 class="catalogCardName">The Top Line</h4>
-                <p class="catalogCardHook">The very first thing 5,000+ locals see every weekday morning.</p>
+                <p class="catalogCardHook">The very first thing newsletter readers see every morning.</p>
                 <span class="catalogCardPrice">From $275 / insertion</span>
-                <span class="catalogCardScarcity">
-                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="#ef4444"/></svg>
-                  Booking for June 2026 — limited dates
-                </span>
               </div>
               <span class="catalogCardArrow" aria-hidden="true">→</span>
             </a>
@@ -860,7 +792,7 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
 
         <!-- Events Hub placements -->
         <div class="productCatalogGroup">
-          <h3 class="catalogGroupLabel">Events Hub · 2026 Rates</h3>
+          <h3 class="catalogGroupLabel">Events Hub · Rates</h3>
           <div class="productCatalogGrid">
 
             <a href="/daytona/advertise/products/event-ticker/" class="catalogCard catalogCard--featured" id="card-top-ticker" data-tier="ticker">
@@ -900,7 +832,7 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
                 <span class="catalogCardPrice">$375 / week</span>
                 <span class="catalogCardScarcity">
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="#ef4444"/></svg>
-                  Only 3 slots — always sells out
+                  Only 3 slots per week
                 </span>
               </div>
               <span class="catalogCardArrow" aria-hidden="true">→</span>
@@ -934,7 +866,7 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
               <div class="catalogCardBody">
                 <span class="catalogCardBadge">In-Feed · Best For Events</span>
                 <h4 class="catalogCardName">Event Spotlight</h4>
-                <p class="catalogCardHook">Native in-feed placement reaching 76k+ monthly readers right as they browse upcoming events.</p>
+                <p class="catalogCardHook">Native in-feed placement reaching local readers right as they browse upcoming events.</p>
                 <span class="catalogCardPrice">$150 / week</span>
               </div>
               <span class="catalogCardArrow" aria-hidden="true">→</span>
@@ -959,7 +891,7 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
               <div class="catalogCardBody">
                 <span class="catalogCardBadge catalogCardBadge--premium">Above the Fold · Sidebar</span>
                 <h4 class="catalogCardName">★ VIP Headliner — Article &amp; DIY Sidebar</h4>
-                <p class="catalogCardHook">The very first element readers see in the right-rail sidebar on every Topics article and DIY guide page. Positioned above the newsletter opt-in, immediately visible above the fold. 76k+ monthly impressions.</p>
+                <p class="catalogCardHook">The very first element readers see in the right-rail sidebar on every Topics article and DIY guide page. Positioned above the newsletter opt-in, immediately visible above the fold.</p>
                 <span class="catalogCardPrice">$375 / week</span>
                 <span class="catalogCardScarcity">
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="#ef4444"/></svg>
@@ -1118,14 +1050,14 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
 
           <div class="adFormLeft">
             <span class="adEyebrow adEyebrow--onDark">Get Started</span>
-            <h2 class="adFormTitle">Request Our<br>2026 Media Kit</h2>
+            <h2 class="adFormTitle">Request Our<br>Media Kit</h2>
             <p class="adFormSub">Tell us about your brand and we'll send over our full rate card, audience data, and editorial calendar within 24 hours.</p>
             <ul class="adFormPerks">
               <li>
                 <span class="adPerkIcon" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
-                Full 2026 rate card included
+                Full current rate card included
               </li>
               <li>
                 <span class="adPerkIcon" aria-hidden="true">
@@ -1152,34 +1084,36 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
           <div class="adFormRight">
             <form
               class="adForm"
-              name="advertise-2026"
+              id="adInquiryForm"
+              name="advertise-inquiry"
               method="POST"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
-              action="/daytona/advertise/thanks/"
+              action="/api/advertise-inquiry"
             >
-              <input type="hidden" name="form-name" value="advertise-2026" />
+              <input type="hidden" name="market" value="daytona" />
+              <input type="hidden" name="startedAt" id="adStartedAt" value="" />
               <input class="adFormHoney" type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+              <div class="adFormStatus" id="adFormStatus" role="alert" aria-live="assertive" hidden></div>
 
               <div class="adFormRow">
                 <div class="adField">
                   <label class="adLabel" for="adFullName">Full Name <span class="adRequired">*</span></label>
-                  <input class="adInput" type="text" id="adFullName" name="fullName" placeholder="Jane Smith" required />
+                  <input class="adInput" type="text" id="adFullName" name="fullName" placeholder="Jane Smith" autocomplete="name" maxlength="100" required />
                 </div>
                 <div class="adField">
                   <label class="adLabel" for="adBusiness">Business Name <span class="adRequired">*</span></label>
-                  <input class="adInput" type="text" id="adBusiness" name="businessName" placeholder="Acme Co." required />
+                  <input class="adInput" type="text" id="adBusiness" name="businessName" placeholder="Acme Co." autocomplete="organization" maxlength="120" required />
                 </div>
               </div>
 
               <div class="adFormRow">
                 <div class="adField">
                   <label class="adLabel" for="adEmail">Email Address <span class="adRequired">*</span></label>
-                  <input class="adInput" type="email" id="adEmail" name="email" placeholder="jane@acme.com" required />
+                  <input class="adInput" type="email" id="adEmail" name="email" placeholder="jane@acme.com" autocomplete="email" maxlength="254" required />
                 </div>
                 <div class="adField">
                   <label class="adLabel" for="adWebsite">Website</label>
-                  <input class="adInput" type="url" id="adWebsite" name="website" placeholder="https://acme.com" />
+                  <input class="adInput" type="text" inputmode="url" id="adWebsite" name="website" placeholder="acme.com" autocomplete="url" maxlength="300" />
                 </div>
               </div>
 
@@ -1202,11 +1136,24 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
                   <label class="adCheck"><input type="checkbox" name="interest" value="branded-content" /><span>Branded Content</span></label>
                   <label class="adCheck"><input type="checkbox" name="interest" value="social" /><span>Social Spotlights</span></label>
                   <label class="adCheck"><input type="checkbox" name="interest" value="events" /><span>Event Integration</span></label>
+                  {fp && <label class="adCheck"><input type="checkbox" name="interest" value="founding-partner" id="adFpInterest" /><span>Founding Partner Program</span></label>}
                 </div>
               </div>
 
-              <button type="submit" class="adFormSubmit">
-                Request Our 2026 Media Kit →
+              {fp && (
+              <div class="adField">
+                <label class="adLabel" for="adFpTier">Founding Partner Tier</label>
+                <select class="adInput adSelect" id="adFpTier" name="foundingPartnerTier">
+                  <option value="">Not sure yet / not applicable</option>
+                  {fp.tiers.map((t) => (
+                    <option value={t.id}>{t.name} — ${t.price}/month{t.remaining === 0 ? " (waitlist)" : ""}</option>
+                  ))}
+                </select>
+              </div>
+              )}
+
+              <button type="submit" class="adFormSubmit" id="adFormSubmit">
+                Request Our Media Kit →
               </button>
               <p class="adFormDisclaimer">We respect your privacy. Your info is never sold or shared.</p>
             </form>
@@ -1224,9 +1171,9 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
       <div class="adFinalCtaInner">
         <span class="adEyebrow adEyebrow--onDark">Get In the Mix</span>
         <h2 class="adFinalCtaTitle">Ready to become part of<br>the local conversation?</h2>
-        <p class="adFinalCtaSub">Thousands of Daytona locals open our newsletter every morning, browse our site every day, and follow our feeds in real time. Your brand belongs in that conversation.</p>
+        <p class="adFinalCtaSub">Daytona locals open our newsletter, browse our site, and follow our feeds to keep up with their city. Your brand belongs in that conversation.</p>
         <div class="adFinalCtaBtns">
-          <a href="#contact" class="adBtnBlack">Download the 2026 Media Kit</a>
+          <a href="#contact" class="adBtnBlack">Request the Media Kit</a>
           <a href="#self-service" class="adBtnGhost">Start Self-Service ↑</a>
         </div>
       </div>
@@ -1244,7 +1191,91 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
 
 </Base>
 
+<script is:inline define:vars={{ inquiryMessages: INQUIRY_MESSAGES }}>
+// Advertising inquiry form → /api/advertise-inquiry (functions/api/advertise-inquiry.js).
+// Without JavaScript the form still posts and the function redirects; this
+// script adds inline validation, a sending state and in-page error feedback.
+(function () {
+  var form = document.getElementById('adInquiryForm');
+  if (!form) return;
+  var status = document.getElementById('adFormStatus');
+  var submit = document.getElementById('adFormSubmit');
+  var started = document.getElementById('adStartedAt');
+  var label = submit ? submit.textContent : '';
+  var FIELD = { name: 'adFullName', business: 'adBusiness', email: 'adEmail', website: 'adWebsite', budget: 'adBudget', tier: 'adFpTier', spam: 'adFullName' };
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  if (started) started.value = String(Date.now());
+
+  function show(msg, kind) {
+    if (!status) return;
+    status.hidden = !msg;
+    status.className = 'adFormStatus' + (kind ? ' adFormStatus--' + kind : '');
+    status.innerHTML = '';
+    if (!msg) return;
+    status.appendChild(document.createTextNode(msg));
+  }
+  function mark(code) {
+    form.querySelectorAll('[aria-invalid="true"]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    var el = FIELD[code] && document.getElementById(FIELD[code]);
+    if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); }
+  }
+  function clientCheck() {
+    var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    if (!v('adFullName')) return 'name';
+    if (!v('adBusiness')) return 'business';
+    if (!EMAIL_RE.test(v('adEmail'))) return 'email';
+    var w = v('adWebsite');
+    if (w && !/^(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/i.test(w)) return 'website';
+    return null;
+  }
+
+  // Coming back from a no-JS failure redirect (?inquiry=<code>).
+  var code = new URLSearchParams(location.search).get('inquiry');
+  if (code && inquiryMessages[code]) { show(inquiryMessages[code], 'error'); mark(code); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var problem = clientCheck();
+    if (problem) { show(inquiryMessages[problem], 'error'); mark(problem); return; }
+    mark(null);
+    show('');
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (res) { return res.json().catch(function () { return { ok: false, code: 'server' }; }); })
+      .then(function (data) {
+        if (data && data.ok) { location.href = data.redirect || '/daytona/advertise/thanks/'; return; }
+        var c = (data && data.code) || 'server';
+        show((data && data.error) || inquiryMessages[c] || inquiryMessages.server, 'error');
+        mark(c);
+        submit.disabled = false;
+        submit.textContent = label;
+      })
+      .catch(function () {
+        show(inquiryMessages.delivery_failed, 'error');
+        submit.disabled = false;
+        submit.textContent = label;
+      });
+  });
+})();
+</script>
+
 <script is:inline>
+// Founding Partner CTAs: pre-select the program (and tier) in the inquiry form.
+(function () {
+  var interest = document.getElementById('adFpInterest');
+  var tier = document.getElementById('adFpTier');
+  document.querySelectorAll('[data-fp-tier]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (interest) interest.checked = true;
+      var id = a.getAttribute('data-fp-tier');
+      if (tier && id) tier.value = id;
+    });
+  });
+})();
+
 (function () {
   var btn = document.getElementById('routerBtn');
   if (!btn) return;
@@ -1499,19 +1530,23 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
   }
 
   /* ═══════════════════════════════════════════════════════════
-     4. STATS — The Proof
+     4. AUDIENCE STATS — five-up grid (advertiseConfig.js)
   ═══════════════════════════════════════════════════════════ */
   .statsGrid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
   }
-  @media (max-width: 768px) { .statsGrid { grid-template-columns: 1fr; gap: 16px; } }
+  @media (max-width: 1100px) { .statsGrid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 768px) {
+    .statsGrid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .statsGrid .statCard--featured { grid-column: 1 / -1; }
+  }
 
   .statCard {
     border: 1px solid rgba(255,255,255,.10);
     border-radius: 18px;
-    padding: 40px 32px;
+    padding: 32px 18px;
     text-align: center;
     background: rgba(255,255,255,.04);
     position: relative;
@@ -1528,14 +1563,8 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
   .statCard--featured .statLabel,
   .statCard--featured .statNote { color: #fff; }
 
-  .statFeaturedLabel {
-    font-size: 10px; font-weight: 900; letter-spacing: .14em;
-    text-transform: uppercase; color: rgba(255,255,255,.75);
-    margin-bottom: 12px;
-  }
-
   .statNum {
-    font-size: clamp(40px, 5vw, 56px); font-weight: 900;
+    font-size: clamp(34px, 3.6vw, 48px); font-weight: 900;
     letter-spacing: -0.04em; line-height: 1;
     color: #fff; margin-bottom: 10px;
   }
@@ -1677,6 +1706,14 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
   @media (max-width: 480px) { .adForm { padding: 24px 20px; } }
 
   .adFormHoney { display: none; }
+
+  .adFormStatus {
+    padding: 12px 14px; border-radius: 10px;
+    font-size: 14px; line-height: 1.5; font-weight: 600;
+  }
+  .adFormStatus--error { background: #fef2f2; color: #b91c1c; border: 1.5px solid #fecaca; }
+  .adInput[aria-invalid="true"] { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,.12); }
+  .adFormSubmit:disabled { opacity: .65; cursor: wait; transform: none; }
 
   .adFormRow {
     display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
@@ -1918,80 +1955,164 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
     font-size: 14px; line-height: 1.6; color: #666; margin: 0;
   }
 
+  /* Stat source label: Measured / Goal / Planned */
+  .statNote--measured,
+  .statNote--goal,
+  .statNote--planned {
+    display: inline-block; margin-top: 4px;
+    font-size: 10px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.18);
+  }
+  .statCard--featured .statNote--measured { border-color: rgba(255,255,255,.45); }
+
   /* ═══════════════════════════════════════════════════════════
-     7. TESTIMONIALS
+     4b. FOUNDING PARTNER PROGRAM
   ═══════════════════════════════════════════════════════════ */
-  .adSection--testimonials { background: #f3f4f6; }
-
-  .testimonialsGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+  .fpSection {
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, color-mix(in srgb, var(--brand1, #0077be) 10%, transparent) 0%, transparent 70%),
+      #fff;
+    border-bottom: 1px solid #e5e7eb;
   }
-  @media (max-width: 900px) { .testimonialsGrid { grid-template-columns: 1fr; gap: 18px; } }
+  .fpHead { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .fpLede { margin: 14px auto 0; max-width: 680px; }
 
-  .testimonialCard {
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 18px;
-    padding: 32px 28px;
-    margin: 0;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
-    transition: box-shadow 180ms, transform 180ms;
+  .fpCount {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin: 22px 0 0; padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; color: #333;
+    background: color-mix(in srgb, var(--brand1, #0077be) 8%, white);
+    border: 1px solid color-mix(in srgb, var(--brand1, #0077be) 28%, transparent);
   }
-  .testimonialCard:hover {
-    box-shadow: 0 12px 40px rgba(0,0,0,.10);
-    transform: translateY(-2px);
-  }
-
-  .testimonialCard--featured {
+  .fpCount strong { color: #111; font-weight: 900; }
+  .fpCountDot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
     background: var(--brand1, #0077be);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand1, #0077be) 20%, transparent);
+  }
+
+  .fpGrid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; align-items: stretch;
+  }
+  @media (max-width: 960px) {
+    .fpGrid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+  }
+
+  .fpCard {
+    position: relative;
+    display: flex; flex-direction: column;
+    background: #fff; border: 1.5px solid #e5e7eb;
+    border-top: 5px solid color-mix(in srgb, var(--brand1, #0077be) 35%, white);
+    border-radius: 20px; padding: 34px 28px 28px;
+    transition: box-shadow 180ms, transform 180ms, border-color 180ms;
+  }
+  .fpCard:hover { box-shadow: 0 16px 48px rgba(0,0,0,.10); transform: translateY(-3px); }
+
+  .fpCard--featured { border-top-color: var(--brand1, #0077be); }
+  .fpCard--premier {
+    background: linear-gradient(160deg, #0a1628 0%, #0f2240 60%, #091830 100%);
+    border-color: #0f2240; border-top-color: #f5b301; color: #fff;
+  }
+  .fpCard--premier .fpName,
+  .fpCard--premier .fpPriceNum { color: #fff; }
+  .fpCard--premier .fpPriceUnit,
+  .fpCard--premier .fpBenefit { color: rgba(255,255,255,.82); }
+  .fpCard--premier .fpBenefit::before { background: #f5b301; color: #0a1628; }
+  .fpCard--premier .fpBenefit--includes { color: #fff; }
+  .fpCard--premier .fpAvail { color: #f5b301; background: rgba(245,179,1,.12); border-color: rgba(245,179,1,.4); }
+  .fpCard--premier .fpCta { background: #f5b301; color: #0a1628; border-color: #f5b301; }
+  .fpCard--premier .fpCta:hover { background: #ffc629; border-color: #ffc629; }
+
+  .fpCard--highlight {
     border-color: var(--brand1, #0077be);
+    box-shadow: 0 18px 50px color-mix(in srgb, var(--brand1, #0077be) 20%, transparent);
   }
-  .testimonialCard--featured .testimonialQuote,
-  .testimonialCard--featured .testimonialName,
-  .testimonialCard--featured .testimonialRole { color: #fff; }
-  .testimonialCard--featured .testimonialRole { opacity: .75; }
-  .testimonialCard--featured .testimonialAvatar {
-    background: rgba(255,255,255,.2);
-    color: #fff;
+  @media (min-width: 961px) { .fpCard--highlight { transform: translateY(-10px); } .fpCard--highlight:hover { transform: translateY(-13px); } }
+
+  .fpRibbon {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 999px; white-space: nowrap;
+    background: var(--brand1, #0077be); color: #fff;
   }
 
-  .testimonialQuote {
-    font-size: 16px; line-height: 1.7; color: #333;
-    font-style: italic; margin: 0;
-    position: relative; padding-left: 20px;
+  .fpName {
+    font-size: 20px; font-weight: 900; letter-spacing: -0.02em;
+    color: #111; margin: 0 0 14px;
   }
-  .testimonialQuote::before {
-    content: "\201C";
-    position: absolute; left: 0; top: -4px;
-    font-size: 40px; line-height: 1; font-style: normal;
-    color: var(--brand1, #0077be); opacity: .35;
-    font-family: Georgia, serif;
+  .fpPrice { display: flex; align-items: baseline; gap: 6px; margin-bottom: 14px; }
+  .fpPriceNum {
+    font-size: clamp(40px, 4.4vw, 52px); font-weight: 900;
+    letter-spacing: -0.04em; line-height: 1; color: #111;
   }
-  .testimonialCard--featured .testimonialQuote::before { color: #fff; opacity: .4; }
+  .fpPriceUnit { font-size: 15px; font-weight: 700; color: #666; }
 
-  .testimonialAuthor {
-    display: flex; align-items: center; gap: 12px;
-  }
-
-  .testimonialAvatar {
-    width: 42px; height: 42px; border-radius: 50%;
-    background: color-mix(in srgb, var(--brand1, #0077be) 12%, transparent);
+  .fpAvail {
+    align-self: flex-start; margin: 0 0 22px;
+    font-size: 12px; font-weight: 800; letter-spacing: .02em;
+    padding: 5px 12px; border-radius: 999px;
     color: var(--brand1, #0077be);
+    background: color-mix(in srgb, var(--brand1, #0077be) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand1, #0077be) 32%, transparent);
+  }
+  .fpAvail--full { color: #b45309; background: #fef3c7; border-color: #fcd34d; }
+  .fpCard--full .fpPrice { opacity: .6; }
+
+  .fpBenefits {
+    list-style: none; padding: 0; margin: 0 0 26px;
+    display: flex; flex-direction: column; gap: 11px; flex: 1;
+  }
+  .fpBenefit {
+    position: relative; padding-left: 28px;
+    font-size: 14.5px; line-height: 1.5; color: #333;
+  }
+  .fpBenefit::before {
+    content: "✓"; position: absolute; left: 0; top: 1px;
+    width: 18px; height: 18px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 16px; font-weight: 900; flex-shrink: 0;
+    font-size: 11px; font-weight: 900;
+    background: var(--brand1, #0077be); color: #fff;
+  }
+  .fpBenefit--includes { font-weight: 800; color: #111; }
+
+  .fpCta {
+    display: block; text-align: center; text-decoration: none;
+    padding: 14px 18px; border-radius: 12px;
+    font-size: 13px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+    background: #fff; color: var(--brand1, #0077be);
+    border: 2px solid var(--brand1, #0077be);
+    transition: background 160ms, color 160ms, transform 140ms;
+  }
+  .fpCta:hover { background: var(--brand1, #0077be); color: #fff; transform: translateY(-1px); }
+  .fpCard--highlight .fpCta { background: var(--brand1, #0077be); color: #fff; }
+  .fpCard--highlight .fpCta:hover { filter: brightness(1.08); }
+
+  .fpTerms {
+    list-style: none; padding: 0; margin: 48px auto 0; max-width: 880px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  @media (max-width: 860px) { .fpTerms { grid-template-columns: 1fr; max-width: 520px; } }
+  .fpTerms li {
+    font-size: 13.5px; line-height: 1.55; color: #555;
+    padding: 14px 16px; border-radius: 12px;
+    background: #f7f8fa; border: 1px solid #e5e7eb;
   }
 
-  .testimonialName {
-    display: block;
-    font-size: 14px; font-weight: 900; color: #111; margin-bottom: 2px;
+  .fpMainCta { text-align: center; margin-top: 36px; }
+  .fpMainBtn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 17px 40px; border-radius: 999px; text-decoration: none;
+    font-size: 1rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+    background: var(--brand1, #0077be); color: #fff;
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--brand1, #0077be) 35%, transparent);
+    transition: transform 140ms, filter 160ms;
   }
-
-  .testimonialRole {
-    display: block;
-    font-size: 12px; color: #777; line-height: 1.3;
-  }
+  .fpMainBtn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  @media (max-width: 480px) { .fpMainBtn { width: 100%; padding: 16px 20px; } }
+  .fpMainNote { margin: 14px 0 0; font-size: 13px; color: #777; }
+  .fpMainNote a { color: var(--brand1, #0077be); font-weight: 700; }
 
   /* ═══════════════════════════════════════════════════════════
      8. SELF-SERVICE PRODUCT CATALOG
@@ -2188,85 +2309,6 @@ import LegalDisclaimer from "../../../components/LegalDisclaimer.astro";
     color: #ef4444;
     margin-top: 6px;
     letter-spacing: .01em;
-  }
-
-  /* ── Logo Strip ── */
-  .adSection--logoStrip {
-    background: #fff;
-    border-top: 1px solid #e5e7eb;
-    border-bottom: 1px solid #e5e7eb;
-    padding: 60px 0;
-  }
-  .logoStripHead {
-    text-align: center;
-    margin-bottom: 40px;
-  }
-  .logoStripTitle {
-    font-size: clamp(20px, 2.8vw, 28px);
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    color: #111;
-    margin: 0 0 8px;
-  }
-  .logoStripSub {
-    font-size: 14px;
-    color: #888;
-    margin: 0;
-  }
-  .logoStripGrid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 16px;
-    align-items: center;
-  }
-  @media (max-width: 900px) { .logoStripGrid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 500px) { .logoStripGrid { grid-template-columns: repeat(2, 1fr); } }
-
-  .logoStripItem {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .logoPlaceholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    padding: 20px 12px;
-    background: #f7f8fa;
-    border: 1.5px dashed #d1d5db;
-    border-radius: 12px;
-    color: #bbb;
-    filter: grayscale(1);
-    transition: filter 200ms, border-color 200ms, background 200ms;
-    min-height: 80px;
-  }
-  .logoPlaceholder span {
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: #ccc;
-  }
-  .logoPlaceholder:hover {
-    filter: grayscale(0);
-    border-color: color-mix(in srgb, var(--brand1, #0077be) 40%, transparent);
-    background: color-mix(in srgb, var(--brand1, #0077be) 4%, white);
-    color: var(--brand1, #0077be);
-  }
-  .logoStripCta {
-    text-align: center;
-    margin-top: 28px;
-    font-size: 13px;
-    color: #888;
-  }
-  .logoStripCta a {
-    color: var(--brand1, #0077be);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 2px;
   }
 
   /* ─── Interactive Placement Router ─────────────────────────── */
