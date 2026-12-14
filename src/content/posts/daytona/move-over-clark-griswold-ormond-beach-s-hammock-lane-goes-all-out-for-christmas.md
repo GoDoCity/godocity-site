@@ -4,7 +4,7 @@ pubDate: 2026-12-07
 author: Charles King
 category: Events
 subtopic: Holiday
-sponsorTier: Featured
+sponsorTier: None
 tags:
   - Ormond Beach
   - Christmas
@@ -16,7 +16,7 @@ description: An Ormond Beach neighborhood is bringing Christmas Vacation to life
 thumbnail: /images/hammock-lane-holiday-lights-map.webp
 heroImage: /images/ob-hammock-xmas-2026.webp
 city: daytona
-featured: true
+featured: false
 showTableOfContents: false
 ---
 
