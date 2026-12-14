@@ -1,5 +1,9 @@
 ---
 import Base from "../../../../layouts/Base.astro";
+import { getAdProgram } from "../../../../lib/advertiseConfig.js";
+
+// Audience reach lives in advertiseConfig.js (single source of truth).
+const reach = getAdProgram("daytona")!.reach.events;
 ---
 
 <Base
@@ -27,7 +31,7 @@ import Base from "../../../../layouts/Base.astro";
         <p class="tpHeroEyebrow">Events Hub · Ultra-Premium Carousel</p>
         <span class="tpHeroBadge">Ultra-Premium · Max 4 Slots</span>
         <h1 class="tpHeroTitle">Top-Billing<br>Event Ticker</h1>
-        <p class="tpHeroHook">The absolute first thing every visitor sees when they open Daytona's premier events page — a full-width immersive carousel that overrides the raw API feed and pins your event to the top of the entire discovery experience.</p>
+        <p class="tpHeroHook">The absolute first thing every visitor sees when they open the GoDoDaytona events page — a full-width immersive carousel that overrides the raw API feed and pins your event to the top of the entire discovery experience.</p>
         <div class="tpHeroCtas">
           <a href="/daytona/advertise/#contact" class="tpBtnWhite">Check Availability</a>
           <a href="#how-it-works" class="tpBtnGhost">See How It Works ↓</a>
@@ -36,8 +40,8 @@ import Base from "../../../../layouts/Base.astro";
       <div class="tpHeroRight" aria-hidden="true">
         <div class="tpHeroStats">
           <div class="tpHeroStat">
-            <span class="tpHeroStatNum">76k+</span>
-            <span class="tpHeroStatLabel">Monthly Impressions</span>
+            <span class="tpHeroStatNum">{reach.value}</span>
+            <span class="tpHeroStatLabel">{reach.label}</span>
           </div>
           <div class="tpHeroStatDivider"></div>
           <div class="tpHeroStat">
@@ -65,8 +69,8 @@ import Base from "../../../../layouts/Base.astro";
               </svg>
             </div>
             <div class="tpSpecContent">
-              <div class="tpSpecValue">76k+ Monthly</div>
-              <div class="tpSpecLabel">Impressions</div>
+              <div class="tpSpecValue">{reach.value}</div>
+              <div class="tpSpecLabel">{reach.label}</div>
             </div>
           </div>
 
@@ -453,7 +457,7 @@ import Base from "../../../../layouts/Base.astro";
               </li>
               <li>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5 6.5-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                76k+ monthly local impressions
+                Seen by the {reach.value} {reach.label.toLowerCase()}
               </li>
             </ul>
             <a href="/daytona/advertise/#contact" class="tpPricingCta">Reserve My Slot →</a>

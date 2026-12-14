@@ -1,131 +1,96 @@
 /**
  * functions/api/submit.js
- * Cloudflare Pages Function — handles event submission POSTs.
+ * Cloudflare Pages Function — event submissions from src/pages/submit-event.astro.
  *
- * Endpoint : POST /api/submit
- * No npm packages — uses native fetch (Cloudflare Workers runtime).
+ * Endpoint : POST /api/submit   (application/x-www-form-urlencoded)
+ * Reply    : { ok: true } | { ok: false, error }   (unchanged contract)
+ *
+ * Retained in public.event_submissions (supabase/public_submissions.sql) with
+ * the service-role key, then the desk is notified through Resend. The
+ * submission succeeds if either step works; a stored row whose email failed
+ * is flagged notify_status = 'failed' for /api/notifications-retry.
+ * Shared rules: functions/_lib/submissions.js. Addresses: functions/_lib/notifications.js.
  */
 
-/* Notification target — hard-coded */
-const NOTIFY_EMAIL = "yellowcabking@msn.com";
+import {
+  clean, cleanMultiline, dedupeKeyOf, findDuplicate, ipHashOf, isEmail, isIsoDate, json,
+  normalizeUrl, recentCount, retainAndNotify, sameOrigin, tooFast, userAgentOf,
+} from "../_lib/submissions.js";
+
+const TABLE = "event_submissions";
+const RATE_LIMIT = 10;             // submissions per IP …
+const RATE_WINDOW_MS = 60 * 60e3;  // … per hour
 
 export async function onRequestPost({ request, env }) {
   try {
-    const body = await request.text();
-    const params = new URLSearchParams(body);
-    const d = Object.fromEntries(params.entries());
+    if (!sameOrigin(request)) return fail(403, "This form can only be sent from the GoDoCity website.");
 
-    /* Honeypot — silent reject */
-    if (d["bot-field"]) {
-      return ok();
+    let d;
+    try {
+      d = await request.formData();
+    } catch {
+      return fail(400, "Please fill in the form and try again.");
     }
 
-    /* Required field check */
-    if (!d["event-title"] || !d["event-date"] || !d["contact-email"]) {
-      return jsonResponse({ ok: false, error: "Missing required fields." }, 400);
+    // Honeypot / implausibly fast: look accepted, store nothing.
+    if (clean(d.get("bot-field"), 200) || tooFast(d.get("startedAt"))) return json({ ok: true });
+
+    const row = {
+      market:        "daytona",
+      title:         clean(d.get("event-title"), 200),
+      start_date:    clean(d.get("event-date"), 10),
+      end_date:      clean(d.get("event-end-date"), 10) || null,
+      category:      clean(d.get("event-category"), 60) || null,
+      venue:         clean(d.get("event-venue"), 200),
+      address:       clean(d.get("event-address"), 300) || null,
+      event_city:    clean(d.get("event-city"), 100),
+      url:           normalizeUrl(d.get("event-url")),
+      description:   cleanMultiline(d.get("event-description"), 5000),
+      contact_name:  clean(d.get("contact-name"), 120),
+      contact_email: clean(d.get("contact-email"), 254).toLowerCase(),
+      contact_org:   clean(d.get("contact-org"), 200) || null,
+    };
+
+    const problem = validate(row, d.get("event-url"));
+    if (problem) return fail(400, problem);
+
+    const ipHash = await ipHashOf(request, env);
+    if ((await recentCount(env, TABLE, ipHash, RATE_WINDOW_MS, RATE_LIMIT)) >= RATE_LIMIT) {
+      return fail(429, "We've received several submissions from your connection. Please try again later or email daytona@godocity.com.");
     }
 
-    console.log("[submit] New submission:", JSON.stringify({
-      title:   d["event-title"],
-      date:    d["event-date"],
-      venue:   d["event-venue"] ?? "",
-      city:    d["event-city"] ?? "",
-      contact: d["contact-email"],
-    }, null, 2));
+    // Only an identical resubmit (every field the same) within 24 h collapses
+    // into the stored copy; any edit makes it a new submission.
+    const dedupeKey = await dedupeKeyOf("event", ...Object.values(row));
+    if (await findDuplicate(env, TABLE, dedupeKey)) return json({ ok: true, duplicate: true });
 
-    /* Email via Resend — key bound from Cloudflare env */
-    const resendKey = env.RESEND_API_KEY;
-    if (!resendKey) {
-      console.warn("[submit] RESEND_API_KEY not set in Cloudflare environment");
-    } else {
-      try {
-        const emailRes = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            "Authorization": `Bearer ${resendKey}`,
-            "Content-Type":  "application/json",
-          },
-          body: JSON.stringify({
-            from:    "GoDoCity <onboarding@resend.dev>",
-            to:      [NOTIFY_EMAIL],
-            subject: `New Event Submission: ${d["event-title"]}`,
-            html:    buildEmailHtml(d),
-          }),
-        });
-        if (!emailRes.ok) {
-          const errText = await emailRes.text().catch(() => "");
-          console.warn("[submit] Resend error:", emailRes.status, errText);
-        } else {
-          console.log("[submit] Email sent to", NOTIFY_EMAIL);
-        }
-      } catch (emailErr) {
-        console.warn("[submit] Email send failed:", emailErr?.message ?? emailErr);
-      }
+    const result = await retainAndNotify(env, "event", TABLE, {
+      ...row, ip_hash: ipHash, user_agent: userAgentOf(request), dedupe_key: dedupeKey,
+    });
+    if (!result.stored && !result.notified) {
+      return fail(502, "We couldn't save your event just now. Please try again or email daytona@godocity.com.");
     }
-
-    return ok();
+    return json({ ok: true });
   } catch (err) {
-    console.error("[submit] Unexpected error:", err?.message ?? err);
-    return jsonResponse({ ok: false, error: "Internal server error." }, 500);
+    console.error("[submit] unexpected:", err?.stack ?? err);
+    return fail(500, "Something went wrong on our end. Please try again or email daytona@godocity.com.");
   }
 }
 
-/* ── Helpers ── */
-
-function ok() {
-  return jsonResponse({ ok: true }, 200);
+function validate(r, rawUrl) {
+  if (!r.title) return "Event name is required.";
+  if (!isIsoDate(r.start_date)) return "Please choose a valid start date.";
+  if (r.end_date && (!isIsoDate(r.end_date) || r.end_date < r.start_date)) return "The end date must be on or after the start date.";
+  if (!r.venue) return "Venue is required.";
+  if (!r.event_city) return "City is required.";
+  if (!r.description) return "A short description is required.";
+  if (!r.contact_name) return "Your name is required.";
+  if (!isEmail(r.contact_email)) return "Please enter a valid email address.";
+  if (clean(rawUrl, 300) && !r.url) return "Please enter a valid website address, or leave it blank.";
+  if (/https?:|www\./i.test(`${r.title} ${r.contact_name}`)) return "Links aren't allowed in the event or contact name.";
+  return null;
 }
 
-function jsonResponse(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type":                "application/json",
-      "Access-Control-Allow-Origin": "*",
-      "Cache-Control":               "no-store, no-cache, must-revalidate",
-    },
-  });
-}
-
-function buildEmailHtml(d) {
-  const row = (label, val) =>
-    val ? `<tr><td style="padding:6px 12px;font-weight:700;white-space:nowrap;color:#555;">${label}</td><td style="padding:6px 12px;">${val}</td></tr>` : "";
-
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;background:#f5f5f5;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f5;padding:32px 16px;">
-    <tr><td align="center">
-      <table width="580" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.1);">
-        <tr>
-          <td style="background:#f9d900;padding:20px 28px;">
-            <span style="font-size:20px;font-weight:900;color:#000;">GoDoDaytona — New Event Submission</span>
-          </td>
-        </tr>
-        <tr><td style="padding:20px 16px;">
-          <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-            ${row("Event",       d["event-title"])}
-            ${row("Date",        d["event-date"])}
-            ${row("End Date",    d["event-end-date"])}
-            ${row("Category",    d["event-category"])}
-            ${row("Venue",       d["event-venue"])}
-            ${row("Address",     d["event-address"])}
-            ${row("City",        d["event-city"])}
-            ${row("Website",     d["event-url"])}
-            ${row("Description", d["event-description"])}
-            ${row("Contact",     d["contact-name"])}
-            ${row("Email",       d["contact-email"])}
-            ${row("Org",         d["contact-org"])}
-          </table>
-        </td></tr>
-        <tr><td style="padding:12px 28px 24px;font-size:12px;color:#999;">
-          Submitted via GoDoDaytona event submission form.
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`.trim();
+function fail(status, error) {
+  return json({ ok: false, error }, status);
 }
