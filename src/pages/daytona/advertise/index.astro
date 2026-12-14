@@ -324,9 +324,9 @@ const clickStat = program?.stat("clickRate");
           <p class="adSubtitle fpLede">{fp.description}</p>
           <p class="fpCount">
             <span class="fpCountDot" aria-hidden="true"></span>
-            {fp.totalRemaining > 0
+            <span>{fp.totalRemaining > 0
               ? <>Limited to <strong>{fp.totalSlots}</strong> founding partnerships · <strong>{fp.totalRemaining}</strong> available</>
-              : <>All <strong>{fp.totalSlots}</strong> founding partnerships are taken — join the waitlist</>}
+              : <>All <strong>{fp.totalSlots}</strong> founding partnerships are taken — join the waitlist</>}</span>
           </p>
         </div>
 
