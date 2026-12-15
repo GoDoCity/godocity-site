@@ -5,15 +5,34 @@
  * Env (Cloudflare Pages → godocity-site → Settings → Variables and Secrets):
  *   MAILERLITE_API_KEY   (secret, required) — same Connect API token the
  *                        godoevents-site newsletter builder uses
- *   MAILERLITE_GROUP_ID  (optional) — defaults to "GoDoDaytona Subscribers",
+ *   MAILERLITE_GROUP_ID  (optional) — overrides the group for sign-ups that
+ *                        name no market. Defaults to "GoDoDaytona Subscribers",
  *                        the group the M/W/F edition is scheduled to. The
  *                        other group named just "GoDoDaytona" is empty and
  *                        unused — never point sign-ups at it.
+ *   MAILERLITE_SIGNUP_FIELDS (optional, "1" to enable) — also writes the
+ *                        custom fields signup_source and signup_market. Create
+ *                        both as text fields in MailerLite (Subscribers →
+ *                        Fields) BEFORE enabling. They hold the most recent
+ *                        sign-up's form and market, for conversion reporting.
+ *
+ * A sign-up that names a market goes to that market's group
+ * (cityConfigs.js newsletterGroupId). A market without one is refused
+ * ("market_unavailable") rather than added to another city's list.
  *
  * The key never reaches the browser: only Functions read it.
  */
 
+import { getNewsletterGroupId } from "../../src/lib/cityConfigs.js";
+
 export const DEFAULT_GROUP_ID = "204602202213320428"; // GoDoDaytona Subscribers
+const SLUG_RE = /^[a-z0-9-]{1,40}$/;
+
+/** The MailerLite group for a sign-up, or null when its market has none. */
+export function groupFor(env, market) {
+  if (!market) return String(env.MAILERLITE_GROUP_ID || DEFAULT_GROUP_ID);
+  return getNewsletterGroupId(market);
+}
 
 const API = "https://connect.mailerlite.com/api";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -26,22 +45,29 @@ export function normalizeEmail(raw) {
 /**
  * Upsert `email` into the newsletter group.
  * Returns { ok: true, status: "created" | "existing" } or
- *         { ok: false, reason: "not_configured" | "invalid" | "unsubscribed" | "rejected" | "error", detail? }.
+ *         { ok: false, reason: "not_configured" | "invalid" | "market_unavailable" | "unsubscribed" | "rejected" | "error", detail? }.
  * ok:true means MailerLite reports the subscriber as active in the group: a
  * 2xx alone is not trusted, because an upsert of an unsubscribed/bounced
  * address can answer 200 while leaving it off the list. Never throws.
  */
-export async function subscribeToNewsletter(env, rawEmail, { ip, source } = {}) {
+export async function subscribeToNewsletter(env, rawEmail, { ip, source, market } = {}) {
   const email = normalizeEmail(rawEmail);
   if (!email) return { ok: false, reason: "invalid" };
+  const slug = market ? String(market).trim().toLowerCase() : "";
+  if (slug && !SLUG_RE.test(slug)) return { ok: false, reason: "market_unavailable" };
+  const group = groupFor(env, slug);
+  if (!group) return { ok: false, reason: "market_unavailable" };
   if (!env.MAILERLITE_API_KEY) return { ok: false, reason: "not_configured" };
 
   const body = {
     email,
-    groups: [env.MAILERLITE_GROUP_ID || DEFAULT_GROUP_ID],
+    groups: [group],
     opted_in_at: mlTimestamp(new Date()),
   };
   if (ip) body.optin_ip = ip;
+  if (env.MAILERLITE_SIGNUP_FIELDS === "1") {
+    body.fields = { signup_source: String(source || "unknown").slice(0, 40), signup_market: slug || "daytona" };
+  }
 
   try {
     const res = await fetch(`${API}/subscribers`, {

@@ -1,7 +1,9 @@
 /**
  * functions/api/subscribe.js — newsletter sign-up.
  *
- * POST /api/subscribe   (JSON {email, source?, nl_hp?} or form-urlencoded)
+ * POST /api/subscribe   (JSON {email, source?, market?, nl_hp?} or form-urlencoded)
+ *   market — a city slug (src/lib/cityConfigs.js); omitted = Daytona. Sent by
+ *            godoevents-site's /api/newsletter proxy for the events pages.
  *   → 200 {ok:true, status:"created"|"existing"}  only when MailerLite reports
  *                                                  the subscriber active
  *   → 400 {ok:false, error}  invalid / refused / previously unsubscribed
@@ -45,6 +47,7 @@ export async function onRequestPost({ request, env }) {
   const result = await subscribeToNewsletter(env, data.email, {
     ip: request.headers.get("cf-connecting-ip") || undefined,
     source: String(data.source || "subscribe-page").slice(0, 40),
+    market: data.market ? String(data.market) : undefined,
   });
 
   if (!isJson) return back(result.ok ? result.status : result.reason);
@@ -52,6 +55,8 @@ export async function onRequestPost({ request, env }) {
   switch (result.reason) {
     case "invalid":
       return json({ ok: false, error: "That doesn't look like a valid email address." }, 400);
+    case "market_unavailable":
+      return json({ ok: false, error: "The newsletter for that city hasn't launched yet." }, 400);
     case "unsubscribed":
       return json({ ok: false, error: "That address unsubscribed earlier, so we can't re-add it automatically. Email daytona@godocity.com and we'll restore it." }, 400);
     case "rejected":
