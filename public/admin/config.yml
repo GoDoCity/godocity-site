@@ -383,6 +383,64 @@ collections:
                       - {label: "Reader poll", name: "poll", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
                       - {label: "Reader pulse (How did we do?)", name: "pulse", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
 
+  # ── Newsletter Banners ──────────────────────────────────────────────────
+  # Banner designs for each market's newsletter (the full-width image at the
+  # top of every edition). JSON files in content/newsletter-banners/ (outside
+  # src/content/, so no page). Each market's usable banners are published as
+  # /<city>/newsletter-banners.json (src/pages/[city]/newsletter-banners.json.ts,
+  # checked by src/lib/newsletterBanners.js); the newsletter builder picks one
+  # per edition date: a pinned banner, else a seasonal one in its dates, else
+  # the market's default. Seasonal designs expire on their own.
+  - name: "newsletter-banners"
+    label: "Newsletter Banners"
+    label_singular: "Newsletter Banner"
+    description: "The banner at the top of the newsletter. Keep one Default per market; add Seasonal designs with dates (they switch back to the Default on their own), or Pin one to use it now. Changes apply from the next edition (save by ~4 AM ET)."
+    folder: "content/newsletter-banners"
+    format: "json"
+    extension: "json"
+    create: true
+    delete: true
+    identifier_field: "title"
+    slug: "{{market}}-{{title}}"
+    summary: "{{title}} · {{market}} · {{role}} {{start}} {{end}}"
+    thumbnail: "image"
+    sortable_fields:
+      fields: ["title", "market", "role", "start"]
+      default:
+        field: "start"
+        direction: "descending"
+    view_groups:
+      - {label: "Market", field: "market"}
+      - {label: "Role", field: "role"}
+    fields:
+      - {label: "Name", name: "title", widget: "string", hint: "For editors only, e.g. 'Holiday lights 2026'."}
+      - label: "Market"
+        name: "market"
+        widget: "select"
+        default: "daytona"
+        options:
+          - {label: "Daytona (GoDoDaytona)", value: "daytona"}
+          - {label: "Asheville", value: "asheville"}
+          - {label: "Macon", value: "macon"}
+          - {label: "Jacksonville", value: "jacksonville"}
+          - {label: "San Diego", value: "sandiego"}
+      - label: "Use"
+        name: "role"
+        widget: "select"
+        default: "seasonal"
+        hint: "Default: the everyday banner. Seasonal: runs between the dates below, then the Default returns automatically. Pinned: use this one now (until its end date, if set), ahead of everything else. Off: keep it on file, unused."
+        options:
+          - {label: "Default (everyday)", value: "default"}
+          - {label: "Seasonal (by dates)", value: "seasonal"}
+          - {label: "Pinned (use now)", value: "pinned"}
+          - {label: "Off", value: "off"}
+      - {label: "Start date", name: "start", widget: "datetime", required: false, date_format: "YYYY-MM-DD", time_format: false, hint: "First edition date (Eastern) that shows it. Seasonal: set a start, an end, or both."}
+      - {label: "End date", name: "end", widget: "datetime", required: false, date_format: "YYYY-MM-DD", time_format: false, hint: "Last edition date that shows it. After this the Default comes back on its own."}
+      - {label: "Banner image", name: "image", widget: "image", hint: "PNG, JPEG or GIF (not WebP). 1280px wide is ideal (shown at 640px); wide and short, about 3:1. Animated GIFs: keep under 1 MB, and make the FIRST frame a complete banner (logo + message): Outlook and some apps show only that frame."}
+      - {label: "Still image for Outlook (optional)", name: "static_image", widget: "image", required: false, hint: "For an animated GIF: a still PNG/JPEG of the finished design. Outlook desktop gets this instead of the GIF's first frame."}
+      - {label: "Alt text", name: "alt", widget: "string", hint: "What the banner says, for readers with images off or screen readers, e.g. 'GoDoDaytona — Happy holidays from the World's Most Famous Beach'."}
+      - {label: "Link (optional)", name: "link", widget: "string", required: false, hint: "Full URL the banner opens. Leave empty for the GoDo homepage."}
+
   # ── Newsroom ────────────────────────────────────────────────────────────
   # Machine-generated story leads. The GoDoEVENTS newsroom pipeline (repo
   # GoDoCity/godoevents-site) scores each day's ingested articles against the
