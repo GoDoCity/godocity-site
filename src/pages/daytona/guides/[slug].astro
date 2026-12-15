@@ -46,6 +46,16 @@ const pubDateISO = guide.data.date ? guide.data.date.toISOString() : null;
 <GuideLayout
   title={guide.data.title}
   subtitle={guide.data.description}
+  image={guide.data.image}
+  article={{
+    headline: guide.data.title,
+    description: guide.data.description,
+    image: guide.data.image,
+    published: guide.data.date,
+    authorName: guide.data.author,
+    authorPath: guide.data.author && authorHref(guide.data.author) ? authorHref(guide.data.author) : undefined,
+    section: "Guides",
+  }}
   cityBase="daytona"
   topic={guide.data.topic}
   showToC={guide.data.showToC}

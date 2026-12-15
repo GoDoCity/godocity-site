@@ -110,7 +110,10 @@ const PERKS = [
       input.setAttribute("aria-invalid", "true");
     }
 
+    var signupSource = "subscribe-page";
+
     function showDone(status) {
+      if (window.godoTrack) window.godoTrack("sign_up", { method: "newsletter", signup_source: signupSource, status: status });
       if (status === "existing") {
         doneTitle.textContent = "You're already on the list";
         doneBody.textContent = "That address is already subscribed. Your next GoDoDaytona arrives at 6:15 AM on the next Monday, Wednesday or Friday.";
@@ -133,7 +136,7 @@ const PERKS = [
       fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email, nl_hp: form.nl_hp.value, source: "subscribe-page" }),
+        body: JSON.stringify({ email: email, nl_hp: form.nl_hp.value, source: signupSource }),
       })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (d) {
@@ -161,6 +164,7 @@ const PERKS = [
     } else if (status) {
       showError(ERRORS[status] || ERRORS.error);
     } else if (incoming) {
+      signupSource = "newsletter-banner";
       input.value = incoming.trim();
       submit(incoming);
     }

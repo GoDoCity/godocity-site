@@ -84,7 +84,13 @@ const products = data.products ?? [];
 const dateStr = formatDate(data.pubDate);
 ---
 
-<Base title={`${data.title} | GoDo${cityLabel} — The Find`} subtitle={data.intro} cityBase={city}>
+<Base
+  title={`${data.title} | GoDo${cityLabel} — The Find`}
+  subtitle={data.intro}
+  cityBase={city}
+  image={data.coverImage}
+  article={{ headline: data.title, description: data.intro, image: data.coverImage, published: data.pubDate, section: "The Find" }}
+>
   <section class="findDetail">
     <div class="fdWrap">
 
