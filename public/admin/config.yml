@@ -220,6 +220,169 @@ collections:
       - {label: "Button Text", name: "cta_label", widget: "string", required: false, hint: "e.g. 'See all 12 picks in the full guide →'. Shown only with a Button Link."}
       - {label: "Button Link", name: "cta_url", widget: "string", required: false, hint: "Full URL, e.g. https://godocity-site.pages.dev/daytona/guides/<slug>/"}
 
+  # ── Newsletter Layout ───────────────────────────────────────────────────
+  # Section order and on/off switches for the GoDoDaytona edition. One file,
+  # content/newsletter-layout/daytona.json (outside src/content/, so no page),
+  # validated and published as /daytona/newsletter-sections.json by
+  # src/pages/daytona/newsletter-sections.json.ts (src/lib/newsletterLayout.js).
+  # The builder (godoevents-site scripts/build-newsletter.ts) reads that feed
+  # each morning. Header and footer are fixed (first/last) and the weather
+  # forecast always runs, so neither is offered here.
+  - name: "newsletter-layout"
+    label: "Newsletter Layout"
+    description: "Order and switch on/off the sections of the GoDoDaytona newsletter, with optional per-weekday layouts. Saved changes apply from the next edition (save by ~4 AM ET). The banner, date and weather always open the edition, and the footer with the unsubscribe link always closes it."
+    files:
+      - name: "daytona"
+        label: "GoDoDaytona Layout"
+        file: "content/newsletter-layout/daytona.json"
+        format: "json"
+        fields:
+          - {label: "City", name: "city", widget: "hidden", default: "daytona"}
+          - label: "Section order"
+            name: "sections"
+            widget: "list"
+            hint: "Top to bottom, between the header (banner, date, weather) and the footer. Drag to reorder; switch Include off to drop a section. A section missing from the list is off. If nothing is switched on, the standard layout is used."
+            summary: "{{fields.section}} — {{fields.enabled}}"
+            fields:
+              - {label: "Section", name: "section", widget: "select", options: [{label: "Lead Story (editorial or sponsored)", value: "lead"}, {label: "Events (GoDo Picks, Who's Playing?, calendar)", value: "events"}, {label: "Sponsored Ad", value: "sponsor"}, {label: "Around Town (local news briefs)", value: "around-town"}, {label: "Vibe Check (+ reader poll)", value: "vibe-check"}, {label: "GoDo You Know? (trivia)", value: "trivia"}, {label: "The Wrap (sign-off, reader pulse)", value: "wrap"}]}
+              - {label: "Include", name: "enabled", widget: "boolean", default: true}
+          - label: "Parts of sections"
+            name: "options"
+            widget: "object"
+            hint: "Switch off one part without dropping its whole section."
+            fields:
+              - {label: "Presenting sponsor strip (under the date)", name: "presentingSponsor", widget: "boolean", default: true}
+              - {label: "GoDo Picks (in Events)", name: "picks", widget: "boolean", default: true}
+              - {label: "Who's Playing? (in Events)", name: "whosPlaying", widget: "boolean", default: true}
+              - {label: "Reader poll (in Vibe Check)", name: "poll", widget: "boolean", default: true}
+              - {label: "Reader pulse — How did we do? (in The Wrap)", name: "pulse", widget: "boolean", default: true}
+          - label: "Weekday layouts"
+            name: "days"
+            widget: "object"
+            collapsed: true
+            hint: "Optional. Give one edition day its own layout, e.g. a lighter Saturday. Editions go out Mon, Wed, Thu, Fri and Sat."
+            fields:
+              - label: "Monday"
+                name: "mon"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - {label: "Use a custom layout on Mondays", name: "custom", widget: "boolean", default: false, hint: "Off: Monday uses the main layout above. On: the list and switches below replace it for Mondays only."}
+                  - label: "Monday section order"
+                    name: "sections"
+                    widget: "list"
+                    hint: "Drag to reorder; switch Include off to drop a section that day."
+                    summary: "{{fields.section}} — {{fields.enabled}}"
+                    fields:
+                      - {label: "Section", name: "section", widget: "select", options: [{label: "Lead Story (editorial or sponsored)", value: "lead"}, {label: "Events (GoDo Picks, Who's Playing?, calendar)", value: "events"}, {label: "Sponsored Ad", value: "sponsor"}, {label: "Around Town (local news briefs)", value: "around-town"}, {label: "Vibe Check (+ reader poll)", value: "vibe-check"}, {label: "GoDo You Know? (trivia)", value: "trivia"}, {label: "The Wrap (sign-off, reader pulse)", value: "wrap"}]}
+                      - {label: "Include", name: "enabled", widget: "boolean", default: true}
+                  - label: "Parts of sections (this day)"
+                    name: "options"
+                    widget: "object"
+                    collapsed: true
+                    fields:
+                      - {label: "Presenting sponsor strip", name: "presentingSponsor", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "GoDo Picks", name: "picks", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Who's Playing?", name: "whosPlaying", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Reader poll", name: "poll", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Reader pulse (How did we do?)", name: "pulse", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+              - label: "Wednesday"
+                name: "wed"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - {label: "Use a custom layout on Wednesdays", name: "custom", widget: "boolean", default: false, hint: "Off: Wednesday uses the main layout above. On: the list and switches below replace it for Wednesdays only."}
+                  - label: "Wednesday section order"
+                    name: "sections"
+                    widget: "list"
+                    hint: "Drag to reorder; switch Include off to drop a section that day."
+                    summary: "{{fields.section}} — {{fields.enabled}}"
+                    fields:
+                      - {label: "Section", name: "section", widget: "select", options: [{label: "Lead Story (editorial or sponsored)", value: "lead"}, {label: "Events (GoDo Picks, Who's Playing?, calendar)", value: "events"}, {label: "Sponsored Ad", value: "sponsor"}, {label: "Around Town (local news briefs)", value: "around-town"}, {label: "Vibe Check (+ reader poll)", value: "vibe-check"}, {label: "GoDo You Know? (trivia)", value: "trivia"}, {label: "The Wrap (sign-off, reader pulse)", value: "wrap"}]}
+                      - {label: "Include", name: "enabled", widget: "boolean", default: true}
+                  - label: "Parts of sections (this day)"
+                    name: "options"
+                    widget: "object"
+                    collapsed: true
+                    fields:
+                      - {label: "Presenting sponsor strip", name: "presentingSponsor", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "GoDo Picks", name: "picks", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Who's Playing?", name: "whosPlaying", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Reader poll", name: "poll", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Reader pulse (How did we do?)", name: "pulse", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+              - label: "Thursday"
+                name: "thu"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - {label: "Use a custom layout on Thursdays", name: "custom", widget: "boolean", default: false, hint: "Off: Thursday uses the main layout above. On: the list and switches below replace it for Thursdays only."}
+                  - label: "Thursday section order"
+                    name: "sections"
+                    widget: "list"
+                    hint: "Drag to reorder; switch Include off to drop a section that day."
+                    summary: "{{fields.section}} — {{fields.enabled}}"
+                    fields:
+                      - {label: "Section", name: "section", widget: "select", options: [{label: "Lead Story (editorial or sponsored)", value: "lead"}, {label: "Events (GoDo Picks, Who's Playing?, calendar)", value: "events"}, {label: "Sponsored Ad", value: "sponsor"}, {label: "Around Town (local news briefs)", value: "around-town"}, {label: "Vibe Check (+ reader poll)", value: "vibe-check"}, {label: "GoDo You Know? (trivia)", value: "trivia"}, {label: "The Wrap (sign-off, reader pulse)", value: "wrap"}]}
+                      - {label: "Include", name: "enabled", widget: "boolean", default: true}
+                  - label: "Parts of sections (this day)"
+                    name: "options"
+                    widget: "object"
+                    collapsed: true
+                    fields:
+                      - {label: "Presenting sponsor strip", name: "presentingSponsor", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "GoDo Picks", name: "picks", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Who's Playing?", name: "whosPlaying", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Reader poll", name: "poll", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Reader pulse (How did we do?)", name: "pulse", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+              - label: "Friday"
+                name: "fri"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - {label: "Use a custom layout on Fridays", name: "custom", widget: "boolean", default: false, hint: "Off: Friday uses the main layout above. On: the list and switches below replace it for Fridays only."}
+                  - label: "Friday section order"
+                    name: "sections"
+                    widget: "list"
+                    hint: "Drag to reorder; switch Include off to drop a section that day."
+                    summary: "{{fields.section}} — {{fields.enabled}}"
+                    fields:
+                      - {label: "Section", name: "section", widget: "select", options: [{label: "Lead Story (editorial or sponsored)", value: "lead"}, {label: "Events (GoDo Picks, Who's Playing?, calendar)", value: "events"}, {label: "Sponsored Ad", value: "sponsor"}, {label: "Around Town (local news briefs)", value: "around-town"}, {label: "Vibe Check (+ reader poll)", value: "vibe-check"}, {label: "GoDo You Know? (trivia)", value: "trivia"}, {label: "The Wrap (sign-off, reader pulse)", value: "wrap"}]}
+                      - {label: "Include", name: "enabled", widget: "boolean", default: true}
+                  - label: "Parts of sections (this day)"
+                    name: "options"
+                    widget: "object"
+                    collapsed: true
+                    fields:
+                      - {label: "Presenting sponsor strip", name: "presentingSponsor", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "GoDo Picks", name: "picks", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Who's Playing?", name: "whosPlaying", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Reader poll", name: "poll", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Reader pulse (How did we do?)", name: "pulse", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+              - label: "Saturday"
+                name: "sat"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - {label: "Use a custom layout on Saturdays", name: "custom", widget: "boolean", default: false, hint: "Off: Saturday uses the main layout above. On: the list and switches below replace it for Saturdays only."}
+                  - label: "Saturday section order"
+                    name: "sections"
+                    widget: "list"
+                    hint: "Drag to reorder; switch Include off to drop a section that day."
+                    summary: "{{fields.section}} — {{fields.enabled}}"
+                    fields:
+                      - {label: "Section", name: "section", widget: "select", options: [{label: "Lead Story (editorial or sponsored)", value: "lead"}, {label: "Events (GoDo Picks, Who's Playing?, calendar)", value: "events"}, {label: "Sponsored Ad", value: "sponsor"}, {label: "Around Town (local news briefs)", value: "around-town"}, {label: "Vibe Check (+ reader poll)", value: "vibe-check"}, {label: "GoDo You Know? (trivia)", value: "trivia"}, {label: "The Wrap (sign-off, reader pulse)", value: "wrap"}]}
+                      - {label: "Include", name: "enabled", widget: "boolean", default: true}
+                  - label: "Parts of sections (this day)"
+                    name: "options"
+                    widget: "object"
+                    collapsed: true
+                    fields:
+                      - {label: "Presenting sponsor strip", name: "presentingSponsor", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "GoDo Picks", name: "picks", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Who's Playing?", name: "whosPlaying", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Reader poll", name: "poll", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+                      - {label: "Reader pulse (How did we do?)", name: "pulse", widget: "select", default: "default", options: [{label: "Same as every day", value: "default"}, {label: "On", value: "on"}, {label: "Off", value: "off"}]}
+
   # ── Newsroom ────────────────────────────────────────────────────────────
   # Machine-generated story leads. The GoDoEVENTS newsroom pipeline (repo
   # GoDoCity/godoevents-site) scores each day's ingested articles against the

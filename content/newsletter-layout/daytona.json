@@ -1,0 +1,242 @@
+{
+  "city": "daytona",
+  "sections": [
+    {
+      "section": "lead",
+      "enabled": true
+    },
+    {
+      "section": "events",
+      "enabled": true
+    },
+    {
+      "section": "sponsor",
+      "enabled": true
+    },
+    {
+      "section": "around-town",
+      "enabled": true
+    },
+    {
+      "section": "vibe-check",
+      "enabled": true
+    },
+    {
+      "section": "trivia",
+      "enabled": true
+    },
+    {
+      "section": "wrap",
+      "enabled": true
+    }
+  ],
+  "options": {
+    "presentingSponsor": true,
+    "picks": true,
+    "whosPlaying": true,
+    "poll": true,
+    "pulse": true
+  },
+  "days": {
+    "mon": {
+      "custom": false,
+      "sections": [
+        {
+          "section": "lead",
+          "enabled": true
+        },
+        {
+          "section": "events",
+          "enabled": true
+        },
+        {
+          "section": "sponsor",
+          "enabled": true
+        },
+        {
+          "section": "around-town",
+          "enabled": true
+        },
+        {
+          "section": "vibe-check",
+          "enabled": true
+        },
+        {
+          "section": "trivia",
+          "enabled": true
+        },
+        {
+          "section": "wrap",
+          "enabled": true
+        }
+      ],
+      "options": {
+        "presentingSponsor": "default",
+        "picks": "default",
+        "whosPlaying": "default",
+        "poll": "default",
+        "pulse": "default"
+      }
+    },
+    "wed": {
+      "custom": false,
+      "sections": [
+        {
+          "section": "lead",
+          "enabled": true
+        },
+        {
+          "section": "events",
+          "enabled": true
+        },
+        {
+          "section": "sponsor",
+          "enabled": true
+        },
+        {
+          "section": "around-town",
+          "enabled": true
+        },
+        {
+          "section": "vibe-check",
+          "enabled": true
+        },
+        {
+          "section": "trivia",
+          "enabled": true
+        },
+        {
+          "section": "wrap",
+          "enabled": true
+        }
+      ],
+      "options": {
+        "presentingSponsor": "default",
+        "picks": "default",
+        "whosPlaying": "default",
+        "poll": "default",
+        "pulse": "default"
+      }
+    },
+    "thu": {
+      "custom": false,
+      "sections": [
+        {
+          "section": "lead",
+          "enabled": true
+        },
+        {
+          "section": "events",
+          "enabled": true
+        },
+        {
+          "section": "sponsor",
+          "enabled": true
+        },
+        {
+          "section": "around-town",
+          "enabled": true
+        },
+        {
+          "section": "vibe-check",
+          "enabled": true
+        },
+        {
+          "section": "trivia",
+          "enabled": true
+        },
+        {
+          "section": "wrap",
+          "enabled": true
+        }
+      ],
+      "options": {
+        "presentingSponsor": "default",
+        "picks": "default",
+        "whosPlaying": "default",
+        "poll": "default",
+        "pulse": "default"
+      }
+    },
+    "fri": {
+      "custom": false,
+      "sections": [
+        {
+          "section": "lead",
+          "enabled": true
+        },
+        {
+          "section": "events",
+          "enabled": true
+        },
+        {
+          "section": "sponsor",
+          "enabled": true
+        },
+        {
+          "section": "around-town",
+          "enabled": true
+        },
+        {
+          "section": "vibe-check",
+          "enabled": true
+        },
+        {
+          "section": "trivia",
+          "enabled": true
+        },
+        {
+          "section": "wrap",
+          "enabled": true
+        }
+      ],
+      "options": {
+        "presentingSponsor": "default",
+        "picks": "default",
+        "whosPlaying": "default",
+        "poll": "default",
+        "pulse": "default"
+      }
+    },
+    "sat": {
+      "custom": false,
+      "sections": [
+        {
+          "section": "lead",
+          "enabled": true
+        },
+        {
+          "section": "events",
+          "enabled": true
+        },
+        {
+          "section": "sponsor",
+          "enabled": true
+        },
+        {
+          "section": "around-town",
+          "enabled": true
+        },
+        {
+          "section": "vibe-check",
+          "enabled": true
+        },
+        {
+          "section": "trivia",
+          "enabled": true
+        },
+        {
+          "section": "wrap",
+          "enabled": true
+        }
+      ],
+      "options": {
+        "presentingSponsor": "default",
+        "picks": "default",
+        "whosPlaying": "default",
+        "poll": "default",
+        "pulse": "default"
+      }
+    }
+  }
+}
