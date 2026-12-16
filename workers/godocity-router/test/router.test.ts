@@ -52,7 +52,7 @@ test("everything else stays on godocity-site", () => {
     "/", "/daytona/", "/daytona/posts/x/", "/daytona/events/fhsaa-semifinal/", "/daytona/events.json",
     "/asheville/events/", "/daytona/events/e/abc/", "/daytona/events/e/", "/api/subscribe",
     "/sitemap-index.xml", "/robots.txt", "/_astro/x.css", "/images/a.png", "/daytona/eventsx/",
-    "/images/db-bandshell.png", "/daytona/games/", "/daytona/vibe-check/", "/daytona/guides/x/", "/trivia/",
+    "/images/db-bandshell.png", "/images/newsletter/gododaytona-banner.png", "/images/newsletter/", "/daytona/games/", "/daytona/vibe-check/", "/daytona/guides/x/", "/trivia/",
     "/trivia/a/b/", "/poll/", "/api/poll/", "/events/abc", "/api/pulse/../subscribe", "/pulsex/",
   ]) assert.deepEqual(route(p, M), { to: "site" }, p);
 });
