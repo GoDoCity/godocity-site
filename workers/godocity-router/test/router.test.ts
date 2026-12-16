@@ -1,7 +1,7 @@
 // node --test workers/godocity-router/test/router.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { route, parseMarkets, publicLocation } from "../src/index.ts";
+import worker, { route, parseMarkets, parsePrefixes, publicLocation } from "../src/index.ts";
 
 const M = parseMarkets("daytona, Sandiego ");
 
@@ -17,11 +17,43 @@ test("event paths for listed markets go to the events origin", () => {
   assert.deepEqual(route("/api/newsletter", M), { to: "events", kind: "api" });
 });
 
+test("newsletter engagement pages, votes and images go to the events origin", () => {
+  assert.deepEqual(route("/trivia/speedway-banking/", M), { to: "events", kind: "engagement" });
+  assert.deepEqual(route("/poll/3f2a9c4e-1b2d-4c5e-8f90-123456789abc", M), { to: "events", kind: "engagement" });
+  assert.deepEqual(route("/pulse/", M), { to: "events", kind: "engagement" });
+  assert.deepEqual(route("/pulse", M), { to: "events", kind: "engagement" });
+  assert.deepEqual(route("/api/poll/vote", M), { to: "events", kind: "api" });
+  assert.deepEqual(route("/api/pulse/vote", M), { to: "events", kind: "api" });
+  assert.deepEqual(route("/api/pulse/comment", M), { to: "events", kind: "api" });
+  assert.deepEqual(route("/images/pulse/3.png", M), { to: "events", kind: "asset" });
+  assert.deepEqual(route("/images/wx/rain.png", M), { to: "events", kind: "asset" });
+  assert.deepEqual(route("/images/newsletter-banner.png", M), { to: "events", kind: "asset" });
+  assert.deepEqual(route("/images/newsletter-fallbacks/daytona-bandshell.jpg", M), { to: "events", kind: "asset" });
+});
+
+test("legacy events URLs: detail forwarded (origin 301s), feed redirected to the first market", () => {
+  assert.deepEqual(route("/events/88463", M), { to: "events", kind: "legacy" });
+  assert.deepEqual(route("/events/88463/", M), { to: "events", kind: "legacy" });
+  assert.deepEqual(route("/events/", M), { to: "redirect", location: "/daytona/events/" });
+  assert.deepEqual(route("/events", M), { to: "redirect", location: "/daytona/events/" });
+});
+
+test("future games: ENGAGEMENT_PREFIXES adds prefixes, never core paths", () => {
+  const P = parsePrefixes(" /play/, /quiz/ ,/api/, /, /images/, /admin/, play, /_ev/");
+  assert.deepEqual(P, ["/play/", "/quiz/"]);
+  assert.deepEqual(route("/play/crossword/2026-12-16/", M, P), { to: "events", kind: "engagement" });
+  assert.deepEqual(route("/play", M, P), { to: "events", kind: "engagement" });
+  assert.deepEqual(route("/player/", M, P), { to: "site" });
+  assert.deepEqual(route("/daytona/games/", M, P), { to: "site" });
+});
+
 test("everything else stays on godocity-site", () => {
   for (const p of [
     "/", "/daytona/", "/daytona/posts/x/", "/daytona/events/fhsaa-semifinal/", "/daytona/events.json",
     "/asheville/events/", "/daytona/events/e/abc/", "/daytona/events/e/", "/api/subscribe",
     "/sitemap-index.xml", "/robots.txt", "/_astro/x.css", "/images/a.png", "/daytona/eventsx/",
+    "/images/db-bandshell.png", "/daytona/games/", "/daytona/vibe-check/", "/daytona/guides/x/", "/trivia/",
+    "/trivia/a/b/", "/poll/", "/api/poll/", "/events/abc", "/api/pulse/../subscribe", "/pulsex/",
   ]) assert.deepEqual(route(p, M), { to: "site" }, p);
 });
 
@@ -45,13 +77,31 @@ function stubFetch(handler: (url: string, init?: RequestInit) => Response | Prom
 }
 const env = { EVENTS_ORIGIN: "https://godoevents-site.pages.dev", EVENT_MARKETS: "daytona" };
 
-test("routed page: origin fetched, noindex removed, Location rewritten", async () => {
+test("routed page: origin fetched, origin robots header kept, Location rewritten", async () => {
   const f = stubFetch((url) => new Response("ok", { status: 301, headers: { location: "https://godoevents-site.pages.dev/daytona/events/", "x-robots-tag": "noindex, nofollow" } }));
   try {
     const res = await worker.fetch(new Request("https://godocity.com/daytona/events?utm_source=nl"), env);
     assert.equal(f.calls[0], "https://godoevents-site.pages.dev/daytona/events?utm_source=nl");
     assert.equal(res.headers.get("location"), "https://godocity.com/daytona/events/");
-    assert.equal(res.headers.get("x-robots-tag"), null);
+    assert.equal(res.headers.get("x-robots-tag"), "noindex, nofollow");
+  } finally { f.restore(); }
+});
+
+test("legacy /events/ redirect keeps the query string (newsletter UTM tags)", async () => {
+  const f = stubFetch(() => new Response("should not be called"));
+  try {
+    const res = await worker.fetch(new Request("https://godocity.com/events/?utm_source=newsletter&utm_content=events"), env);
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), "https://godocity.com/daytona/events/?utm_source=newsletter&utm_content=events");
+    assert.equal(f.calls.length, 0);
+  } finally { f.restore(); }
+});
+
+test("an old newsletter rating link reaches the origin with its query intact", async () => {
+  const f = stubFetch(() => new Response("pulse"));
+  try {
+    await worker.fetch(new Request("https://godocity.com/pulse/?e=2026-12-16&r=4&utm_source=gododaytona_newsletter"), env);
+    assert.equal(f.calls[0], "https://godoevents-site.pages.dev/pulse/?e=2026-12-16&r=4&utm_source=gododaytona_newsletter");
   } finally { f.restore(); }
 });
 

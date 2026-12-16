@@ -13,18 +13,34 @@
  *   /<market>/events/sitemap.xml             events sitemap    → events origin
  *   /_ev/*                                   feed assets       → events origin
  *   /api/newsletter                          feed sign-up      → events origin
- *   everything else (posts, guides, CMS events at /<market>/events/<slug>/,
- *   JSON feeds, /api/* forms, sitemap-index.xml, robots.txt) → godocity-site
+ *   /events/<id>                             legacy detail URL → events origin (it 301s)
+ *   /events, /events/                        legacy feed URL   → 301 /<first market>/events/
+ *
+ * Reader engagement (linked from every newsletter edition; must keep working
+ * for old editions once godoevents-site.pages.dev redirects here):
+ *   /trivia/<id>/                            trivia answer     → events origin
+ *   /poll/<id>?c=<n>                         "Asked" poll      → events origin
+ *   /pulse/?e=<edition>&r=<n>                reader rating     → events origin
+ *   /api/poll/*, /api/pulse/*                their votes       → events origin
+ *   /images/pulse/*, /images/wx/*, /images/newsletter-*   email + page images → events origin
+ *   ENGAGEMENT_PREFIXES (variable)           future games etc. → events origin
+ *
+ *   everything else (posts, guides, /daytona/games/, CMS events at
+ *   /<market>/events/<slug>/, JSON feeds, /api/* forms, sitemap-index.xml,
+ *   robots.txt, every other /images/*) → godocity-site
  *
  * <market> must be listed in EVENT_MARKETS ("daytona" today); other markets'
- * /events/ pages stay on godocity-site. A new market is one variable change.
+ * /events/ pages stay on godocity-site. A new market is one variable change;
+ * a new engagement page on godoevents-site is one ENGAGEMENT_PREFIXES entry
+ * (for example "/play/") plus a row in the README validation table.
  *
  * Safety:
  *  - The events origin answers through the Worker with fetch(..., {redirect:
  *    "manual"}); any Location pointing at the origin host is rewritten to
  *    godocity.com, so readers never land on a *.pages.dev URL.
- *  - The origin's own X-Robots-Tag (it noindexes direct, non-godocity access)
- *    is removed on routed pages; /api/* keeps it.
+ *  - The origin decides indexing: X-Forwarded-Host tells it the public host,
+ *    and its X-Robots-Tag (noindex on /api/*, /poll/*, /pulse/*) passes
+ *    through unchanged.
  *  - If the events origin is unreachable or answers 5xx on the feed path, the
  *    request falls through to godocity-site, which still has a static feed.
  *  - X-Forwarded-Host: godocity.com tells the origin which public host it is
@@ -38,15 +54,41 @@ export interface Env {
   EVENT_MARKETS: string;
   /** Public host, default godocity.com. */
   PUBLIC_HOST?: string;
+  /** Extra comma-separated path prefixes served by the events origin, e.g. "/play/". */
+  ENGAGEMENT_PREFIXES?: string;
 }
 
-export type Route = { to: "events"; kind: "feed" | "submit" | "event" | "sitemap" | "asset" | "api" } | { to: "site" };
+export type Route =
+  | { to: "events"; kind: "feed" | "submit" | "event" | "sitemap" | "asset" | "api" | "legacy" | "engagement" }
+  | { to: "redirect"; location: string }
+  | { to: "site" };
+
+/** Engagement pages, their APIs and their images on the events origin. */
+const ENGAGEMENT = [/^\/trivia\/[^/]+\/?$/, /^\/poll\/[^/]+\/?$/, /^\/pulse\/?$/];
+const ENGAGEMENT_API = /^\/api\/(poll|pulse)\/[a-z-]+$/;
+const EVENTS_IMAGES = /^\/images\/(pulse\/|wx\/|newsletter-)/;
+
+/** Parses ENGAGEMENT_PREFIXES; keeps only "/name/" prefixes, never "/" or a core site path. */
+export function parsePrefixes(value: string | undefined): string[] {
+  const reserved = /^\/(api|admin|images|_astro|_ev)\//;
+  return String(value ?? "")
+    .split(",")
+    .map((p) => p.trim().toLowerCase())
+    .filter((p) => /^\/[a-z0-9-]+\/$/.test(p) && !reserved.test(p));
+}
 
 const SLUG = "[a-z0-9-]+";
 
-export function route(pathname: string, markets: Set<string>): Route {
-  if (pathname.startsWith("/_ev/")) return { to: "events", kind: "asset" };
-  if (pathname === "/api/newsletter") return { to: "events", kind: "api" };
+export function route(pathname: string, markets: Set<string>, prefixes: string[] = []): Route {
+  if (pathname.startsWith("/_ev/") || EVENTS_IMAGES.test(pathname)) return { to: "events", kind: "asset" };
+  if (pathname === "/api/newsletter" || ENGAGEMENT_API.test(pathname)) return { to: "events", kind: "api" };
+  if (ENGAGEMENT.some((re) => re.test(pathname))) return { to: "events", kind: "engagement" };
+  if (prefixes.some((p) => pathname.startsWith(p) || pathname === p.slice(0, -1))) return { to: "events", kind: "engagement" };
+  if (/^\/events\/?$/.test(pathname)) {
+    const first = [...markets][0];
+    return first ? { to: "redirect", location: `/${first}/events/` } : { to: "site" };
+  }
+  if (/^\/events\/\d+\/?$/.test(pathname)) return { to: "events", kind: "legacy" };
   const m = pathname.match(new RegExp(`^/(${SLUG})/events(/.*)?$`));
   if (!m || !markets.has(m[1])) return { to: "site" };
   const rest = m[2] ?? "";
@@ -76,7 +118,7 @@ export function publicLocation(location: string | null, originBase: string, publ
   return pub.toString();
 }
 
-async function toEvents(request: Request, env: Env, r: Extract<Route, { to: "events" }>): Promise<Response> {
+async function toEvents(request: Request, env: Env): Promise<Response> {
   const publicHost = env.PUBLIC_HOST || "godocity.com";
   const incoming = new URL(request.url);
   const target = new URL(incoming.pathname + incoming.search, env.EVENTS_ORIGIN);
@@ -94,7 +136,6 @@ async function toEvents(request: Request, env: Env, r: Extract<Route, { to: "eve
   const out = new Response(res.body, res);
   const loc = publicLocation(res.headers.get("location"), env.EVENTS_ORIGIN, publicHost, request.url);
   if (loc) out.headers.set("location", loc);
-  if (r.kind !== "api") out.headers.delete("x-robots-tag");
   out.headers.set("x-godo-origin", "events");
   return out;
 }
@@ -102,10 +143,13 @@ async function toEvents(request: Request, env: Env, r: Extract<Route, { to: "eve
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const r = route(url.pathname, parseMarkets(env.EVENT_MARKETS));
+    const r = route(url.pathname, parseMarkets(env.EVENT_MARKETS), parsePrefixes(env.ENGAGEMENT_PREFIXES));
+    if (r.to === "redirect") {
+      return new Response(null, { status: 301, headers: { location: new URL(r.location + url.search, url).toString() } });
+    }
     if (r.to === "site" || !env.EVENTS_ORIGIN) return fetch(request);
     try {
-      const res = await toEvents(request, env, r);
+      const res = await toEvents(request, env);
       if (res.status >= 500 && r.kind === "feed" && request.method === "GET") return fetch(request);
       return res;
     } catch {

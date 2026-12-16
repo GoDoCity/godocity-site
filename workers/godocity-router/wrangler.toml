@@ -18,3 +18,5 @@ workers_dev = false
 EVENTS_ORIGIN = "https://godoevents-site.pages.dev"
 EVENT_MARKETS = "daytona"
 PUBLIC_HOST = "godocity.com"
+# Future engagement pages on godoevents-site (games, quizzes): add "/<name>/".
+ENGAGEMENT_PREFIXES = ""
