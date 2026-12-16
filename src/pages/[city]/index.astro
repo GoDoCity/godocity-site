@@ -65,7 +65,7 @@ function dateText(post: any) {
 ---
 
 <Base title={`GoDo${getShortName(city)}`} subtitle={`Local news, events & guides for ${displayName}`} cityBase={city}>
-  <NewsletterBanner city={displayName} accentColor={config?.accentColor} vibeCheckText={config?.vibeCheckText} />
+  <NewsletterBanner city={displayName} slug={city} accentColor={config?.accentColor} vibeCheckText={config?.vibeCheckText} />
   {/* Live weather strip — coordinates resolved from this city's mapCenter config. */}
   <WeatherBanner citySlug={city} />
   <section class="section">

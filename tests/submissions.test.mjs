@@ -25,7 +25,7 @@ function route(url, method) {
   if (url.includes("resend.com")) return opts.resendFail ? { status: 500, body: "boom" } : { status: 200, body: '{"id":"e1"}' };
   // MailerLite: the helper looks the address up first (404 = new), then creates it.
   if (url.includes("mailerlite") && method === "GET") return { status: 404, body: "{}" };
-  if (url.includes("mailerlite")) return { status: 201, body: JSON.stringify({ data: { id: "1", status: "active", groups: [{ id: "204602202213320428" }] } }) };
+  if (url.includes("mailerlite")) return { status: 201, body: JSON.stringify({ data: { id: "1", status: "active", groups: (JSON.parse(calls.at(-1).body || "{}").groups || []).map((id) => ({ id })) } }) };
   if (method === "GET" && url.includes("ip_hash=eq.")) return { status: 200, body: JSON.stringify(Array(opts.recent || 0).fill({ id: 1 })) };
   if (method === "GET" && url.includes("dedupe_key=eq.") && opts.dupError) return { status: 500, body: "db down" };
   if (method === "GET" && url.includes("dedupe_key=eq.")) return { status: 200, body: JSON.stringify(opts.dup ? [{ id: "old" }] : []) };
@@ -203,6 +203,21 @@ await t("retry: failure output masks emails, returns ids only", retry.onRequestP
   const res = await retry.onRequestPost({ request: admin("POST", "?kind=event"), env: ENV }); const b = await res.json();
   if (b.results.event.failed === 1 && !/bad@x\.example/.test(JSON.stringify(b)) && /\[email\]/.test(b.results.event.lastError)) { pass++; console.log("ok   retry: email in provider error is masked"); } else { fail++; console.log("FAIL mask", JSON.stringify(b)); }
 }
+
+// ── Market-aware sign-ups (prelaunch cities join their own waitlist) ──
+const WENV = { ...ENV, MAILERLITE_WAITLIST_GROUPS: "asheville=900000000000000001" };
+const mlCreate = (r) => r.calls.filter(c => c.url.includes("mailerlite") && c.method === "POST").map(c => JSON.parse(c.body));
+await t("tip: Asheville opt-in joins the Asheville waitlist, recorded as waitlisted", tip.onRequestPost, form("/api/submit-tip", { ...TIP, city: "asheville" }), {}, (r) => {
+  const [c] = mlCreate(r);
+  if (!c || c.groups[0] !== "900000000000000001") return "not added to the Asheville waitlist: " + JSON.stringify(c);
+  return r.inserts[0].row.newsletter_status === "waitlisted" ? null : "status " + r.inserts[0].row.newsletter_status;
+}, WENV);
+await t("tip: Daytona opt-in still goes to GoDoDaytona Subscribers", tip.onRequestPost, form("/api/submit-tip", TIP), {}, (r) =>
+  mlCreate(r)[0]?.groups[0] === "204602202213320428" && r.inserts[0].row.newsletter_status === "subscribed" ? null : "x", WENV);
+await t("tip: a city with no list is refused by the helper; the tip is still stored", tip.onRequestPost, form("/api/submit-tip", { ...TIP, city: "macon" }), {}, (r) =>
+  r.status === 200 && !mlCreate(r).length && r.inserts[0].row.newsletter_status === "market_unavailable" ? null : "x", WENV);
+await t("vibe: an Asheville post signs up to the Asheville waitlist (no longer Daytona-only)", vibe.onRequestPost, form("/api/vibe-submit", { ...VBC, city: "asheville" }, { json: true }), {}, (r) =>
+  r.status === 200 && mlCreate(r)[0]?.groups[0] === "900000000000000001" ? null : "x " + JSON.stringify(mlCreate(r)), WENV);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

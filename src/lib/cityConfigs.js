@@ -266,6 +266,24 @@ export function getNewsletterGroupId(slug) {
 }
 
 /**
+ * True when the market's newsletter has launched (it has a MailerLite group).
+ * Every other configured city is "prelaunch": its sign-ups join that city's
+ * waitlist (MAILERLITE_WAITLIST_GROUPS), and its forms say so.
+ * @param {string} slug
+ */
+export function isNewsletterLaunched(slug) {
+  return getNewsletterGroupId(slug) !== null;
+}
+
+/** Acquisition source labels used by this site's forms (functions/_lib/mailerlite.js LABEL_RE). */
+export const SIGNUP_SOURCES = Object.freeze({
+  subscribePage: "subscribe-page",     // /{city}/subscribe/ typed in directly
+  newsletterBanner: "newsletter-banner", // "Good News {city}!" band → subscribe page
+  tipForm: "community-tip-form",       // /{city}/connect/ opt-in
+  vibeBoard: "vibe-board",             // /{city}/vibe/ post
+});
+
+/**
  * Returns the { lat, lon } used to drive the weather widget for a city, or null
  * when the city has no mapCenter configured.
  * @param {string} slug

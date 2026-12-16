@@ -16,7 +16,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 import Base from "../../../layouts/Base.astro";
-import { allCitySlugs, getCityConfig, getDisplayName, getShortName, getVibeCheck } from "../../../lib/cityConfigs.js";
+import { allCitySlugs, getCityConfig, getDisplayName, getShortName, getVibeCheck, isNewsletterLaunched } from "../../../lib/cityConfigs.js";
 import { DEFAULT_VIBE_CONTACT, DEFAULT_VIBE_HERO, VIBE_CATEGORIES, VIBE_LIMITS, vibeRules } from "../../../lib/vibeBoard.js";
 
 export async function getStaticPaths() {
@@ -27,6 +27,7 @@ const { city } = Astro.params;
 const config = getCityConfig(city);
 const displayName = getDisplayName(city);
 const shortName = getShortName(city);
+const launched = isNewsletterLaunched(city);
 const heroImage = config?.vibeHeroImage ?? DEFAULT_VIBE_HERO;
 const vibeCheck = getVibeCheck(city);
 const rules = vibeRules(displayName);
@@ -176,7 +177,7 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
         <input class="vbHoney" type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <input type="hidden" name="city" value={city} />
 
-        <p class="vbFine">Only your first name and last initial appear with your post. By submitting, you agree to the community rules above and to receive the weekly GoDo{shortName} newsletter.</p>
+        <p class="vbFine">Only your first name and last initial appear with your post. By submitting, you agree to the community rules above and {launched ? <>to receive the free GoDo{shortName} newsletter.</> : <>to join the GoDo{shortName} launch waitlist (one email when the newsletter launches).</>}</p>
         <p class="vbFormMsg" data-vibe-msg role="alert"></p>
         <button type="submit" class="vbSubmit" data-vibe-submit>Submit for Review</button>
       </div>
@@ -207,7 +208,7 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
         <li>Every submission is held for review and only appears on the board once a GoDo editor approves it.</li>
         <li>Posts that break the rules above are declined. We don't edit your words — if something needs changing, we'll pass on the post.</li>
         <li>Approved posts can be taken down later if they turn out to break the rules or someone asks us to remove a post about them.</li>
-        <li>Your email address is never shown publicly. Only your first name and last initial appear with your post. Submitting also signs you up for the weekly GoDo{shortName} newsletter — unsubscribe anytime from any issue.</li>
+        <li>Your email address is never shown publicly. Only your first name and last initial appear with your post. {launched ? <>Submitting also signs you up for the free GoDo{shortName} newsletter — unsubscribe anytime from any issue.</> : <>Submitting also adds you to the GoDo{shortName} launch waitlist: we'll email you once when the newsletter launches, and you can unsubscribe from that email.</>}</li>
       </ul>
 
       <h3 class="vbPolicyH">Contact</h3>
