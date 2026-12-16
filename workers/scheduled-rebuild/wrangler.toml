@@ -1,7 +1,9 @@
-# godocity-site scheduled rebuild — publishes scheduled (future-dated) articles
-# on their Publish Date. See index.ts. Deploy from THIS folder:
+# godocity-site scheduled rebuild + pre-send check — publishes scheduled
+# (future-dated) articles on their Publish Date and alerts if they aren't live
+# before the newsletter builds. See index.ts. Deploy from THIS folder:
 #   npx wrangler deploy
 #   npx wrangler secret put DEPLOY_HOOK_URL
+#   npx wrangler secret put RESEND_API_KEY      # optional: email alerts
 name = "godocity-scheduled-rebuild"
 main = "index.ts"
 compatibility_date = "2026-11-01"
@@ -11,4 +13,13 @@ workers_dev = false
 enabled = true
 
 [triggers]
-crons = ["5 4,5 * * *", "50 8 * * *"]
+# 04:05/05:05 rebuild after midnight ET · 08:50 rebuild before the newsletter
+# 09:10 check (+ rebuild + alert on failure) · 09:22 recheck (alert)
+crons = ["5 4,5 * * *", "50 8 * * *", "10 9 * * *", "22 9 * * *"]
+
+[vars]
+SITE_ORIGIN = "https://godocity-site.pages.dev"
+MARKETS = "daytona"
+TIME_ZONES = '{"sandiego":"America/Los_Angeles"}'
+ALERT_TO = "daytona@godocity.com"
+ALERT_FROM = "GoDoCity alerts <alerts@godocity.com>"
