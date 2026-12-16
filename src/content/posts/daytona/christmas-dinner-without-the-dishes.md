@@ -16,7 +16,7 @@ description: Who's cooking Christmas dinner? From oceanfront buffets and champag
 thumbnail: ''
 heroImage: ''
 city: daytona
-featured: false
+featured: true
 showTableOfContents: true
 ---
 
