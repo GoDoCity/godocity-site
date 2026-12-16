@@ -31,8 +31,6 @@ With just over a week until Christmas, we've rounded up 10 festive experiences w
 
 ## **1. The Howliday Pet Parade**
 
-[HOWLIDAY PET PARADE — Riverfront Esplanade](https://images.openai.com/static-rsc-4/1pMCtDu6xFLWGKqngtEdLxQduL_s942Z-dkUVpY1gYN84TufN8TMKIcZkO-bfEHz5XYDI1_tb573yDZmuRhU94Z9TXPnINuUFWLbbi0duEvpJplsbBVHzLX74Wc0cdRRv_tHzOQJCQ7oQhp3bI7UAX7Ygvim49JT7wj_iUCYHUA?purpose=inline)
-
 **Wednesday, Dec. 16 | 6–7:30 p.m.**
 
 Riverfront Esplanade, Daytona Beach
@@ -59,6 +57,8 @@ Activities include cookie decorating, a craft market, Santa photos, storytelling
 
 ## **3. Holidays at The Casements**
 
+<figure><img src="/images/casements.webp" alt="" title="Holiday music at the Ormond Beach Casements"><figcaption>Staff photo</figcaption></figure>
+
 **Thursday, Dec. 17 | 6–8 p.m.**
 
 The Casements, 25 Riverside Drive, Ormond Beach
@@ -73,8 +73,6 @@ Pair it with dinner at one of Ormond Beach's local restaurants for a festive dat
 
 ## **4. A Christmas movie under the stars**
 
-[Holiday Movie in the Rose Garden - A December to Remember at the Riverfront Esplanade | Daytona Beach, FL 32114](https://images.openai.com/static-rsc-4/3vng2Ss9Fgu-qzq4bb6ZaJPNSaJSDJ3yYDAi5w-1isfpo9Vib8pBMEZpVS66EYWCo9NVl7E9_ycfZsDYY3VQP2dRFwW1ziX7mw8ptLK5n245ayZWg8m1IFFdRw47qdQZGPzZHH2GGgLx9oLLCvHSv1C4FJYHDdvfHWfNZABY3uA?purpose=inline)
-
 **Friday, Dec. 18 | 7 p.m.**
 
 Rose Garden, Riverfront Esplanade, Daytona Beach
@@ -88,8 +86,6 @@ Make an evening of it with dinner on Beach Street and a stroll through the river
 [Event details](https://www.riverfrontesplanade.com/upcoming-events?utm_source=chatgpt.com).
 
 ## **5. Daytona Beach Christmas Boat Parade**
-
-[Make Your Holidays 'Florida Festive' with a Daytona Beach Getaway | Daytona Beach, FL](https://images.openai.com/static-rsc-4/ncOPVvkJUvfbX3Z4i5dXgxOuaB78zmpcPKIaK_yREC9V7zrv5cI39rnyhkGmkaZxvJPYnKQdyLdJGarzOgRjfnBdbuVhCt4MgfyJ5IkDps1ZpQUTqrTeEr5G5QQWqCY_1c0aMr1eoK32ipWeAa6vk8k_szDscBtp4rExbqZLtXg?purpose=inline)
 
 **Saturday, Dec. 19 | 6 p.m. departure**
 
@@ -139,7 +135,7 @@ It's one of the most affordable ticketed holiday outings on our list, making it 
 
 ## **8. Magic of Lights at Daytona International Speedway**
 
-[Magic of Lights at Daytona International Speedway offers dazzling holiday drive](https://images.openai.com/static-rsc-4/f-FG96i1Kytx12ybO7a5AbonkHBThO3RZlo5aqr0mmUUo-NuxLsU_ylIWq383ddJXbEmStukAXwpyxOglcL-wQ5fRUa9xRE1o1nqP48N6pF6rxp2oErVsFzPihkkreRyY3XypS_8CUdahM6mGuI9ClwQDtNPHJGvnDh7Tll801A?purpose=inline)
+<figure><img src="/images/daytona-speedway-rainbow-light-tunnel.png" alt="Magic of Lights"><figcaption>Photo courtesy of Daytona International Speedway </figcaption></figure>
 
 **Nightly through Jan. 2 | 6–10 p.m.**
 
@@ -157,8 +153,6 @@ Load up the family, put on your favorite Christmas playlist and enjoy illuminate
 
 ## **9. A December to Remember on Beach Street**
 
-[A December to Remember & Holiday Lights | Daytona Beach, FL 32114](https://images.openai.com/static-rsc-4/SCylKeluSHzPk__4N-UdWavfVFxffZstmi6P2b-GdmRSpIAyLOhrPqSQ3Nr4oUACdmzj-XHq7xmIW3z3-RV7G7qZU4b4VeL0cQYMq5dg3XVLZ_nU06L-uMAAxvb5mdOnhEVw4cdHJLksTeYAI-TjCqgK4aq_kgo1Rq9n3ss0ADo?purpose=inline)
-
 **Nightly through Jan. 4 | 6–9 p.m.**
 
 Riverfront Esplanade, Downtown Daytona Beach
@@ -175,7 +169,7 @@ It's also a great opportunity to support the independent businesses along Beach 
 
 ## **10. Christmas at the Stetson Mansion**
 
-[This Florida 'Christmas Mansion' is Top-2 In The Country - Q105](https://images.openai.com/static-rsc-4/4NlGBFEud6Y-Sfc5lWAwUbXlauunG1QoIpmFEqNNxuoaXHgIkkU0TZ3YfSTD4uDbUFfNpwplzLXy7PWoqunobfM6_VtY-dg-JZxcGgRq6MvlmQf7rx6IASaHZgvJxEbKtg9S_J4ydhulB4kvff8XHSgRG-A-1_bGNuHfhYP7JX8?purpose=inline)
+<figure><img src="/images/the-christmas-mansion-stetson-mansion-deland-fl-683x1024.jpg" alt=""><figcaption>photo courtesy of Stetson </figcaption></figure>
 
 **Select dates through Jan. 17, 2027**
 
@@ -193,7 +187,9 @@ Advance reservations are required. The mansion is closed on Christmas Eve and Ch
 
 ### **One more neighborhood worth visiting**
 
-Don't forget **Ormond Beach's Hammock Lane**. We recently featured the neighborhood's elaborate Christmas decorations in our article, _Move Over, Clark Griswold: Ormond Beach's Hammock Lane Goes All Out for Christmas._
+Don't forget **Ormond Beach's Hammock Lane**. We recently featured the neighborhood's elaborate Christmas decorations in our article, _Move Over, Clark Griswold: Ormond Beach's Hammock Lane Goes All Out for Christmas._ [https://godocity.com/daytona/posts/move-over-clark-griswold-ormond-beach-s-hammock-lane-goes-all-out-for-christmas/?utm_source=chatgpt.com](https://godocity.com/daytona/posts/move-over-clark-griswold-ormond-beach-s-hammock-lane-goes-all-out-for-christmas/?utm_source=chatgpt.com)
+
+**Looking for more things to do?** Explore our local events calendar for upcoming concerts, live music, festivals and community happenings throughout Greater Daytona Beach. [https://godoevents-site.pages.dev/daytona/events/](https://godoevents-site.pages.dev/daytona/events/)
 
 **Did we miss your favorite holiday tradition?** Let us know at daytona@godocity.com. We'd love to hear about your neighborhood light displays, holiday concerts and community celebrations.
 
