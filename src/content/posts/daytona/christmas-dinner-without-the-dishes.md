@@ -13,8 +13,8 @@ tags:
   - Daytona Beach
   - Eat Local
 description: Who's cooking Christmas dinner? From oceanfront buffets and champagne brunches to traditional holiday feasts, here's your guide to restaurants open Christmas Eve and Christmas Day across Greater Daytona Beach, complete with menus, prices and reservation information.
-thumbnail: ''
-heroImage: ''
+thumbnail: /images/hard-rock-christmas-2026.png
+heroImage: /images/ocean-deak-xmas.png
 city: daytona
 featured: true
 showTableOfContents: true
