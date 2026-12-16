@@ -23,7 +23,9 @@ globalThis.fetch = async (url, init = {}) => {
 };
 function route(url, method) {
   if (url.includes("resend.com")) return opts.resendFail ? { status: 500, body: "boom" } : { status: 200, body: '{"id":"e1"}' };
-  if (url.includes("mailerlite")) return { status: 200, body: JSON.stringify({ data: { status: "active", groups: [{ id: "204602202213320428" }] } }) };
+  // MailerLite: the helper looks the address up first (404 = new), then creates it.
+  if (url.includes("mailerlite") && method === "GET") return { status: 404, body: "{}" };
+  if (url.includes("mailerlite")) return { status: 201, body: JSON.stringify({ data: { id: "1", status: "active", groups: [{ id: "204602202213320428" }] } }) };
   if (method === "GET" && url.includes("ip_hash=eq.")) return { status: 200, body: JSON.stringify(Array(opts.recent || 0).fill({ id: 1 })) };
   if (method === "GET" && url.includes("dedupe_key=eq.") && opts.dupError) return { status: 500, body: "db down" };
   if (method === "GET" && url.includes("dedupe_key=eq.")) return { status: 200, body: JSON.stringify(opts.dup ? [{ id: "old" }] : []) };
