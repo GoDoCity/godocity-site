@@ -191,21 +191,42 @@ collections:
         direction: "descending"
     fields:
       - {label: "Edition Date", name: "edition", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, hint: "The send date (Eastern) of the edition this block runs in. Editions go out Mon, Wed, Thu, Fri and Sat mornings; save by ~4 AM ET."}
-      - {label: "City", name: "city", widget: "hidden", default: "daytona"}
+      - label: "Market"
+        name: "city"
+        widget: "select"
+        default: "daytona"
+        hint: "The GoDo market whose newsletter runs this block."
+        options:
+          - {label: "Daytona (GoDoDaytona)", value: "daytona"}
+          - {label: "Asheville", value: "asheville"}
+          - {label: "Macon", value: "macon"}
+          - {label: "Jacksonville", value: "jacksonville"}
+          - {label: "San Diego", value: "sandiego"}
       - {label: "Include in Edition", name: "enabled", widget: "boolean", default: true, hint: "Turn off to pull the block without deleting it."}
       - label: "Placement"
         name: "placement"
         widget: "select"
         default: "lead"
-        hint: "Lead Story replaces the day's top story (and holds back any Featured post for a later edition). Only one Lead Story runs per edition."
+        hint: "Lead Story is the edition's Top Story (a booked sponsored lead still comes first; see 'If a Sponsor Takes the Lead'). Only one Lead Story runs per edition: a second one runs lower and is flagged in the editorial calendar."
         options:
           - {label: "Lead Story (Top of Edition)", value: "lead"}
           - {label: "After Local News (lower-page feature)", value: "after-local-news"}
+      - {label: "Feature an Article", name: "source_post", widget: "relation", collection: "daytona-news", value_field: "{{slug}}", search_fields: ["title"], display_fields: ["{{title}} · {{pubDate}}"], required: false, hint: "Optional. Pick an original article to feature. The block links to it, and any Photo, Intro or Button you leave empty comes from the article. It only runs once the article is live on the site (Publish Date reached); until then it waits and shows as 'unpublished' in the calendar."}
+      - label: "If a Sponsor Takes the Lead"
+        name: "if_bumped"
+        widget: "select"
+        default: "move-down"
+        hint: "When a sponsored lead is booked for this edition (or another Lead Story is dated the same day)."
+        options:
+          - {label: "Run lower in the same edition", value: "move-down"}
+          - {label: "Move to the next edition", value: "next-edition"}
+      - {label: "Allow Repeat", name: "allow_repeat", widget: "boolean", default: false, hint: "Off: an article that already led an edition won't lead again (it's skipped and flagged). Turn on to feature it again on purpose."}
+      - {label: "Relevant Until", name: "relevant_until", widget: "datetime", required: false, date_format: "YYYY-MM-DD", time_format: false, hint: "Optional. Last edition date this still makes sense, e.g. 2026-12-24 for a Christmas guide. After it, the block won't run (even if it was moved to a later edition)."}
       - {label: "Label", name: "label", widget: "string", default: "GoDo Picks", hint: "Small coral kicker above the headline, e.g. 'Where to Eat' or 'Weekend Plans'."}
-      - {label: "Headline", name: "headline", widget: "string"}
+      - {label: "Headline", name: "headline", widget: "string", hint: "The newsletter headline. With a featured article you can reuse its title or write a newsletter-only one."}
       - {label: "Photo", name: "image", widget: "image", required: false, hint: "Optional. One main photo at the top of the block. Landscape, at least 1200px wide. JPG or PNG is safest for email (WebP is swapped for a JPEG copy automatically)."}
       - {label: "Photo Caption", name: "photo_caption", widget: "string", required: false, hint: "Optional. Small grey line under the photo, e.g. 'Photo courtesy of Billy's Tap Room & Grill'."}
-      - {label: "Intro", name: "intro", widget: "text", required: false, hint: "1–3 sentences. Plain text; blank line = new paragraph."}
+      - {label: "Intro", name: "intro", widget: "text", required: false, hint: "The newsletter teaser: 1–3 sentences. Plain text; blank line = new paragraph. Empty + a featured article = the article's description."}
       - label: "Items"
         name: "items"
         widget: "list"
@@ -218,7 +239,7 @@ collections:
           - {label: "Note", name: "note", widget: "text", required: false, hint: "One or two sentences: what to order, why go. (Older entries: a first line with the address still shows as the details line.)"}
           - {label: "Link", name: "url", widget: "string", required: false, hint: "Optional. Makes the name a link (website, menu, map)."}
       - {label: "Button Text", name: "cta_label", widget: "string", required: false, hint: "e.g. 'See all 12 picks in the full guide →'. Shown only with a Button Link."}
-      - {label: "Button Link", name: "cta_url", widget: "string", required: false, hint: "Full URL, e.g. https://godocity-site.pages.dev/daytona/guides/<slug>/"}
+      - {label: "Button Link", name: "cta_url", widget: "string", required: false, hint: "Full URL, e.g. https://godocity-site.pages.dev/daytona/guides/<slug>/. Empty + a featured article = 'Read the full story →' to the article."}
 
   # ── Newsletter Layout ───────────────────────────────────────────────────
   # Section order and on/off switches for the GoDoDaytona edition. One file,
