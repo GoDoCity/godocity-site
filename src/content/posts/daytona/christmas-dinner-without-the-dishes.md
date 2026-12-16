@@ -13,7 +13,7 @@ tags:
   - Daytona Beach
   - Eat Local
 description: Who's cooking Christmas dinner? From oceanfront buffets and champagne brunches to traditional holiday feasts, here's your guide to restaurants open Christmas Eve and Christmas Day across Greater Daytona Beach, complete with menus, prices and reservation information.
-thumbnail: /images/hard-rock-christmas-2026.png
+thumbnail: /images/hard-rock-christmas-2026.webp
 heroImage: /images/ocean-deak-xmas.png
 city: daytona
 featured: true
@@ -30,7 +30,7 @@ We've rounded up some local spots serving Christmas meals this year, from tradit
 
 ### [Hard Rock Hotel Daytona Beach](https://hotel.hardrock.com/daytona-beach/calendar-of-events.aspx?date=12%2F25%2F2026&display=event&eventid=2601098)
 
-<figure><img src="/images/hard-rock-christmas-2026.png" alt=""><figcaption>Courtesy Hard Rock </figcaption></figure>
+<figure><img src="/images/hard-rock-christmas-2026.webp" alt=""><figcaption>Courtesy Hard Rock </figcaption></figure>
 
 918 N. Atlantic Ave., Daytona Beach
 
