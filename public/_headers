@@ -1,6 +1,7 @@
 /admin/*
   Cache-Control: no-store, no-cache, must-revalidate
   Pragma: no-cache
+  X-Robots-Tag: noindex, nofollow
 
 /daytona/vibe-check/admin/*
   Cache-Control: no-store

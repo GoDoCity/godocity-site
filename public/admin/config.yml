@@ -161,6 +161,7 @@ collections:
       - {label: "Hero Image", name: "heroImage", widget: "image", required: false}
       - {label: "City", name: "city", widget: "hidden", default: "daytona"}
       - {label: "Featured", name: "featured", widget: "boolean", required: false, default: false}
+      - {label: "Newsletter: Relevant Until", name: "relevantUntil", widget: "datetime", required: false, date_format: "YYYY-MM-DD", time_format: false, hint: "Optional, newsletter only. Last edition date this article may lead the newsletter (e.g. 2026-12-24 for a Christmas guide). After it, it is never picked as a lead, automatically or from a Newsletter Block. Doesn't change the website or the Featured page."}
       - {label: "Show Table of Contents", name: "showTableOfContents", widget: "boolean", default: true}
       - {label: "Body", name: "body", widget: "markdown"}
 
@@ -175,7 +176,7 @@ collections:
   - name: "newsletter-blocks"
     label: "Newsletter Blocks"
     label_singular: "Newsletter Block"
-    description: "Newsletter-only sections. They appear in the GoDoDaytona edition on their Edition Date and are never published on the website."
+    description: "Newsletter-only sections. They appear in the newsletter on their Edition Date and are never published on the website. See every upcoming edition's lead, sponsorships and conflicts in the Editorial calendar: /admin/calendar/"
     folder: "content/newsletter-blocks"
     format: "json"
     extension: "json"
