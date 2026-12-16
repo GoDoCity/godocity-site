@@ -2,6 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
 import { isStaffAuthor } from "../../../lib/authors";
+import { clampDescription, isNewsCategory } from "../../../lib/seo/site.js";
 import ArticleSidebar from "../../../components/ArticleSidebar.astro";
 
 /* Featured flag normalization */
@@ -147,7 +148,25 @@ const subtopicLabel = tagLabelFromKey(subtopicKey).toUpperCase();
 
 ---
 
-<Base title={title} subtitle={subtitle} cityBase="daytona">
+<Base
+  title={title}
+  subtitle={subtitle}
+  cityBase="daytona"
+  description={post.data.description || clampDescription(post.body)}
+  image={hero || undefined}
+  article={{
+    news: isNewsCategory(categoryRaw),
+    headline: title,
+    description: post.data.description || clampDescription(post.body),
+    image: hero || undefined,
+    published: pub,
+    modified: post.data.updated,
+    authorName: author,
+    authorPath: isStaffAuthor(author) ? undefined : `/daytona/journalists/${authorSlug}/`,
+    section: categoryRaw || undefined,
+    keywords: tagItems.map((t) => t.label),
+  }}
+>
   <section class="section">
     <div class="pageWrap">
       <div class="postLayout">
