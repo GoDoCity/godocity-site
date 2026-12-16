@@ -30,7 +30,7 @@ We've rounded up some local spots serving Christmas meals this year, from tradit
 
 ### [Hard Rock Hotel Daytona Beach](https://hotel.hardrock.com/daytona-beach/calendar-of-events.aspx?date=12%2F25%2F2026&display=event&eventid=2601098)
 
-<figure><img src="/images/hard-rock-christmas-2026.webp" alt=""><figcaption>Courtesy Hard Rock </figcaption></figure>
+<figure><img src="/images/hard-rock-christmas-2026.webp" alt="" data-display="original"><figcaption>Courtesy Hard Rock </figcaption></figure>
 
 918 N. Atlantic Ave., Daytona Beach
 
