@@ -36,6 +36,8 @@ const posts = defineCollection({
     sponsorTier: z.enum(["None", "Featured", "Spotlight", "Partner Highlight", "Local Guide"]).optional(),
     city:        z.string().optional(),
     featured:    z.boolean().optional(),
+    // Newsletter only: last edition date this article may lead (see godoevents-site lead.ts). The website ignores it.
+    relevantUntil: z.preprocess((v) => (v === "" || v === null ? undefined : v), z.coerce.date().optional()),
     showTableOfContents: z.boolean().default(true),
     map_locations: z.array(z.object({
       label:   z.string(),
