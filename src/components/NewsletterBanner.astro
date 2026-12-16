@@ -1,7 +1,10 @@
 ---
+import { isNewsletterLaunched, SIGNUP_SOURCES } from "../lib/cityConfigs.js";
+
 interface Props {
   city: string;           // e.g. "Daytona" — rendered in "Good News {city}!"
-  subscribeUrl?: string;  // defaults to /{city}/subscribe/
+  slug?: string;          // market slug; defaults to the city name lowercased, without spaces
+  subscribeUrl?: string;  // defaults to /{slug}/subscribe/
   vibeCheckUrl?: string;  // defaults to /{city}/vibe-check/
   vibeCheckText?: string; // the question shown in the alert bar
   accentColor?: string;   // pill/highlight color for the Vibe Check bar
@@ -13,12 +16,14 @@ interface Props {
 
 const {
   city,
-  subscribeUrl = `/${city.toLowerCase()}/subscribe/`,
+  slug = city.toLowerCase().replace(/\s+/g, ""),
+  subscribeUrl = `/${slug}/subscribe/`,
   vibeCheckUrl  = `/${city.toLowerCase()}/vibe-check/`,
   vibeCheckText = `What's on in ${city} this weekend?`,
   accentColor,
   showVibeCheck = false,
 } = Astro.props;
+const launched = isNewsletterLaunched(slug);
 ---
 
 <div class="nlBand" id="nlBand"
@@ -27,9 +32,12 @@ const {
     <div class="nlContent" id="nlContent">
       <div class="nlHead"><em>Good News <span class="nlCity">{city}</span>!</em></div>
       <div class="nlSub">
-        Join GoDo{city} for the daily brief on local news, fresh openings, and must-see events.
+        {launched
+          ? <>Join GoDo{city} for the brief on local news, fresh openings, and must-see events.</>
+          : <>GoDo{city} is coming soon. Join the waitlist and we'll email you when the newsletter launches.</>}
       </div>
       <form class="nlForm" id="nlForm" action={subscribeUrl} method="get">
+        <input type="hidden" name="src" value={SIGNUP_SOURCES.newsletterBanner} />
         <div class="nlRow">
           <input
             class="nlInput"
@@ -38,10 +46,10 @@ const {
             placeholder="Enter your email address"
             aria-label="Email address"
           />
-          <button class="nlBtn" type="submit">SIGN UP, IT'S FREE!</button>
+          <button class="nlBtn" type="submit">{launched ? "SIGN UP, IT'S FREE!" : "JOIN THE WAITLIST"}</button>
         </div>
       </form>
-      <div class="nlFine">100% free, unsubscribe anytime.</div>
+      <div class="nlFine">{launched ? "100% free, unsubscribe anytime." : "One email when we launch. Unsubscribe anytime."}</div>
     </div>
   </div>
   {showVibeCheck && (

@@ -14,7 +14,7 @@
  * the error is shown with the desk's email address — never a false success.
  */
 import Base from "../../layouts/Base.astro";
-import { allCitySlugs, getDisplayName, getShortName } from "../../lib/cityConfigs.js";
+import { allCitySlugs, getDisplayName, getShortName, isNewsletterLaunched } from "../../lib/cityConfigs.js";
 
 export async function getStaticPaths() {
   return allCitySlugs.map((slug) => ({ params: { city: slug } }));
@@ -23,6 +23,7 @@ export async function getStaticPaths() {
 const { city } = Astro.params;
 const displayName = getDisplayName(city);
 const shortName = getShortName(city);
+const launched = isNewsletterLaunched(city);
 ---
 
 <Base
@@ -145,7 +146,9 @@ const shortName = getShortName(city);
                   checked
                 />
                 <span class="optinLabel">
-                  Also send me the free GoDo{shortName} daily newsletter for local news and weekend event guides.
+                  {launched
+                    ? <>Also send me the free GoDo{shortName} newsletter for local news and weekend event guides.</>
+                    : <>Also add me to the GoDo{shortName} launch waitlist: one email when the newsletter launches.</>}
                 </span>
               </label>
               <button class="connectSubmitBtn" id="connectSubmitBtn" type="button">

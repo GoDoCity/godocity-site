@@ -123,9 +123,9 @@ function validate(p) {
 }
 
 async function subscribe(env, city, email, ip) {
-  // The only live list is GoDoDaytona's; other cities have no group yet.
-  if (city !== "daytona") return;
-  const ml = await subscribeToNewsletter(env, email, { ip, source: "vibe-board" });
+  // The post's city: its newsletter if launched, else that city's waitlist.
+  // (A city with neither is refused by the helper and only logged here.)
+  const ml = await subscribeToNewsletter(env, email, { ip, source: "vibe-board", market: city });
   if (!ml.ok) console.warn("[vibe-submit] Newsletter sign-up not added:", ml.reason);
 }
 

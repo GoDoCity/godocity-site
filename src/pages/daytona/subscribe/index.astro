@@ -41,6 +41,7 @@ const PERKS = [
 
         <div class="sbCard" id="sbCard">
           <form class="sbForm" id="sbForm" action="/api/subscribe" method="post" novalidate>
+            <input type="hidden" name="market" value="daytona" /><input type="hidden" name="source" value="subscribe-page" />
             <label class="sbLabel" for="sbEmail">Your email address</label>
             <div class="sbRow">
               <input
@@ -101,6 +102,8 @@ const PERKS = [
       rejected: "We couldn't add that address. Please check it and try again.",
       unsubscribed: "That address unsubscribed earlier, so we can't re-add it automatically. Email daytona@godocity.com and we'll restore it.",
       not_configured: "Sign-ups are briefly unavailable. Please try again soon.",
+      unconfirmed: "That address is waiting to be confirmed. Check your inbox for our confirmation email.",
+      market_unavailable: "That newsletter isn't available yet.",
       error: "Something went wrong on our end. Please try again.",
     };
 
@@ -133,7 +136,7 @@ const PERKS = [
       fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email, nl_hp: form.nl_hp.value, source: "subscribe-page" }),
+        body: JSON.stringify({ email: email, nl_hp: form.nl_hp.value, market: "daytona", source: SOURCE }),
       })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (d) {
@@ -151,6 +154,8 @@ const PERKS = [
 
     // Arrivals from the site's other sign-up forms (?email=) or a no-JS post (?status=).
     var params = new URLSearchParams(location.search);
+    // Acquisition source: the form that sent the visitor here (?src=), if it is a valid label.
+    var SOURCE = /^[a-z0-9-]{1,40}$/.test(params.get("src") || "") ? params.get("src") : "subscribe-page";
     var incoming = params.get("email");
     var status = params.get("status");
     if (incoming || status) {

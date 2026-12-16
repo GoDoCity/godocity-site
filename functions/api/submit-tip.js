@@ -66,8 +66,9 @@ export async function onRequestPost({ request, env }) {
       const ml = await subscribeToNewsletter(env, row.email, {
         ip: request.headers.get("cf-connecting-ip") || undefined,
         source: "community-tip-form",
+        market: row.city, // the tip's city: its newsletter, or its waitlist before launch
       });
-      newsletterStatus = ml.ok ? "subscribed" : ml.reason;
+      newsletterStatus = ml.ok ? (ml.status === "waitlisted" ? "waitlisted" : "subscribed") : ml.reason;
       if (!ml.ok) console.warn("[submit-tip] newsletter opt-in not added:", ml.reason);
     }
 

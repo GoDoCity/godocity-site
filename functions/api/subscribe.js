@@ -19,6 +19,7 @@
  * longer read.
  */
 import { subscribeToNewsletter, normalizeSource } from "../_lib/mailerlite.js";
+import { getCityConfig } from "../../src/lib/cityConfigs.js";
 
 export async function onRequestPost({ request, env }) {
   let data = {};
@@ -35,7 +36,9 @@ export async function onRequestPost({ request, env }) {
   // instead of a JSON body. The email is not echoed into that URL.
   const back = (status) => {
     if (isJson) return null;
-    const url = new URL("/daytona/subscribe/", request.url);
+    const m = String(data.market || "").trim().toLowerCase();
+    const city = getCityConfig(m)?.slug === m ? m : "daytona";
+    const url = new URL(`/${city}/subscribe/`, request.url);
     url.searchParams.set("status", status);
     return Response.redirect(url.toString(), 303);
   };

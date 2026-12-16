@@ -1,0 +1,168 @@
+---
+/**
+ * /{city}/subscribe/ — launch waitlist for a city whose GoDo newsletter
+ * hasn't launched yet (no newsletterGroupId in src/lib/cityConfigs.js).
+ * Daytona has its own page (src/pages/daytona/subscribe/), which wins over
+ * this route; a city that launches drops out of getStaticPaths here and
+ * needs its own subscribe page (see the city launch procedure).
+ *
+ * Same flow as the Daytona page: the newsletter banner GETs here with
+ * ?email=&src=; the script POSTs {email, market, source} to /api/subscribe,
+ * which adds the address to this city's waitlist group in MailerLite. A bare
+ * GET never subscribes anyone. Without JS the form posts directly and
+ * /api/subscribe 303s back here with ?status=.
+ */
+import Base from "../../../layouts/Base.astro";
+import { allCitySlugs, getDisplayName, getShortName, isNewsletterLaunched } from "../../../lib/cityConfigs.js";
+
+export function getStaticPaths() {
+  return allCitySlugs.filter((slug) => !isNewsletterLaunched(slug)).map((slug) => ({ params: { city: slug } }));
+}
+
+const { city } = Astro.params;
+const displayName = getDisplayName(city);
+const shortName = getShortName(city);
+---
+
+<Base
+  title={`Join the waitlist — GoDo${shortName}`}
+  subtitle={`GoDo${shortName} is coming soon. Join the waitlist and we'll email you when the ${displayName} newsletter launches.`}
+  cityBase={city}
+>
+  <section class="section">
+    <div class="container sbWrap">
+      <div class="sbHero">
+        <div class="sbIntro">
+          <p class="sbKicker">GoDo {shortName} / Coming soon</p>
+          <h1 class="sbTitle">GoDo{shortName} is on its way.</h1>
+          <p class="sbLede">
+            We're building a free newsletter for {displayName}: local news, things to do and the forecast, in your inbox a few mornings a week.
+            <strong>Join the waitlist</strong> and we'll send you one email when it launches. Nothing else until then.
+          </p>
+        </div>
+
+        <div class="sbCard" id="sbCard">
+          <form class="sbForm" id="sbForm" action="/api/subscribe" method="post" novalidate data-market={city}>
+            <input type="hidden" name="market" value={city} /><input type="hidden" name="source" value="subscribe-page" />
+            <label class="sbLabel" for="sbEmail">Your email address</label>
+            <div class="sbRow">
+              <input class="sbInput" id="sbEmail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+              <button class="sbBtn" id="sbBtn" type="submit">Join the waitlist</button>
+            </div>
+            <div class="sbHp" aria-hidden="true">
+              <label>Leave this empty <input type="text" name="nl_hp" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore /></label>
+            </div>
+            <p class="sbMsg" id="sbMsg" role="status" aria-live="polite"></p>
+            <p class="sbFine">A waitlist, not a subscription: one launch email, and you can unsubscribe from it. See our <a href="/daytona/legal/privacy-policy/">privacy policy</a>.</p>
+          </form>
+
+          <div class="sbDone" id="sbDone" hidden>
+            <p class="sbDoneIcon" aria-hidden="true">✓</p>
+            <h2 class="sbDoneTitle" id="sbDoneTitle" tabindex="-1">You're on the {displayName} waitlist</h2>
+            <p class="sbDoneBody" id="sbDoneBody">We'll email you when GoDo{shortName} launches. That's the only email you'll get until then.</p>
+            <a class="sbDoneLink" href={`/${city}/`}>Back to GoDo{shortName} →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+  (function () {
+    var form = document.getElementById("sbForm");
+    var input = document.getElementById("sbEmail");
+    var btn = document.getElementById("sbBtn");
+    var msg = document.getElementById("sbMsg");
+    var done = document.getElementById("sbDone");
+    var doneTitle = document.getElementById("sbDoneTitle");
+    if (!form) return;
+    var MARKET = form.getAttribute("data-market");
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var params = new URLSearchParams(location.search);
+    var SOURCE = /^[a-z0-9-]{1,40}$/.test(params.get("src") || "") ? params.get("src") : "subscribe-page";
+    var ERRORS = {
+      invalid: "That doesn't look like a valid email address.",
+      rejected: "We couldn't add that address. Please check it and try again.",
+      unsubscribed: "That address unsubscribed from GoDo emails earlier, so we can't add it automatically. Email info@godocity.com and we'll help.",
+      unconfirmed: "That address is waiting to be confirmed. Check your inbox for our confirmation email.",
+      market_unavailable: "The waitlist for this city isn't open yet. Please check back soon.",
+      not_configured: "Sign-ups are briefly unavailable. Please try again soon.",
+      error: "Something went wrong on our end. Please try again.",
+    };
+    function showError(text) { msg.textContent = text; msg.className = "sbMsg sbMsg--err"; input.setAttribute("aria-invalid", "true"); }
+    function showDone() { input.value = ""; form.hidden = true; done.hidden = false; doneTitle.focus(); }
+    function submit(email) {
+      email = (email || "").trim();
+      if (!EMAIL_RE.test(email)) { showError(ERRORS.invalid); input.focus(); return; }
+      btn.disabled = true; btn.textContent = "Adding you…"; msg.textContent = ""; msg.className = "sbMsg";
+      fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, nl_hp: form.nl_hp.value, market: MARKET, source: SOURCE }),
+      })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (d) { if (d && d.ok) showDone(); else showError((d && d.error) || ERRORS.error); })
+        .catch(function () { showError("Couldn't reach the server. Check your connection and try again."); })
+        .finally(function () { btn.disabled = false; btn.textContent = "Join the waitlist"; });
+    }
+    form.addEventListener("submit", function (e) { e.preventDefault(); submit(input.value); });
+    var incoming = params.get("email"), status = params.get("status");
+    if (incoming || status) history.replaceState(null, "", location.pathname + location.hash);
+    if (status === "waitlisted" || status === "created" || status === "existing") showDone();
+    else if (status) showError(ERRORS[status] || ERRORS.error);
+    else if (incoming) { input.value = incoming.trim(); submit(incoming); }
+  })();
+  </script>
+
+  <style>
+    .sbWrap { max-width: 1000px; }
+    .sbHero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; margin: 0 0 36px; }
+    .sbKicker { margin: 0 0 10px; font-weight: 900; letter-spacing: .12em; font-size: 12px; color: var(--brand-blue); text-transform: uppercase; }
+    .sbTitle { margin: 0 0 12px; font-size: clamp(34px, 5vw, 52px); line-height: 1.04; color: var(--brand-navy); }
+    .sbLede { margin: 0; color: #334155; font-size: 17px; line-height: 1.55; }
+    .sbLede strong { color: var(--brand-navy); }
+
+    .sbCard {
+      padding: 24px; border-radius: 16px; background: var(--card-surface);
+      border: 1px solid var(--card-line); border-top: 4px solid var(--brand-coral); box-shadow: var(--card-shadow);
+    }
+    .sbLabel { display: block; margin: 0 0 8px; font-weight: 800; font-size: 14px; color: var(--brand-navy); }
+    .sbRow { display: flex; gap: 10px; flex-wrap: wrap; }
+    .sbInput {
+      flex: 1 1 220px; min-width: 0; min-height: 48px; padding: 0 14px; font-size: 16px; color: #0f172a;
+      border: 1.5px solid #94a3b8; border-radius: 10px; background: #fff;
+    }
+    .sbInput:focus { outline: 3px solid color-mix(in srgb, var(--brand-blue) 35%, transparent); outline-offset: 1px; border-color: var(--brand-blue); }
+    .sbInput[aria-invalid="true"] { border-color: #b91c1c; }
+    .sbBtn {
+      flex: 0 0 auto; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer;
+      font-weight: 900; font-size: 15px; color: #fff; background: var(--brand-navy);
+    }
+    .sbBtn:hover { background: var(--brand-blue); }
+    .sbBtn:disabled { opacity: .7; cursor: progress; }
+    .sbHp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .sbMsg { min-height: 1.2em; margin: 10px 0 0; font-size: 14px; font-weight: 700; }
+    .sbMsg--err { color: #b91c1c; }
+    .sbFine { margin: 6px 0 0; font-size: 13px; color: #475569; }
+    .sbFine a { color: var(--brand-blue); }
+
+    .sbDone { text-align: center; }
+    .sbDoneIcon {
+      width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 26px; font-weight: 900; color: var(--brand-navy); background: var(--brand-coral);
+    }
+    .sbDoneTitle { margin: 0 0 8px; font-size: 26px; color: var(--brand-navy); outline: none; }
+    .sbDoneBody, .sbDoneTip { margin: 0 0 10px; font-size: 15px; line-height: 1.5; color: #334155; }
+    .sbDoneLink { font-weight: 800; color: var(--brand-blue); }
+
+    .sbH2 { margin: 0 0 14px; font-size: 24px; color: var(--brand-navy); }
+    .sbPerks { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .sbPerk { padding: 18px; border-radius: 14px; background: var(--card-surface); border: 1px solid var(--card-line); border-top: 4px solid var(--brand-blue); box-shadow: var(--card-shadow); }
+    .sbPerkTitle { margin: 0 0 6px; font-size: 17px; font-weight: 900; color: var(--brand-navy); }
+    .sbPerkBody { margin: 0; font-size: 14.5px; line-height: 1.5; color: #334155; }
+
+    @media (max-width: 760px) {
+      .sbHero { grid-template-columns: 1fr; gap: 20px; }
+    }
+  </style>
+</Base>
