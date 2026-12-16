@@ -8,8 +8,8 @@
   </head>
   <body>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
-    <!-- Editorial calendar (newsletter leads, sponsorships, conflicts): public/admin/calendar/. Sveltia has no custom pages, so it's a fixed link over the CMS. -->
-    <a href="/admin/calendar/" title="Newsletter editorial calendar: upcoming editions, scheduled leads, sponsorships and conflicts"
+    <!-- Editorial calendar (newsletter leads, sponsorships, conflicts) is private: the godoevents-site newsroom dashboard, behind newsroom sign-in (data in Supabase, never in this repo). Sveltia has no custom pages, so it's a fixed link over the CMS. -->
+    <a href="https://godoevents-site.pages.dev/newsroom/calendar" target="_blank" rel="noopener" title="Newsletter editorial calendar: upcoming editions, scheduled leads, sponsorships and conflicts"
        style="position:fixed;right:16px;bottom:16px;z-index:2147483647;background:#0077be;color:#fff;font:600 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);">📅 Editorial calendar</a>
   </body>
 </html>
