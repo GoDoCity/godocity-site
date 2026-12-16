@@ -176,7 +176,7 @@ collections:
   - name: "newsletter-blocks"
     label: "Newsletter Blocks"
     label_singular: "Newsletter Block"
-    description: "Newsletter-only sections. They appear in the newsletter on their Edition Date and are never published on the website. See every upcoming edition's lead, sponsorships and conflicts in the Editorial calendar: /admin/calendar/"
+    description: "Newsletter-only sections. They appear in the newsletter on their Edition Date and are never published on the website. See every upcoming edition's lead, sponsorships and conflicts in the Editorial calendar (newsroom sign-in): https://godoevents-site.pages.dev/newsroom/calendar"
     folder: "content/newsletter-blocks"
     format: "json"
     extension: "json"
