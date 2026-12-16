@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import { getPublishedPosts } from "../../../lib/publishedPosts";
 
 function formatDate(raw: any) {
   if (!raw) return "";
@@ -46,7 +47,7 @@ const { Content } = await entry.render();
 
 const journalistNorm = normName(data.name);
 
-const allPosts  = await getCollection("posts");
+const allPosts  = await getPublishedPosts();
 const allDiy    = await getCollection("diy");
 const allGuides = await getCollection("guides");
 

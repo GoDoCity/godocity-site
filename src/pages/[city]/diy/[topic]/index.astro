@@ -8,11 +8,12 @@
 import Base from "../../../../layouts/Base.astro";
 import ArticleSidebar from "../../../../components/ArticleSidebar.astro";
 import { getCollection } from "astro:content";
+import { getPublishedPosts } from "../../../../lib/publishedPosts";
 
 export async function getStaticPaths() {
   const DIY_TOPICS = ["clean", "paint", "body-mind", "maintain", "decorate", "craft", "recipe", "build"];
   const diyEntries  = await getCollection("diy");
-  const allPosts    = await getCollection("posts");
+  const allPosts    = await getPublishedPosts();
 
   const paths = new Map<string, { city: string; topic: string }>();
 

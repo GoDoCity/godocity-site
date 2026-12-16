@@ -6,12 +6,13 @@
 import Base from "../../layouts/Base.astro";
 import InteractiveMap from "../../components/InteractiveMap.astro";
 import { getCollection, render } from "astro:content";
+import { getPublishedPosts } from "../../lib/publishedPosts";
 import { isStaffAuthor } from "../../lib/authors";
 import ArticleSidebar from "../../components/ArticleSidebar.astro";
 import { getDisplayName, getShortName } from "../../lib/cityConfigs.js";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("posts");
+  const posts = await getPublishedPosts();
   return posts
     .filter((post) => {
       const city = post.data.city ?? post.slug.split("/")[0];
@@ -100,7 +101,7 @@ const pageCity = city.toLowerCase().trim();
 
 /* ── "More from" articles: same city, exclude current, newest first ── */
 const currentSlug = post.slug;
-const allPosts = await getCollection("posts");
+const allPosts = await getPublishedPosts();
 const morePosts = allPosts
   .filter(p => {
     const pCity = (p.data.city ?? p.slug.split("/")[0]).toLowerCase().trim();

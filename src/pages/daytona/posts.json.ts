@@ -16,6 +16,7 @@
  */
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { getPublishedPosts } from "../../lib/publishedPosts";
 
 export const prerender = true;
 
@@ -48,7 +49,7 @@ function postDate(d: Record<string, any>): Date | null {
 }
 
 export const GET: APIRoute = async () => {
-  const posts = await getCollection("posts");
+  const posts = await getPublishedPosts();
   const daytona = posts
     .filter((post) => {
       const city = String(post?.data?.city ?? "daytona").toLowerCase().trim();

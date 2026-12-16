@@ -44,7 +44,7 @@ collections:
     slug: "{{slug}}"
     fields:
       - {label: "Headline", name: "title", widget: "string"}
-      - {label: "Publish Date", name: "pubDate", widget: "datetime", required: false, date_format: "YYYY-MM-DD", time_format: false}
+      - {label: "Publish Date", name: "pubDate", widget: "datetime", required: false, date_format: "YYYY-MM-DD", time_format: false, hint: "A future date schedules the article: it stays off the site until that date (Eastern); the site rebuilds just after midnight and it goes live."}
       - label: "Author"
         name: author
         widget: select

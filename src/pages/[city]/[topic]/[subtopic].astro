@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import { getPublishedPosts } from "../../../lib/publishedPosts";
 import ArticleSidebar from "../../../components/ArticleSidebar.astro";
 import { getDisplayName, getShortName } from "../../../lib/cityConfigs.js";
 
@@ -51,7 +52,7 @@ export async function getStaticPaths() {
   const _tagKey  = (raw) => String(raw ?? "").toLowerCase().trim().replace(/\s*&\s*/g, " ").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
   const _tagSlug = (key) => String(key ?? "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-  const allPosts = await getCollection("posts");
+  const allPosts = await getPublishedPosts();
 
   const paths = new Map<string, { city: string; topic: string; subtopic: string }>();
 

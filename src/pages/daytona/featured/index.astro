@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import { getPublishedPosts } from "../../../lib/publishedPosts";
 
 function isDaytonaPost(post) {
   const city = String(post?.data?.city ?? "daytona").toLowerCase();
@@ -8,7 +9,7 @@ function isDaytonaPost(post) {
   return typeof post?.id === "string" && post.id.startsWith("daytona/");
 }
 
-const posts = (await getCollection("posts"))
+const posts = (await getPublishedPosts())
   .filter(isDaytonaPost)
   .filter((p) => p.data?.featured === true)
   .slice()

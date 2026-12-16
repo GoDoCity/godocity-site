@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import { getPublishedPosts } from "../../../lib/publishedPosts";
 
 /**
  * Daytona filter (supports both explicit frontmatter city and legacy folder IDs)
@@ -71,7 +72,7 @@ function sortNewestFirst(a, b) {
   return db - da;
 }
 
-const allPosts = await getCollection("posts");
+const allPosts = await getPublishedPosts();
 const posts = allPosts.filter(isDaytonaPost).sort(sortNewestFirst);
 
 function getTagItems(post) {

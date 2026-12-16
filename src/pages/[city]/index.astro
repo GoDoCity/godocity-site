@@ -9,6 +9,7 @@ import Base from "../../layouts/Base.astro";
 import { getCityEvents, cityDisplayName, getEventsUrl } from "../../lib/events.js";
 import { allCitySlugs, getDisplayName, getShortName, getCityConfig, getVibeCheck } from "../../lib/cityConfigs.js";
 import { getCollection } from "astro:content";
+import { getPublishedPosts } from "../../lib/publishedPosts";
 import NewsletterBanner from "../../components/NewsletterBanner.astro";
 import WeatherBanner from "../../components/WeatherBanner.astro";
 import SidebarPoll from "../../components/SidebarPoll.astro";
@@ -35,7 +36,7 @@ try {
 /* ── Posts ── */
 let posts: any[] = [];
 try {
-  const all = await getCollection("posts");
+  const all = await getPublishedPosts();
   posts = all
     .filter(p => {
       const c = (p.data.city ?? p.id?.split("/")[0] ?? "").toLowerCase().trim();

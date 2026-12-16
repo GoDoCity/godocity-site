@@ -1,0 +1,14 @@
+# godocity-site scheduled rebuild — publishes scheduled (future-dated) articles
+# on their Publish Date. See index.ts. Deploy from THIS folder:
+#   npx wrangler deploy
+#   npx wrangler secret put DEPLOY_HOOK_URL
+name = "godocity-scheduled-rebuild"
+main = "index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[observability]
+enabled = true
+
+[triggers]
+crons = ["5 4,5 * * *", "50 8 * * *"]

@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import { getPublishedPosts } from "../../../lib/publishedPosts";
 import { isStaffAuthor } from "../../../lib/authors";
 import ArticleSidebar from "../../../components/ArticleSidebar.astro";
 
@@ -77,7 +78,7 @@ function buildRelatedPosts(currentPost, allCityPosts) {
 
 /* Build-safe getStaticPaths */
 export async function getStaticPaths() {
-  const posts = await getCollection("posts");
+  const posts = await getPublishedPosts();
   const daytonaPosts = posts
     .filter((post) => {
       const city = String(post?.data?.city ?? "daytona").toLowerCase().trim();
@@ -104,7 +105,7 @@ const title = post.data.title;
 const subtitle = "Good news for Daytona";
 const { Content } = await post.render();
 
-const all = await getCollection("posts");
+const all = await getPublishedPosts();
 const daytonaPosts = all
   .filter((p) => {
     const city = String(p?.data?.city ?? "daytona").toLowerCase().trim();

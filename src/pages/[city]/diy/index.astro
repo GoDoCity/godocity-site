@@ -17,6 +17,7 @@
  */
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import { getPublishedPosts } from "../../../lib/publishedPosts";
 import ArticleSidebar from "../../../components/ArticleSidebar.astro";
 
 /* ── Generate one route per city that has at least one DIY guide ─────────── */
@@ -42,7 +43,7 @@ const diyGuides = allDiy
   .sort((a, b) => new Date(b.data.pubDate ?? 0).getTime() - new Date(a.data.pubDate ?? 0).getTime());
 
 /* DIY-category posts for this city — check both category AND tags */
-const allPosts = await getCollection("posts");
+const allPosts = await getPublishedPosts();
 const diyPosts = allPosts.filter((p) => {
   const postCity = String(p?.data?.city ?? "").toLowerCase().trim();
   const isCityMatch =

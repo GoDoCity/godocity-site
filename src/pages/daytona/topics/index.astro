@@ -8,6 +8,7 @@
  */
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
+import { getPublishedPosts } from "../../../lib/publishedPosts";
 
 const CITY = "daytona";
 
@@ -21,7 +22,7 @@ const thumb = (p: any) =>
   String(p?.data?.thumbnail ?? p?.data?.heroImage ?? p?.data?.heroimage ?? p?.data?.image ?? "").trim() || "/images/old-mural-backup.png";
 const fmt = (d: any) => (d ? new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
 
-const posts = (await getCollection("posts"))
+const posts = (await getPublishedPosts())
   .filter((p: any) => (p.data.city ?? p.id?.split("/")[0] ?? "").toLowerCase().trim() === CITY)
   .sort((a: any, b: any) => new Date(getPostDate(b) ?? 0).getTime() - new Date(getPostDate(a) ?? 0).getTime());
 

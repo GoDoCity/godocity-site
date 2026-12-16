@@ -26,6 +26,8 @@ export const CITY_CONFIGS = {
     theme: "godo-blue",
     /** Primary brand colour — mirrors themes.css --brand1 for use in JS contexts */
     brand1: "#0077be",
+    /** IANA time zone: a post goes live on its Publish Date in this zone (src/lib/embargo.js). Default America/New_York. */
+    timeZone: "America/New_York",
     /** Hero photo for /[city]/vibe/ (under /public). Omit to use DEFAULT_VIBE_HERO (vibeBoard.js). */
     vibeHeroImage: "/images/vibe-cafe-hero.webp",
     /** Vibe Board moderation contact. Omit to use DEFAULT_VIBE_CONTACT (vibeBoard.js). */
@@ -154,6 +156,7 @@ export const CITY_CONFIGS = {
 
   sandiego: {
     slug: "sandiego",
+    timeZone: "America/Los_Angeles",
     displayName: "San Diego",
     theme: "godo-pacific",
     brand1: "#006994",

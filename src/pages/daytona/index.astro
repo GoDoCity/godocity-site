@@ -8,6 +8,7 @@ import SidebarEventsList from "../../components/SidebarEventsList.astro";
 import SidebarPoll from "../../components/SidebarPoll.astro";
 import SidebarTipCallout from "../../components/SidebarTipCallout.astro";
 import { getCollection } from "astro:content";
+import { getPublishedPosts } from "../../lib/publishedPosts";
 import { geocodeAddress } from "../../lib/geocode";
 import { cityDisplayName, isStrictlyFuture, resolveEngineEventUrl, getEventsUrl, ENGINE_API_BASE } from "../../lib/events.js";
 import { getCityConfig, getVibeCheck } from "../../lib/cityConfigs.js";
@@ -79,7 +80,7 @@ function excerpt(post) {
   return clean.length > 160 ? clean.slice(0, 157).trimEnd() + "…" : clean;
 }
 
-const all = await getCollection("posts");
+const all = await getPublishedPosts();
 const posts = all.filter(isDaytonaPost).sort(sortNewestFirst);
 const hero = posts.find(isFeatured) ?? posts[0] ?? null;
 const feed = hero ? posts.filter((p) => p.slug !== hero.slug) : posts;
