@@ -566,6 +566,32 @@ figure.md-figure > figcaption.md-caption {
 }
 figure.md-figure > figcaption.md-caption em { font-style: normal; }
 figure.md-figure > figcaption.md-caption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* Display modes (journalist-selectable: Sveltia "Inline Photo Display" per
+   article, or a {fit}/{original} tag in one photo's alt text — see
+   src/lib/rehype-editorial-images.mjs). Fill is the rule above: no class.
+   Rounded corners, width and caption styling are shared by all three. */
+/* Fit: same 16:10 frame as Fill, but the whole photo shows (letterboxed on a
+   soft neutral) — for promos, posters and flyers with text near the edges. */
+figure.md-figure.md-figure--fit > img.md-img {
+  object-fit: contain;
+  background: #f3f4f6;
+}
+/* Original: the upload's own proportions — no frame, no crop, never stretched
+   past its pixel width. The figure shrinks to the photo so the caption lines
+   up under it; very tall photos are capped at 80% of the screen height. */
+figure.md-figure.md-figure--original {
+  width: fit-content;
+  max-width: min(100%, 680px);
+}
+figure.md-figure.md-figure--original > img.md-img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: transparent;
+}
 /* Safety net: no body image (pasted HTML the plugin skips, images inside
    lists) may render at its natural pixel size and overflow the column. */
 .postBody img,

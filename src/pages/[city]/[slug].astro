@@ -429,9 +429,9 @@ const CK_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
   .aSponsorLabelText { font-size: 9.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); white-space: nowrap; padding: 0 6px; }
   .aSponsorCard { display: grid; grid-template-columns: 240px 1fr; gap: 0; border: 1.5px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--pillBg); transition: border-color 200ms; }
   .aSponsorCard:hover { border-color: var(--brand1); }
-  .aSponsorImgWrap { width: 240px; aspect-ratio: 16/10; overflow: hidden; }
-  .aSponsorImg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 360ms ease; will-change: transform; }
-  .aSponsorCard:hover .aSponsorImg { transform: scale(1.04); }
+  /* Ad creatives are always shown whole: contain (never cover), no hover zoom. */
+  .aSponsorImgWrap { width: 240px; aspect-ratio: 16/10; overflow: hidden; background: var(--surface, #f3f4f6); }
+  .aSponsorImg { width: 100%; height: 100%; object-fit: contain; display: block; }
   .aSponsorBody { padding: 28px 30px; display: flex; flex-direction: column; gap: 9px; justify-content: center; }
   .aSponsorMeta { display: flex; align-items: center; gap: 10px; }
   .aSponsorLogo { height: 28px; width: auto; object-fit: contain; }

@@ -26,6 +26,17 @@
 // are hand-tuned HTML and are never wrapped. Styling lives in
 // src/styles/global.css ("Inline article images").
 //
+// Display mode — how each figure's photo is framed (global.css):
+//   fill      16:10 frame, cropped to fill it (object-fit: cover). Default.
+//   fit       same 16:10 frame, whole photo shown, letterboxed (contain).
+//   original  the photo's own proportions, never upscaled, never cropped.
+// The article sets it with the Sveltia "Inline Photo Display" field
+// (frontmatter imageDisplay); one photo overrides it with a tag at the end of
+// its alt text — ![Hard Rock holiday menu {fit}](/images/x.jpg) — or, in
+// pasted HTML, data-display="fit" on the <img> or <figure>. The tag is
+// removed from the alt text. Fill adds no class, so pages without the field
+// render exactly as before; fit/original add md-figure--fit / --original.
+//
 // Raw HTML in Markdown is a single opaque "raw" node until rehype-raw parses
 // it, and Astro only runs rehype-raw AFTER user plugins. The default export
 // therefore parses it first; without that, pasted <img> tags were never seen
@@ -34,6 +45,39 @@ import rehypeRaw from "rehype-raw";
 import { visit, SKIP } from "unist-util-visit";
 
 const CAPTION_MAX = 240; // a longer italic paragraph is prose, not a credit
+
+const DISPLAY_MODES = new Set(["fill", "fit", "original"]);
+const ALT_TAG = /\s*\{\s*(fill|fit|original)\s*\}\s*$/i;
+
+/** "Fit", " original " → "fit" / "original"; anything else → null. */
+function displayMode(v) {
+  const m = String(v ?? "").trim().toLowerCase();
+  return DISPLAY_MODES.has(m) ? m : null;
+}
+
+/**
+ * This photo's mode: its own alt-text tag or data-display, else the article's.
+ * Strips the alt tag and the data attribute so neither reaches the page.
+ */
+function photoMode(img, figure, articleMode) {
+  let mode = null;
+  const alt = img.properties.alt;
+  if (typeof alt === "string" && ALT_TAG.test(alt)) {
+    mode = displayMode(alt.match(ALT_TAG)[1]);
+    img.properties.alt = alt.replace(ALT_TAG, "");
+  }
+  for (const el of [img, figure]) {
+    if (!el) continue;
+    const own = displayMode(el.properties.dataDisplay);
+    delete el.properties.dataDisplay;
+    if (!mode && own) mode = own;
+  }
+  return mode ?? articleMode;
+}
+
+function applyMode(figure, mode) {
+  if (mode && mode !== "fill") addClass(figure, `md-figure--${mode}`);
+}
 
 const isWhitespace = (n) => n.type === "text" && !n.value.trim();
 const isEl = (n, tag) => n && n.type === "element" && n.tagName === tag;
@@ -98,7 +142,10 @@ function spotLines() {
 }
 
 function editorialImages() {
-  return (tree) => {
+  return (tree, file) => {
+    // Astro puts the entry's frontmatter on the vfile before user plugins run.
+    const articleMode = displayMode(file?.data?.astro?.frontmatter?.imageDisplay) ?? "fill";
+
     // Pass 1: lazy-load every image in the body.
     visit(tree, "element", (node) => {
       if (node.tagName !== "img") return;
@@ -117,6 +164,7 @@ function editorialImages() {
       addClass(node, "md-figure");
       addClass(imgs[0], "md-img");
       for (const c of kids) if (isEl(c, "figcaption")) addClass(c, "md-caption");
+      applyMode(node, photoMode(imgs[0], node, articleMode));
       return SKIP;
     });
 
@@ -171,6 +219,7 @@ function editorialImages() {
         });
       }
 
+      applyMode(figure, photoMode(img, null, articleMode));
       parent.children.splice(index, 1 + removeNext, figure);
       return [SKIP, index + 1];
     });

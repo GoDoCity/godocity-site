@@ -331,10 +331,15 @@ const mapId = `imap-${Math.random().toString(36).slice(2, 8)}`;
   }
 
   /* Option A — logo thumbnail */
+  /* contain + padding: a square logo fits inside the round pin instead of
+     losing its corners to the circle. */
   :global(.imap-adv-logo) {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    padding: 4px;
+    box-sizing: border-box;
+    background: #fff;
     border-radius: 50%;
     display: block;
   }

@@ -185,11 +185,14 @@ const altText = primary?.altText || "Sponsored advertisement";
     width: 100%; aspect-ratio: 3/2; overflow: hidden;
     background: var(--surface, #f0f7f0);
   }
+  /* contain, not cover: an advertiser's creative is shown whole. The 3:2
+     frame stays (rotating ads don't shift the sidebar); a creative of another
+     shape, e.g. the 4:3 Yellow Cab ad, sits inside it on the frame's tint
+     instead of losing its top banner and bottom phone rule. */
   .adSidebarImg {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: transform 280ms ease;
+    width: 100%; height: 100%; object-fit: contain; display: block;
   }
-  .adSidebarCard:hover .adSidebarImg { transform: scale(1.03); }
+  /* No hover zoom on ad creatives: scaling inside overflow:hidden crops them. */
 
   .adSidebarTagline {
     padding: 12px 14px 0;
@@ -240,11 +243,10 @@ const altText = primary?.altText || "Sponsored advertisement";
     border: 1px solid rgba(0,0,0,.06);
     flex-shrink: 0;
   }
+  /* Ad creatives are always shown whole: contain (never cover), no hover zoom. */
   .adInFeedThumb img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: transform 280ms ease;
+    width: 100%; height: 100%; object-fit: contain; display: block;
   }
-  .adInFeed:hover .adInFeedThumb img { transform: scale(1.04); }
 
   .adInFeedBody { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 
@@ -288,14 +290,18 @@ const altText = primary?.altText || "Sponsored advertisement";
   }
   .adBannerCard:hover { opacity: .92; }
 
+  /* The banner takes the creative's own proportions (was a fixed 120px
+     cover crop, which cut ~half of a 1200×300 creative at article width);
+     a creative taller than banner shape is letterboxed within 250px.
+     The tagline sits in a strip under it instead of over it. */
   .adBannerImg {
-    width: 100%; height: 120px; object-fit: cover; display: block;
+    width: 100%; height: auto; max-height: 250px; display: block;
+    object-fit: contain; background: var(--surface, #f3f4f6);
   }
 
   .adBannerOverlay {
-    position: absolute; bottom: 0; left: 0; right: 0;
     padding: 8px 14px;
-    background: linear-gradient(transparent, rgba(0,0,0,.62));
+    background: #0b0f1f;
   }
   .adBannerTagline {
     font-size: 14px; font-weight: 800; color: #fff;

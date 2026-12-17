@@ -158,6 +158,7 @@ collections:
       - {label: "Tags", name: "tags", widget: "list", required: false}
       - {label: "Description", name: "description", widget: "text", required: false}
       - {label: "Thumbnail", name: "thumbnail", widget: "image", required: false, hint: "Small image for list views (optional). Falls back to Hero Image if not set."}
+      - {label: "Inline Photo Display", name: "imageDisplay", widget: "select", required: false, default: "fill", options: [{label: "Fill — crop to a uniform 16:10 frame (default)", value: "fill"}, {label: "Fit — show the whole photo inside the frame", value: "fit"}, {label: "Original — keep each photo's own shape", value: "original"}], hint: "How photos inside the Body are framed. Fill suits most photos; Fit is for promos, posters and flyers with text near the edges; Original for tall or unusual shapes. One photo can differ: end its alt text with {fit}, {original} or {fill}."}
       - {label: "Hero Image", name: "heroImage", widget: "image", required: false}
       - {label: "City", name: "city", widget: "hidden", default: "daytona"}
       - {label: "Featured", name: "featured", widget: "boolean", required: false, default: false}
@@ -907,6 +908,7 @@ collections:
           - {label: "Health",           value: "Health"}
           - {label: "Home Services",    value: "Home Services"}
           - {label: "City & Safety",    value: "City & Safety"}
+      - {label: "Inline Photo Display", name: "imageDisplay", widget: "select", required: false, default: "fill", options: [{label: "Fill — crop to a uniform 16:10 frame (default)", value: "fill"}, {label: "Fit — show the whole photo inside the frame", value: "fit"}, {label: "Original — keep each photo's own shape", value: "original"}], hint: "How photos inside the Body are framed. Fill suits most photos; Fit is for promos, posters and flyers with text near the edges; Original for tall or unusual shapes. One photo can differ: end its alt text with {fit}, {original} or {fill}."}
       - {label: "Body", name: "body", widget: "markdown"}
 
   - name: "topics"
