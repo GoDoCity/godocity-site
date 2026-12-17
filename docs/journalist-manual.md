@@ -1,9 +1,51 @@
 # GoDo journalist manual
 
-How-to notes for writing in Sveltia CMS (`/admin/`). Applies to every GoDoCity
-market.
+The how-to for everyone who writes, edits or publishes for GoDo, in every
+market (GoDoDaytona today; each new GoDoCity market uses the same CMS and the
+same rules). It is a **living document**: when a CMS feature or an editorial
+rule changes, this file changes in the same pull request.
 
-## Photos inside an article (Body)
+**Where it lives:** `docs/journalist-manual.md` in the godocity-site repository.
+**How to update it:** edit the section that changed, add a line to the
+[Change log](#change-log), and keep the language journalist-facing: what to
+click in Sveltia, not how the code works.
+
+## Contents
+
+1. [The GoDo editorial workflow at a glance](#1-the-godo-editorial-workflow-at-a-glance)
+2. [Signing in to Sveltia CMS](#2-signing-in-to-sveltia-cms) *(to be written)*
+3. [Writing an article](#3-writing-an-article) *(to be written)*
+4. [Photos inside an article (Body)](#4-photos-inside-an-article-body)
+5. [Guides, DIY guides and The Find](#5-guides-diy-guides-and-the-find) *(to be written)*
+6. [Events](#6-events) *(to be written)*
+7. [Newsroom leads and curated links](#7-newsroom-leads-and-curated-links) *(to be written)*
+8. [Newsletter blocks](#8-newsletter-blocks) *(to be written)*
+9. [Authors and journalist profiles](#9-authors-and-journalist-profiles) *(to be written)*
+10. [Advertising creatives](#10-advertising-creatives)
+11. [Publishing, corrections and takedowns](#11-publishing-corrections-and-takedowns) *(to be written)*
+12. [Working across markets](#12-working-across-markets) *(to be written)*
+
+[Change log](#change-log)
+
+## 1. The GoDo editorial workflow at a glance
+
+Lead → draft → edit → publish → newsletter. Story leads arrive in **Newsroom**
+(scored automatically each day) and **Curated Links**; a journalist writes the
+piece in **Daytona - News** or **Guides**; saving in Sveltia publishes it to the
+site within a few minutes; the best of the day is picked up for the newsletter,
+with newsletter-only items written in **Newsletter Blocks**. Each step gets its
+own section below as it is written up.
+
+## 2. Signing in to Sveltia CMS
+
+*To be written.*
+
+## 3. Writing an article
+
+*To be written: title, summary, topic and subtopic, author, hero image and
+thumbnail, body formatting, spot lines for listicles, links.*
+
+## 4. Photos inside an article (Body)
 
 Photos you add to the **Body** — with the image button in the Body toolbar, or
 pasted as a `<figure>` — appear at the width of the text column, with rounded
@@ -81,8 +123,57 @@ to its left edge. On **Fill**, the 16:10 frame cut off the "E" of "EAT". It
 now uses **Original** (`data-display="original"`), so the whole banner shows
 at its real size. The other photos in the article stay on Fill.
 
-## Advertising creatives (for reference)
+## 5. Guides, DIY guides and The Find
 
-Sidebar ads are shown **whole** inside a 3:2 frame (600×400 px recommended).
-A creative of another shape is never cropped; it sits inside the frame on a
-light tint. The same applies to the Guides page ad strip (4:3 frame).
+*To be written. The DIY guide **Cities** field must not be left empty, or the
+guide is hidden on every feed.*
+
+## 6. Events
+
+*To be written.*
+
+## 7. Newsroom leads and curated links
+
+*To be written.*
+
+## 8. Newsletter blocks
+
+*To be written.*
+
+## 9. Authors and journalist profiles
+
+*To be written. "Staff" is a valid author and is shown as plain text; any
+other author links to their journalist profile if one exists.*
+
+## 10. Advertising creatives
+
+Ads are managed in **Advertisements**. Every placement shows the advertiser's
+creative **whole**: nothing is cropped, stretched or zoomed on hover. A creative
+that isn't the slot's shape sits inside the slot on a light tint, so the
+closer it is to the recommended size, the bigger it looks.
+
+| Placement (Ad Type) | Where it appears | Recommended creative |
+| --- | --- | --- |
+| Sidebar Ad | Article and guide sidebars; up to 3 rotate | 600×400 px (3:2) |
+| In-Feed Ad | Every 4th card in the home and topic feeds | 800×600 px (4:3) |
+| Banner | Full-width strip; the tagline runs underneath | 1200×300 px (4:1); never shown taller than 250 px |
+| Guides Hub Strip | "Featured Sponsors" on the Guides page | 800×600 px (4:3) |
+| Guide / article sponsor card | Sponsor box at the end of a guide or article | Guides 600×800 px (3:4); articles 800×500 px (16:10) |
+
+Keep important text and logos away from the very edge, and check the live
+page after saving.
+
+## 11. Publishing, corrections and takedowns
+
+*To be written.*
+
+## 12. Working across markets
+
+*To be written. Photo display options, ad rules and author rules in this
+manual apply to every market.*
+
+## Change log
+
+- **2026-12-16:** Manual started. Added section 4 (inline photo display:
+  Fill / Fit / Original) and section 10 (advertising creatives shown whole in
+  every placement).
