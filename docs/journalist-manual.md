@@ -208,6 +208,78 @@ Some important outlets have no feed we may use. For those, a journalist adds a
 A curated link counts as a source story like any other: the newsletter will
 not repeat it in a later edition.
 
+**Coming with GoDo News Desk (not live yet): duplicate checks and the
+follow-up override.** Curated links will get the same duplicate checks as
+everything else. If your link repeats a story already in the queue, or one
+sent in the last 7 days, it goes in as **Flagged** instead of Approved. When
+the repeat is intentional (a real follow-up), fill in all three fields:
+
+- **Intentional follow-up:** tick it.
+- **What is new:** at least 8 words, e.g. "Council voted on the plan after
+  our 16 Dec story".
+- **Your name.**
+
+The link then goes in as Approved, and your reason is recorded on it. An
+override never gets around a publisher's restrictions. If the publisher does
+not allow its headline or links to be used, the link is refused. The same
+link entered twice is also refused: edit the first one instead.
+
+### News Desk leads from email (coming; not live yet)
+
+Good leads arrive by email from the CVB, chambers of commerce, hospitality
+associations, cities and the county, colleges and schools, and cultural
+organisations. GoDo News Desk will bring them into the queue. **Nothing
+connects to anyone's inbox:** you read the email and enter the lead by hand.
+
+1. **Find the public page.** Open the press release, event page or web
+   version of the newsletter on the sender's own site. If there is none, the
+   lead can't run. Don't link to the email, and don't use "view in browser"
+   or unsubscribe links: they carry your personal subscriber code.
+2. **Check it says what you will say.** Prefer the primary source (the city's
+   own release over a chamber newsletter quoting it).
+3. **In Sveltia: News Desk Leads → New.**
+   - Market and category.
+   - Headline and a 30–45 word blurb in your own words.
+   - The sender, picked from the list, or "Other" with its name.
+   - The public link.
+   - The date received and the email subject (nothing else from the email).
+   - An embargo date if there is one.
+   - Tick **I verified this on the public page**.
+4. **It arrives in the queue as Flagged**, reason "awaiting editorial
+   approval". An editor reads it and presses **Approve**. No email lead runs
+   without that.
+5. **Duplicates.** If the lead matches something already in the queue, on
+   the events feed or sent recently, the reason chip says so. Approve it only
+   if it adds something new.
+
+**Senders and permission.** Each sender's permission to use its headlines,
+text, links and photos is documented once, by the editor, before its leads
+can run. The record holds who said yes, when, and where the evidence is
+filed. A lead from an undocumented ("Other") sender stays flagged until the
+editor documents the sender. To suggest a sender, send the editor its name,
+its website and the newsletter you receive. Don't contact them about reuse
+yourself.
+
+### Photos and ready-to-use content from partners (coming; not live yet)
+
+Some partners, starting with the CVB, offer photography and ready-to-use
+text. Use them only through **Media Assets** in Sveltia, where each item
+records:
+
+- **Credit line** (required), exactly as the partner asks, e.g. "Photo:
+  Daytona Beach Area CVB". It is printed under the image on the site and in
+  the newsletter.
+- **Allowed uses:** site, newsletter, social. Use it only where it is ticked.
+- **Restrictions,** e.g. "editorial use only", "do not crop the logo", "not
+  for advertising".
+- **Expires on.** After that date the newsletter will not use it.
+- **Permission evidence:** where the written permission is filed.
+
+Ready-to-use text runs word for word only when the partner allows it, always
+with its attribution, and only after an editor approves it. Never take
+photos from a partner's website or social media without a Media Assets
+record.
+
 ## 8. Newsletter blocks
 
 *To be written.*
@@ -268,3 +340,6 @@ closure near Palm Coast is.
   link-only and budget-held items; copying and paywall rules; curated links).
   Section 12: primary, secondary and regional coverage areas. Goes live with
   GoDo News Radar (godoevents-site).
+- **2026-12-17 (later):** Section 7: drafted procedures for News Desk email
+  leads, partner photos and ready-to-use content, and the Curated Links
+  follow-up override. Each is marked "coming; not live yet" until it is built.
