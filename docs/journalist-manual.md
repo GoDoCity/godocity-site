@@ -264,7 +264,7 @@ closure near Palm Coast is.
 - **2026-12-16:** Manual started. Added section 4 (inline photo display:
   Fill / Fit / Original) and section 10 (advertising creatives shown whole in
   every placement).
-- **2026-12-17:** Section 7 written (newsroom queue statuses, held follow-ups
-  and link-only items, copying and paywall rules, curated links). Section 12:
-  primary, secondary and regional coverage areas; budget-held items. Goes live with GoDo News
-  Radar (godoevents-site).
+- **2026-12-17:** Section 7 written (newsroom queue statuses; held follow-ups,
+  link-only and budget-held items; copying and paywall rules; curated links).
+  Section 12: primary, secondary and regional coverage areas. Goes live with
+  GoDo News Radar (godoevents-site).
