@@ -211,18 +211,15 @@ not repeat it in a later edition.
 **Coming with GoDo News Desk (not live yet): duplicate checks and the
 follow-up override.** Curated links will get the same duplicate checks as
 everything else. If your link repeats a story already in the queue, or one
-sent in the last 7 days, it goes in as **Flagged** instead of Approved. When
-the repeat is intentional (a real follow-up), fill in all three fields:
+sent in the last 7 days, it goes in as **Flagged** instead of Approved.
 
-- **Intentional follow-up:** tick it.
-- **What is new:** at least 8 words, e.g. "Council voted on the plan after
-  our 16 Dec story".
-- **Your name.**
-
-The link then goes in as Approved, and your reason is recorded on it. An
-override never gets around a publisher's restrictions. If the publisher does
-not allow its headline or links to be used, the link is refused. The same
-link entered twice is also refused: edit the first one instead.
+When the repeat is intentional (a real follow-up), open it in the **queue**,
+where you are signed in, and press **Approve as follow-up**. Write what is
+new in at least 8 words, e.g. "Council voted on the plan after our 16 Dec
+story". The system records your sign-in, the time and your reason. You don't
+type your name. An override never gets around a publisher's restrictions or
+an embargo, and the same link entered twice is refused: edit the first one
+instead.
 
 ### News Desk leads from email (coming; not live yet)
 
@@ -231,54 +228,78 @@ associations, cities and the county, colleges and schools, and cultural
 organisations. GoDo News Desk will bring them into the queue. **Nothing
 connects to anyone's inbox:** you read the email and enter the lead by hand.
 
-1. **Find the public page.** Open the press release, event page or web
-   version of the newsletter on the sender's own site. If there is none, the
-   lead can't run. Don't link to the email, and don't use "view in browser"
-   or unsubscribe links: they carry your personal subscriber code.
-2. **Check it says what you will say.** Prefer the primary source (the city's
-   own release over a chamber newsletter quoting it).
-3. **In Sveltia: News Desk Leads → New.**
-   - Market and category.
-   - Headline and a 30–45 word blurb in your own words.
-   - The sender, picked from the list, or "Other" with its name.
-   - The public link.
-   - The date received and the email subject (nothing else from the email).
-   - An embargo date if there is one.
-   - Tick **I verified this on the public page**.
-4. **It arrives in the queue as Flagged**, reason "awaiting editorial
-   approval". An editor reads it and presses **Approve**. No email lead runs
-   without that.
-5. **Duplicates.** If the lead matches something already in the queue, on
-   the events feed or sent recently, the reason chip says so. Approve it only
-   if it adds something new.
+**Remember that this site's repository is public.** Anything saved in
+Sveltia is visible to anyone at once, and stays visible in its history even
+if you delete it. So:
 
-**Senders and permission.** Each sender's permission to use its headlines,
-text, links and photos is documented once, by the editor, before its leads
-can run. The record holds who said yes, when, and where the evidence is
-filed. A lead from an undocumented ("Other") sender stays flagged until the
-editor documents the sender. To suggest a sender, send the editor its name,
-its website and the newsletter you receive. Don't contact them about reuse
-yourself.
+- **Sveltia (News Desk Leads)** is only for leads that are already public
+  and not embargoed. It holds only the market, category, headline, your
+  30–45 word blurb, the sender (picked from the list) and the public link.
+- **The queue's "Add News Desk lead" form** (signed in) is for everything
+  else, and it is the only place for:
+  - the email subject and the date you received it;
+  - an embargo;
+  - anything you were told privately.
+  Those details stay in a private table that only editors can see. They
+  never appear on the site, in the newsletter or in any public file.
+- Never paste an email, a contact's name, email address or phone number,
+  or a subscriber link into either.
+
+Steps:
+
+1. **Find the public page:** the press release, event page or web version
+   of the newsletter on the sender's own site. No public page means no lead.
+   Don't use "view in browser" or unsubscribe links: they carry your
+   personal subscriber code.
+2. **Check it says what you will say.** Prefer the primary source (the
+   city's own release over a chamber newsletter quoting it).
+3. **Enter it** in Sveltia or the queue form, as above, and tick **I verified
+   this on the public page**.
+4. **It arrives in the queue as Flagged**, reason "awaiting editorial
+   approval". An editor must approve every email lead. No exceptions, and
+   the PM reviews this after four weeks.
+5. **Duplicates:** the reason chip says if the lead matches something in
+   the queue, on the events feed or sent recently. Approve it only as a
+   follow-up, as above.
+
+**Approve can be refused, on purpose.** The system will not let anyone
+approve a story when:
+- the publisher doesn't allow its headline or link;
+- it would show publisher text that is not allowed;
+- the sender's permission has expired;
+- the embargo hasn't lifted;
+- its photo isn't cleared;
+- it is an un-explained duplicate.
+
+The Approve button shows why. For an embargoed lead, use **Approve for
+after the embargo**: it runs only once the embargo lifts. The same checks run
+again when the newsletter is built and the site is published, so a
+permission that expired after you approved a story still stops it.
+
+**Senders and permission.** Dale handles every relationship with partners
+and every permission. Don't contact a partner about reusing their material
+yourself; send Dale the organisation's name, its website and the newsletter
+you receive. A lead from a sender without documented permission stays
+flagged and cannot be approved until Dale records the permission.
 
 ### Photos and ready-to-use content from partners (coming; not live yet)
 
 Some partners, starting with the CVB, offer photography and ready-to-use
-text. Use them only through **Media Assets** in Sveltia, where each item
-records:
+text. **Never upload partner photos to Sveltia** (they would become public
+in the repository) and never take them from a partner's website or social
+media. They are registered in the queue as **Media Assets**, each with:
 
 - **Credit line** (required), exactly as the partner asks, e.g. "Photo:
-  Daytona Beach Area CVB". It is printed under the image on the site and in
-  the newsletter.
-- **Allowed uses:** site, newsletter, social. Use it only where it is ticked.
-- **Restrictions,** e.g. "editorial use only", "do not crop the logo", "not
-  for advertising".
-- **Expires on.** After that date the newsletter will not use it.
-- **Permission evidence:** where the written permission is filed.
+  Daytona Beach Area CVB". It prints wherever the photo is used.
+- **Channels:** site, newsletter, social. It is used only where ticked.
+- **Cropping:** if cropping isn't allowed, the photo is only resized.
+- **Redistribution:** if not allowed, it stays out of feeds and exports.
+- **Expiry:** after that date it is removed and no longer used.
+- **Hosting:** stored by us (privately, and only if the partner allows
+  copies), or loaded from the partner's own link.
 
 Ready-to-use text runs word for word only when the partner allows it, always
-with its attribution, and only after an editor approves it. Never take
-photos from a partner's website or social media without a Media Assets
-record.
+with its attribution, and only after an editor approves it.
 
 ## 8. Newsletter blocks
 
@@ -341,5 +362,7 @@ closure near Palm Coast is.
   Section 12: primary, secondary and regional coverage areas. Goes live with
   GoDo News Radar (godoevents-site).
 - **2026-12-17 (later):** Section 7: drafted procedures for News Desk email
-  leads, partner photos and ready-to-use content, and the Curated Links
-  follow-up override. Each is marked "coming; not live yet" until it is built.
+  leads, partner photos and ready-to-use content, and the follow-up override
+  (signed-in override in the queue; private details only in the queue form,
+  because this repository is public; approval refusals). Each is marked
+  "coming; not live yet" until it is built.
