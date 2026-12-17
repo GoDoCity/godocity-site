@@ -18,7 +18,7 @@ click in Sveltia, not how the code works.
 4. [Photos inside an article (Body)](#4-photos-inside-an-article-body)
 5. [Guides, DIY guides and The Find](#5-guides-diy-guides-and-the-find) *(to be written)*
 6. [Events](#6-events) *(to be written)*
-7. [Newsroom leads and curated links](#7-newsroom-leads-and-curated-links) *(to be written)*
+7. [Newsroom leads and curated links](#7-newsroom-leads-and-curated-links)
 8. [Newsletter blocks](#8-newsletter-blocks) *(to be written)*
 9. [Authors and journalist profiles](#9-authors-and-journalist-profiles) *(to be written)*
 10. [Advertising creatives](#10-advertising-creatives)
@@ -134,7 +134,73 @@ guide is hidden on every feed.*
 
 ## 7. Newsroom leads and curated links
 
-*To be written.*
+> Parts of this section describe GoDo News Radar, which goes live with
+> godoevents-site's News Radar pull requests. Until then, the queue works as
+> before; the rules on copying, paywalls and blurbs apply already.
+
+### Where stories come from
+
+Each morning, before the 5:30 AM newsletter build, the newsroom reads local
+news feeds and city press releases, writes a short summary of each new item
+and puts it in the **newsroom queue** (`/newsroom/queue` on the events site).
+The best items are scored again as **Newsroom** leads in Sveltia. The
+newsletter only uses stories whose status is **Draft** or **Approved**. It
+never uses **Flagged** or **Rejected** ones.
+
+### Statuses in the queue
+
+| Status | What it means | What you do |
+| --- | --- | --- |
+| Draft | Written automatically; eligible for the newsletter | Read it; **Approve**, **Flag** or **Reject** |
+| Approved | An editor has checked it | Nothing more |
+| Flagged | Held for a person: see the red reason chip | Read the reason, then Approve it or leave it held |
+| Rejected | Not for us (out of area, crime blotter, too thin, …) | Nothing; set it back to Draft only to undo a mistake |
+
+Common reasons on a **Flagged** item:
+
+- **link only: publisher allows headline and link only.** The publisher does
+  not permit AI summaries of its copy. If the story matters, write your own
+  short blurb from the facts and link to the original. Never paste the
+  publisher's text.
+- **follow up: same … already sent …** The story repeats something a recent
+  edition already ran (within 7 days), with nothing confirmed and new. Approve
+  it only if it adds a real development (an arrest, a death, a reopening, an
+  official confirmation, a cause, a cost) and say what is new in the headline.
+- **Too little text to summarize.** Some feeds give only a headline. Check the
+  original and write it up by hand if it is worth it.
+
+### Copying, paywalls and sources
+
+- Use the publisher's **headline, a short excerpt and a link**. Never copy
+  their article text.
+- Don't work around a paywall or a sign-in wall. If the only source is
+  paywalled, look for a free primary source first: the city or county press
+  release, the sheriff's office, the National Weather Service, the school
+  district, the court record. Link to that.
+- Prefer the **primary source** (the agency that made the decision or issued
+  the alert) over a station's write-up of it.
+- New sources are added only after the publisher's permission for headline,
+  excerpt, link and AI use is recorded. To suggest one, send the editor the
+  site and its RSS link. Don't add it yourself.
+
+### Curated links (feedless sources such as the News-Journal)
+
+Some important outlets have no feed we may use. For those, a journalist adds a
+**Curated Link** in Sveltia:
+
+1. **Curated Links → New Curated Link.**
+2. **Title:** your headline, in your own words.
+3. **Original Source Name:** the outlet you are crediting.
+4. **Outbound Link URL:** the full link to the original story.
+5. **Custom Blurb / Summary:** 30–45 words, written by you. Don't paste the
+   source's text. Long blurbs that wrap onto several lines are fine.
+6. **Category:** Community, Business or Government. **City:** the market.
+7. **Status:** leave it on **Draft** while you work; set **Ready for Queue**
+   when it should go in. The next morning's newsroom run adds it to the queue
+   as **Approved**.
+
+A curated link counts as a source story like any other: the newsletter will
+not repeat it in a later edition.
 
 ## 8. Newsletter blocks
 
@@ -169,11 +235,30 @@ page after saving.
 
 ## 12. Working across markets
 
-*To be written. Photo display options, ad rules and author rules in this
-manual apply to every market.*
+*To be written in full.* Photo display options, ad rules and author rules in
+this manual apply to every market.
+
+**Coverage areas.** Each market's newsroom has three coverage areas:
+
+- **Primary:** the core readership area. Always local.
+- **Secondary:** the rest of the home county or metro. Local.
+- **Regional:** neighbouring areas. Used selectively: only when the story also
+  touches the primary or secondary area, or affects readers there (a shared
+  highway, a storm or evacuation, a beach or water issue, a shared hospital
+  or college).
+
+For GoDoDaytona, primary is Greater Daytona Beach (Daytona Beach, Daytona
+Beach Shores, Ormond Beach, Port Orange, Holly Hill, South Daytona, Ponce
+Inlet), secondary is the rest of Volusia County, and regional is Flagler
+County. A Palm Coast council item is not a GoDoDaytona story; an I-95
+closure near Palm Coast is.
 
 ## Change log
 
 - **2026-12-16:** Manual started. Added section 4 (inline photo display:
   Fill / Fit / Original) and section 10 (advertising creatives shown whole in
   every placement).
+- **2026-12-17:** Section 7 written (newsroom queue statuses, held follow-ups
+  and link-only items, copying and paywall rules, curated links). Section 12:
+  primary, secondary and regional coverage areas. Goes live with GoDo News
+  Radar (godoevents-site).
