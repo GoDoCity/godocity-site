@@ -223,9 +223,10 @@ instead.
 
 ### News Desk leads from email (coming; not live yet)
 
-Good leads arrive by email from the CVB, chambers of commerce, hospitality
-associations, cities and the county, colleges and schools, and cultural
-organisations. GoDo News Desk will bring them into the queue. **Nothing
+Good leads arrive by email from the CVB, chambers of commerce, individual
+hotels and resorts, cities and the county, colleges and schools, and
+cultural organisations. (The local Hotel/Motel Association is no longer
+operating, so hotel news comes from each property directly.) GoDo News Desk will bring them into the queue. **Nothing
 connects to anyone's inbox:** you read the email and enter the lead by hand.
 
 **Remember that this site's repository is public.** Anything saved in
@@ -276,8 +277,27 @@ after the embargo**: it runs only once the embargo lifts. The same checks run
 again when the newsletter is built and the site is published, so a
 permission that expired after you approved a story still stops it.
 
+**Editing a story that is already approved.** The same checks run on every
+save. If your edit would break a rule, it is refused and the story stays as
+it was. Examples:
+- pasting publisher text into a link-only story;
+- swapping in a photo that isn't cleared;
+- pointing the link somewhere not allowed;
+- moving the embargo later;
+- moving the story to another market.
+Every accepted edit records who made it and when. If a partner withdraws
+permission after a story was approved, the story goes back to **Flagged**
+with the reason, if it hasn't been sent yet.
+
+**Hotels and resorts are businesses.** Their news (an opening, a
+renovation, an event the public can attend) goes through the same approval
+as everyone's. Rates, promotions and packages with no news value are
+advertising: reject them or pass them to sales, never run them as news.
+
 **Senders and permission.** Dale handles every relationship with partners
-and every permission. Don't contact a partner about reusing their material
+and every permission. Outreach to partners is run separately, outside the
+newsroom systems. The CVB was contacted on 17 Dec 2026, and others will
+follow gradually. Don't contact a partner about reusing their material
 yourself; send Dale the organisation's name, its website and the newsletter
 you receive. A lead from a sender without documented permission stays
 flagged and cannot be approved until Dale records the permission.
@@ -294,12 +314,22 @@ media. They are registered in the queue as **Media Assets**, each with:
 - **Channels:** site, newsletter, social. It is used only where ticked.
 - **Cropping:** if cropping isn't allowed, the photo is only resized.
 - **Redistribution:** if not allowed, it stays out of feeds and exports.
-- **Expiry:** after that date it is removed and no longer used.
-- **Hosting:** stored by us (privately, and only if the partner allows
-  copies), or loaded from the partner's own link.
+- **Expiry:** after that date it is removed from our site and image
+  server and is no longer used in new pages or editions.
+- **Hosting:** the original is kept privately. A published copy is served
+  by us only if the partner allows copies; otherwise it loads from the
+  partner's own link.
 
 Ready-to-use text runs word for word only when the partner allows it, always
 with its attribution, and only after an editor approves it.
+
+**What we can't take back.** When a photo expires or a partner withdraws
+it, we stop serving it and stop using it, within a day. We **cannot** recall
+copies already outside our control, so never promise a partner that we can:
+- newsletters already delivered (email services keep their own copies of
+  images);
+- images readers saved or screenshotted;
+- copies search engines or social previews made earlier.
 
 ## 8. Newsletter blocks
 
@@ -366,3 +396,7 @@ closure near Palm Coast is.
   (signed-in override in the queue; private details only in the queue form,
   because this repository is public; approval refusals). Each is marked
   "coming; not live yet" until it is built.
+- **2026-12-17 (round 3):** Section 7: editing approved stories is checked too;
+  hotels and resorts directly (the Hotel/Motel Association is no longer
+  operating); outreach run separately, CVB contacted 17 Dec; what can and
+  cannot be recalled when a partner photo expires.
