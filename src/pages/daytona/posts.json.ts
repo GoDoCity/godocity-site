@@ -75,6 +75,8 @@ export const GET: APIRoute = async () => {
       category: d.category ?? null,
       sponsorTier: d.sponsorTier ?? null,
       featured: isFeatured(d.featured),
+      // Newsletter only: after this day the builder never picks the post as a lead.
+      relevantUntil: d.relevantUntil instanceof Date && !isNaN(d.relevantUntil.getTime()) ? d.relevantUntil.toISOString().slice(0, 10) : null,
       heroImage: absolutise(d.heroImage ?? d.image ?? d.thumbnail),
     };
   });
