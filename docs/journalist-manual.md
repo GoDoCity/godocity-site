@@ -166,6 +166,12 @@ Common reasons on a **Flagged** item:
   edition already ran (within 7 days), with nothing confirmed and new. Approve
   it only if it adds a real development (an arrest, a death, a reopening, an
   official confirmation, a cause, a cost) and say what is new in the headline.
+  "May", "possibly", "reportedly" or "no arrests yet" is not a development.
+- **budget held: monthly AI budget reached** (or "AI spend ledger
+  unavailable"). The story was not summarized because the market's AI budget
+  for the month is used up, or the system could not confirm what had been
+  spent. Nothing is lost: the headline and link are kept for you. Write it up
+  by hand if it is worth it, and tell the editor if you see many of these.
 - **Too little text to summarize.** Some feeds give only a headline. Check the
   original and write it up by hand if it is worth it.
 
@@ -260,5 +266,5 @@ closure near Palm Coast is.
   every placement).
 - **2026-12-17:** Section 7 written (newsroom queue statuses, held follow-ups
   and link-only items, copying and paywall rules, curated links). Section 12:
-  primary, secondary and regional coverage areas. Goes live with GoDo News
+  primary, secondary and regional coverage areas; budget-held items. Goes live with GoDo News
   Radar (godoevents-site).
