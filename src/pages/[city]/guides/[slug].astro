@@ -1126,12 +1126,11 @@ window.addEventListener('load', function () {
   .sponsorCard:hover { border-color: var(--brand1); }
 
   /* Optional portrait image */
-  .sponsorImgWrap { width: 200px; aspect-ratio: 3/4; overflow: hidden; flex-shrink: 0; }
+  /* Ad creatives are always shown whole: contain (never cover), no hover zoom. */
+  .sponsorImgWrap { width: 200px; aspect-ratio: 3/4; overflow: hidden; flex-shrink: 0; background: var(--surface, #f3f4f6); }
   .sponsorImg {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: transform 360ms ease; will-change: transform;
+    width: 100%; height: 100%; object-fit: contain; display: block;
   }
-  .sponsorCard:hover .sponsorImg { transform: scale(1.04); }
 
   /* Copy panel */
   .sponsorBody {
