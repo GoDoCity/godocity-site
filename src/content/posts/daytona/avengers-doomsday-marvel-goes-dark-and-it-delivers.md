@@ -16,7 +16,7 @@ thumbnail: /images/doomsday-epic-pc.jpg
 imageDisplay: fill
 heroImage: /images/doomsday-2.jpg
 city: daytona
-featured: false
+featured: true
 relevantUntil: 2026-12-20
 showTableOfContents: false
 ---
