@@ -159,3 +159,6 @@ html[data-color-scheme="dark"] .gdm {
 .gdm-cardMeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--gdm-muted); }
 @media (max-width: 960px) { .gdm-archiveGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .gdm-archiveGrid { grid-template-columns: 1fr; } }
+
+/* Dark mode: the rank badge sits on a dark card, so give it the accent edge. */
+html[data-color-scheme="dark"] .gdm-rankNum { background: #05070f; box-shadow: inset 0 0 0 1px var(--gdm-accent); }
