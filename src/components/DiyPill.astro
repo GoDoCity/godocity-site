@@ -1,6 +1,6 @@
 ---
 import { getDisplayName } from "../lib/cityConfigs.js";
-import { isStaffAuthor } from "../lib/authors";
+import { journalistLinker } from "../lib/authors";
 import ArticleSidebar from "./ArticleSidebar.astro";
 
 export interface Props {
@@ -101,10 +101,13 @@ const pubDateStr = pubDate
   ? new Date(pubDate).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
   : "";
 
-// "Staff" has no profile page: an empty slug renders it as plain text below.
-const authorSlug = author && !isStaffAuthor(author)
-  ? author.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")
-  : "";
+// DIY guides are network-wide (/diy/<slug>/, shown on every market in their
+// Cities list), so the byline links to the network profile /journalists/<slug>/,
+// which exists for every profile. Only Daytona has a market profile route,
+// used when a caller passes city="daytona". journalistLinker returns null for
+// "Staff" and for names with no profile, which then render as plain text.
+const authorProfileBase = city && city.toLowerCase().trim() === "daytona" ? "/daytona/journalists" : "/journalists";
+const authorHref = author ? (await journalistLinker(authorProfileBase))(author) : null;
 
 /* ── City helpers — all values come from cityConfigs.js, never hardcoded ── */
 const citySlug = (city ?? "daytona").toLowerCase().trim();
@@ -141,8 +144,8 @@ const topicLabel = topic
             {pubDateStr && <span class="diyDate">{pubDateStr}</span>}
             {pubDateStr && author && <span class="diyDot" aria-hidden="true"> | </span>}
             {author && (
-              authorSlug
-                ? <a class="diyAuthor diyAuthorLink" href={`/${citySlug}/journalists/${authorSlug}/`}>{author}</a>
+              authorHref
+                ? <a class="diyAuthor diyAuthorLink" href={authorHref}>{author}</a>
                 : <span class="diyAuthor">{author}</span>
             )}
           </p>
