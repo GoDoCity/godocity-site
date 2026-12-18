@@ -46,7 +46,7 @@ tags:
   - Entertainment
 description: 'Marvel goes darker in Avengers: Doomsday. In our debut edition of GoDo at the Movies, Sean shares his spoiler-free review of the highly anticipated blockbuster and gives it an impressive 8.8/10.'
 thumbnail: /images/doomsday-epic-pc.jpg
-imageDisplay: fill
+imageDisplay: original
 heroImage: /images/doomsday-2.jpg
 city: daytona
 featured: true
