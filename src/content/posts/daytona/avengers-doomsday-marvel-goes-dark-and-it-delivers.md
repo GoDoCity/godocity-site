@@ -5,6 +5,39 @@ author: Sean Mallon
 category: Culture
 subtopic: Cinema
 sponsorTier: None
+series: godo-at-the-movies
+review:
+  filmTitle: 'Avengers: Doomsday'
+  releaseYear: 2026
+  rating: 8.8
+  verdict: Not perfect, but phenomenal.
+  verdictSummary: >-
+    Avengers: Doomsday is a dark, emotional and immensely entertaining
+    blockbuster that deserves to be experienced on the biggest screen possible.
+    A movie can have imperfections and still be phenomenal.
+  spoilers: spoiler-free
+  watchedAt: Epic Theatres of Palm Coast
+  showtimes:
+    - theater: Epic Theatres
+      url: https://www.epictheatres.com/movies/269068-avengers-doomsday/
+      note: Choose the Palm Coast location
+rankingsHeading: My Avengers Rankings
+rankings:
+  - rank: 1
+    title: 'Avengers: Infinity War'
+    year: 2018
+  - rank: 2
+    title: 'Avengers: Endgame'
+    year: 2019
+  - rank: 3
+    title: 'Avengers: Doomsday'
+    year: 2026
+  - rank: 4
+    title: The Avengers
+    year: 2012
+  - rank: 5
+    title: 'Avengers: Age of Ultron'
+    year: 2015
 tags:
   - Movies
   - Marvel
@@ -62,25 +95,3 @@ There’s room for character development, emotional storytelling and quieter mom
 Personally, I would place _Doomsday_ third, or possibly tied for second, among the five Avengers films. That's extremely high praise considering the competition.
 
 _Infinity War_ and _Endgame_ remain incredibly difficult to surpass, but _Doomsday_ has earned its place alongside them.
-## My Avengers Rankings
-
-1. **Avengers: Infinity War** (2018)
-2. **Avengers: Endgame** (2019)
-3. **Avengers: Doomsday** (2026)
-4. **The Avengers** (2012)
-5. **Avengers: Age of Ultron** (2015)
-
----
-
-## The Final Verdict
-
-**Sean's Rating: 8.8/10**
-
-> Not perfect, but phenomenal.
-
-Avengers: Doomsday is a dark, emotional and
-immensely entertaining blockbuster that deserves
-to be experienced on the biggest screen possible.
-
-A movie can have imperfections and still be
-phenomenal.

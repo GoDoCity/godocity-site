@@ -181,21 +181,49 @@ Cinema page (for example `/daytona/culture/cinema/`), which lists every Cinema
 article in the market. The Cinema page appears once the first Cinema article
 is published there.
 
-### GoDo at the Movies (planned)
+### GoDo at the Movies: writing a movie review
 
-GoDo at the Movies is GoDo's network-wide movie review series. Until its
-dedicated features ship, write a review as a normal article:
+GoDo at the Movies is GoDo's network-wide movie review series. It works the
+same in every market. Everything is a Sveltia field: no HTML.
 
-- Author: the reviewer; Category **Culture**; Subtopic **Cinema**.
-- Add the tags `GoDo at the Movies` and `Movie Reviews`.
-- Put the score in the text (for example "8.8/10") and say "spoiler-free" at
-  the top if it is.
-- Reviews are editorial. Leave **Sponsorship Tier** at *None (editorial)*.
-  Theaters and studios never pay for a review or its score.
+1. Write the article as usual: **Author** = the reviewer, **Category**
+   Culture, **Subtopic** Cinema, **Sponsorship Tier** *None (editorial)*.
+2. **Series:** choose *GoDo at the Movies*. The article gets the series badge
+   under the headline and appears on the market's Movies page
+   (`/<market>/movies/`, e.g. `/daytona/movies/`) and on the network page
+   `/movies/`.
+3. Open **Movie review (GoDo at the Movies)** and fill in what you have. Only
+   **Film title** is needed; the rest is optional:
+   - **Score out of 10** (e.g. 8.8): a score chip appears near the headline
+     and the verdict card shows the score with a progress bar. Leave empty for
+     no score.
+   - **Verdict (one line)**, at most 140 characters, and **Verdict summary**
+     (two or three sentences) fill the final verdict card at the end.
+   - **Spoilers:** Spoiler-free (green badge, the default), Mild spoilers
+     (amber) or Spoilers ahead (red).
+   - **Release year, Poster, Director(s), Starring, Runtime, MPA rating,
+     Genres, Trailer link, Seen at:** the movie box above the article text.
+   - **Where to see it:** one row per theater, with a link to *the theater's
+     own page* for the film. Plain links only: no affiliate codes, and
+     theaters never pay to be listed.
+4. **Rankings (numbered cards)** + **Rankings heading**: optional numbered
+   cards after the article (e.g. "My Avengers Rankings"). They work on any
+   article, not only reviews. The reviewed film's own card is highlighted.
+5. **Hero Image Credit:** who made the hero image, where it came from and the
+   usage permission (Our photo, Licensed, Publicity / press kit, Used with
+   permission, Creative Commons, Public domain). It shows under the hero. Use
+   only images we have the right to use.
 
-The planned version adds Sveltia fields for the score, rating card, ranking
-cards, spoiler labels, film details, showtime links and a series page, so no
-one has to write HTML. This section will be rewritten when those fields ship.
+Don't repeat the score, verdict or ranking list in the Body: the cards show
+them.
+
+**Independence.** A review can't be sponsored. If a review has a Sponsorship
+Tier other than *None*, the site refuses to build it and says why. Reviews
+never show a "Presented by" sponsor card. Studios, distributors and theaters
+never pay for a review, its score or its placement.
+
+**Series page copy.** The Movies page intro, tagline, header image and
+independence note are in **Series pages → GoDo at the Movies**.
 
 ## 10. Advertising creatives
 
@@ -232,3 +260,5 @@ manual apply to every market.*
 - **2026-12-18:** Section 9: choosing an author, profile roles, the
   Film & Entertainment contributor, the Culture → Cinema subtopic and planned
   GoDo at the Movies reviews.
+- **2026-12-18 (GoDo at the Movies):** Section 9 rewritten for the review
+  fields: Series, Movie review, Rankings, Hero Image Credit, Series pages.

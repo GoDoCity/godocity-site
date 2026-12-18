@@ -1,0 +1,36 @@
+---
+/** Branded final verdict: score out of 10 with a progress bar, verdict line, summary, reviewer. */
+import "../../styles/godomovies.css";
+import GoDoMoviesMark from "./GoDoMoviesMark.astro";
+import { formatRating, ratingPercent } from "../../lib/review.js";
+interface Props { review: any; author?: string; authorHref?: string | null; note?: string; showMark?: boolean }
+const { review, author, authorHref, note, showMark = true } = Astro.props;
+const hasScore = typeof review?.rating === "number";
+const score = hasScore ? formatRating(review.rating) : "";
+---
+{review && (hasScore || review.verdict || review.verdictSummary) && (
+  <section class="gdm gdm-verdict" id="gdm-verdict" aria-label="The final verdict">
+    <div class="gdm-verdictTop">
+      <span class="gdm-verdictLabel">The final verdict</span>
+      {showMark && <GoDoMoviesMark size={15} />}
+    </div>
+    <div class={`gdm-verdictBody ${hasScore ? "" : "noScore"}`}>
+      {hasScore && (
+        <div class="gdm-score">
+          <div><span class="gdm-scoreNum">{score}</span><span class="gdm-scoreOf">/10</span></div>
+          <div class="gdm-bar" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow={review.rating} aria-label={`Score: ${score} out of 10`}>
+            <span class="gdm-barFill" style={`width:${ratingPercent(review.rating)}%`}></span>
+          </div>
+        </div>
+      )}
+      <div>
+        {review.verdict && <p class="gdm-verdictQuote">{review.verdict}</p>}
+        {review.verdictSummary && <p class="gdm-verdictSummary">{review.verdictSummary}</p>}
+        {author && (
+          <p class="gdm-verdictBy">Reviewed by {authorHref ? <a href={authorHref}>{author}</a> : author}{review.filmTitle && <> · {review.filmTitle}{review.releaseYear && ` (${review.releaseYear})`}</>}</p>
+        )}
+      </div>
+    </div>
+    {note && <p class="gdm-verdictNote">{note}</p>}
+  </section>
+)}

@@ -1,0 +1,20 @@
+---
+/**
+ * GoDo at the Movies wordmark: a film-ticket icon plus type, drawn in
+ * currentColor (the ticket's star uses the series gold), so it works on light
+ * and dark backgrounds. Interim type-only lockup until a designed logo is
+ * approved; swap the SVG here and every placement updates.
+ */
+import "../../styles/godomovies.css";
+interface Props { size?: number; href?: string; short?: boolean }
+const { size = 18, href, short = false } = Astro.props;
+const Tag = href ? "a" : "span";
+---
+<Tag class="gdm-mark" href={href} aria-label={short ? "GoDoMovies" : "GoDo at the Movies"} style={`font-size:${size}px`}>
+  <svg width={size * 1.4} height={size} viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M2 2h24a2 2 0 0 1 2 2v3.2a2.8 2.8 0 0 0 0 5.6V16a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-3.2a2.8 2.8 0 0 0 0-5.6V4a2 2 0 0 1 2-2z" opacity=".22"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.6" d="M2 2.8h24a1.2 1.2 0 0 1 1.2 1.2v2.6a3.4 3.4 0 0 0 0 6.8V16a1.2 1.2 0 0 1-1.2 1.2H2A1.2 1.2 0 0 1 .8 16v-2.6a3.4 3.4 0 0 0 0-6.8V4A1.2 1.2 0 0 1 2 2.8z"/>
+    <path fill="#f5b301" d="M14 5.2l1.3 2.7 3 .4-2.2 2.1.5 3L14 12l-2.6 1.4.5-3-2.2-2.1 3-.4z"/>
+  </svg>
+  <span class="gdm-markText">{short ? <>GoDo<em>Movies</em></> : <>GoDo <em>at the Movies</em></>}</span>
+</Tag>

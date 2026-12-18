@@ -1,0 +1,17 @@
+---
+/**
+ * /movies/ — GoDo at the Movies across the whole GoDoCity network: every
+ * market's reviews, newest first. Market pages: src/pages/[city]/movies/.
+ */
+import Base from "../../layouts/Base.astro";
+import SeriesArchive from "../../components/review/SeriesArchive.astro";
+import { getCollection } from "astro:content";
+
+const SERIES_ID = "godo-at-the-movies";
+const posts = (await getCollection("posts"))
+  .filter((p) => p.data.series === SERIES_ID)
+  .sort((a, b) => new Date(b.data.pubDate ?? 0).getTime() - new Date(a.data.pubDate ?? 0).getTime());
+---
+<Base title="GoDo at the Movies | Movie reviews from the GoDoCity network" subtitle="Honest, spoiler-free movie reviews from GoDoCity contributors in every market.">
+  <SeriesArchive seriesId={SERIES_ID} posts={posts} />
+</Base>

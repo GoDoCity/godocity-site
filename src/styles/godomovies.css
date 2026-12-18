@@ -1,0 +1,161 @@
+/*
+ * GoDo at the Movies — shared tokens and component styles.
+ * Imported by every component in src/components/review/. Global (not scoped)
+ * so the same classes look identical in both article templates and the
+ * /movies/ pages. Every class is prefixed `gdm-`.
+ *
+ * Colours are custom properties only. The network accent follows the market
+ * theme (--brand1). Dark mode: the site has no dark theme yet, so these
+ * components switch when <html> carries data-color-scheme="dark" (the hook a
+ * future site-wide toggle sets). The verdict card is a dark "screen" card in
+ * both modes by design.
+ */
+.gdm {
+  --gdm-ink: #0b0f1f;
+  --gdm-text: #1f2533;
+  --gdm-muted: #5b6475;
+  --gdm-paper: #ffffff;
+  --gdm-panel: #f5f7fb;
+  --gdm-line: rgba(11, 15, 31, 0.12);
+  --gdm-accent: var(--brand1, #0077be);
+  --gdm-gold: #f5b301;
+  --gdm-screen: #0b0f1f;
+  --gdm-screen-2: #161c33;
+  --gdm-screen-text: #f4f6fb;
+  --gdm-screen-muted: #aab3c8;
+  --gdm-safe-bg: #e3f5e6;   --gdm-safe-fg: #14632a;
+  --gdm-caution-bg: #fff2cc; --gdm-caution-fg: #7a5200;
+  --gdm-warning-bg: #fde2e1; --gdm-warning-fg: #9b1c1c;
+  font-family: inherit;
+}
+html[data-color-scheme="dark"] .gdm {
+  --gdm-ink: #f4f6fb;
+  --gdm-text: #dde2ee;
+  --gdm-muted: #aab3c8;
+  --gdm-paper: #11162a;
+  --gdm-panel: #161c33;
+  --gdm-line: rgba(255, 255, 255, 0.14);
+  --gdm-safe-bg: #123a1d;   --gdm-safe-fg: #9be3ab;
+  --gdm-caution-bg: #3d2f05; --gdm-caution-fg: #ffd970;
+  --gdm-warning-bg: #431616; --gdm-warning-fg: #ffb4b0;
+}
+
+/* ── Wordmark ── */
+.gdm-mark { display: inline-flex; align-items: center; gap: 0.45em; color: inherit; text-decoration: none; line-height: 1; }
+.gdm-mark svg { flex: none; }
+.gdm-markText { font-weight: 900; letter-spacing: 0.02em; white-space: nowrap; }
+.gdm-markText em { font-style: normal; color: var(--gdm-gold); }
+
+/* ── Headline badges ── */
+.gdm-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 14px; }
+.gdm-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.2;
+  border: 1px solid transparent; text-decoration: none;
+}
+.gdm-pillSeries { background: var(--gdm-screen); color: var(--gdm-screen-text); }
+.gdm-pillSeries:hover { background: var(--gdm-accent); }
+.gdm-pillSafe { background: var(--gdm-safe-bg); color: var(--gdm-safe-fg); }
+.gdm-pillCaution { background: var(--gdm-caution-bg); color: var(--gdm-caution-fg); }
+.gdm-pillWarning { background: var(--gdm-warning-bg); color: var(--gdm-warning-fg); }
+.gdm-pillScore { background: var(--gdm-paper); color: var(--gdm-ink); border-color: var(--gdm-line); font-size: 13px; text-transform: none; letter-spacing: 0; }
+.gdm-pillScore strong { font-size: 15px; }
+.gdm-star { color: var(--gdm-gold); }
+
+/* ── Movie info box ── */
+.gdm-info {
+  display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: start;
+  background: var(--gdm-panel); color: var(--gdm-text); border: 1px solid var(--gdm-line);
+  border-radius: 14px; padding: 16px; margin: 0 0 28px;
+}
+.gdm-info.noPoster { grid-template-columns: 1fr; }
+.gdm-infoPoster { width: 120px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; display: block; background: var(--gdm-line); }
+.gdm-infoKicker { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gdm-accent); margin: 0 0 4px; }
+.gdm-infoTitle { font-size: 20px; font-weight: 900; color: var(--gdm-ink); margin: 0 0 4px; line-height: 1.2; }
+.gdm-infoFacts { font-size: 14px; color: var(--gdm-muted); margin: 0 0 10px; }
+.gdm-infoList { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+.gdm-infoList dt { font-weight: 700; color: var(--gdm-muted); }
+.gdm-infoList dd { margin: 0; color: var(--gdm-text); }
+.gdm-infoLink { color: var(--gdm-accent); font-weight: 700; }
+@media (max-width: 520px) {
+  .gdm-info { grid-template-columns: 84px 1fr; gap: 12px; padding: 12px; }
+  .gdm-infoPoster { width: 84px; }
+  .gdm-infoTitle { font-size: 17px; }
+}
+
+/* ── Ranking cards ── */
+.gdm-rankings { margin: 32px 0; }
+.gdm-sectionHead { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 13px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gdm-accent); }
+.gdm-sectionHead::after { content: ""; flex: 1; height: 2px; background: var(--gdm-accent); opacity: 0.35; }
+.gdm-rankList { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gdm-rankCard {
+  display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: start;
+  background: var(--gdm-paper); color: var(--gdm-text); border: 1px solid var(--gdm-line); border-radius: 12px; padding: 12px 14px;
+}
+.gdm-rankCard.isHighlight { border-color: var(--gdm-accent); box-shadow: inset 4px 0 0 var(--gdm-accent); }
+.gdm-rankNum { width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center; background: var(--gdm-screen); color: var(--gdm-gold); font-size: 22px; font-weight: 900; }
+.gdm-rankTitle { margin: 2px 0 2px; font-size: 16px; font-weight: 800; color: var(--gdm-ink); line-height: 1.25; }
+.gdm-rankYear { font-weight: 600; color: var(--gdm-muted); }
+.gdm-rankText { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--gdm-text); }
+.gdm-rankImg { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-top: 6px; }
+.gdm-rankScore { margin-top: 6px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--gdm-ink); }
+.gdm-rankScore .gdm-bar { flex: 1; height: 6px; }
+@media (max-width: 720px) { .gdm-rankList { grid-template-columns: 1fr; } }
+
+/* ── Rating bar (shared) ── */
+.gdm-bar { position: relative; height: 12px; border-radius: 999px; background: rgba(127, 139, 165, 0.28); overflow: hidden; }
+.gdm-barFill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, var(--gdm-accent), var(--gdm-gold)); }
+
+/* ── Verdict card ── */
+.gdm-verdict {
+  margin: 36px 0 28px; border-radius: 18px; overflow: hidden;
+  background: radial-gradient(120% 140% at 0% 0%, var(--gdm-screen-2), var(--gdm-screen) 60%);
+  color: var(--gdm-screen-text); box-shadow: 0 14px 34px rgba(11, 15, 31, 0.28);
+}
+.gdm-verdictTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 22px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 15px; }
+.gdm-verdictLabel { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gdm-screen-muted); }
+.gdm-verdictBody { display: grid; grid-template-columns: auto 1fr; gap: 26px; padding: 22px; align-items: center; }
+.gdm-verdictBody.noScore { grid-template-columns: 1fr; }
+.gdm-score { text-align: center; min-width: 120px; }
+.gdm-scoreNum { font-size: 64px; font-weight: 900; line-height: 1; color: var(--gdm-screen-text); }
+.gdm-scoreOf { font-size: 18px; font-weight: 700; color: var(--gdm-screen-muted); }
+.gdm-score .gdm-bar { margin-top: 12px; }
+.gdm-verdictQuote { margin: 0 0 8px; font-size: 24px; font-weight: 900; line-height: 1.25; color: #fff; }
+.gdm-verdictQuote::before { content: "\201C"; color: var(--gdm-gold); margin-right: 2px; }
+.gdm-verdictQuote::after { content: "\201D"; color: var(--gdm-gold); margin-left: 2px; }
+.gdm-verdictSummary { margin: 0 0 12px; font-size: 16px; line-height: 1.6; color: var(--gdm-screen-text); }
+.gdm-verdictBy { margin: 0; font-size: 14px; color: var(--gdm-screen-muted); }
+.gdm-verdictBy a { color: #fff; font-weight: 700; }
+.gdm-verdictNote { margin: 0; padding: 10px 22px 14px; font-size: 12px; color: var(--gdm-screen-muted); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+@media (max-width: 600px) {
+  .gdm-verdictBody { grid-template-columns: 1fr; gap: 16px; text-align: left; }
+  .gdm-score { text-align: left; display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 4px 12px; }
+  .gdm-score .gdm-bar { grid-column: 1 / -1; margin-top: 4px; }
+  .gdm-scoreNum { font-size: 52px; }
+  .gdm-verdictQuote { font-size: 20px; }
+}
+
+/* ── Showtimes ── */
+.gdm-showtimes { margin: 0 0 32px; padding: 16px 18px; border: 1px solid var(--gdm-line); border-radius: 14px; background: var(--gdm-panel); color: var(--gdm-text); }
+.gdm-showtimes h2 { margin: 0 0 10px; font-size: 16px; font-weight: 900; color: var(--gdm-ink); }
+.gdm-showList { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.gdm-showLink { display: inline-flex; flex-direction: column; padding: 8px 14px; border-radius: 10px; background: var(--gdm-paper); border: 1px solid var(--gdm-line); color: var(--gdm-ink); font-weight: 800; text-decoration: none; }
+.gdm-showLink:hover { border-color: var(--gdm-accent); }
+.gdm-showLink span { font-size: 12px; font-weight: 600; color: var(--gdm-muted); }
+.gdm-showNote { margin: 0; font-size: 12px; color: var(--gdm-muted); }
+
+/* ── Hero image credit ── */
+.gdm-credit { margin: -1.4rem 0 1.6rem; font-size: 12px; color: var(--gdm-muted); }
+.gdm-credit a { color: inherit; }
+
+/* ── Series archive cards ── */
+.gdm-archiveGrid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.gdm-card { display: flex; flex-direction: column; height: 100%; background: var(--gdm-paper); color: var(--gdm-text); border: 1px solid var(--gdm-line); border-radius: 14px; overflow: hidden; text-decoration: none; }
+.gdm-card:hover { border-color: var(--gdm-accent); }
+.gdm-cardImg { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--gdm-panel); }
+.gdm-cardBody { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+.gdm-cardFilm { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gdm-accent); }
+.gdm-cardTitle { font-size: 17px; font-weight: 900; color: var(--gdm-ink); line-height: 1.25; margin: 0; }
+.gdm-cardMeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--gdm-muted); }
+@media (max-width: 960px) { .gdm-archiveGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .gdm-archiveGrid { grid-template-columns: 1fr; } }

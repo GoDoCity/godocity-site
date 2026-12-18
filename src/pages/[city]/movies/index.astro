@@ -1,0 +1,33 @@
+---
+/**
+ * /<city>/movies/ — GoDo at the Movies for one market. Built for every market
+ * that has at least one review; no market is hardcoded.
+ * Network page: src/pages/movies/index.astro.
+ */
+import Base from "../../../layouts/Base.astro";
+import SeriesArchive from "../../../components/review/SeriesArchive.astro";
+import { getCollection } from "astro:content";
+import { getShortName } from "../../../lib/cityConfigs.js";
+
+const SERIES_ID = "godo-at-the-movies";
+const cityOf = (p: any) => String(p.data.city ?? p.id?.split("/")[0] ?? "").toLowerCase().trim();
+
+export async function getStaticPaths() {
+  const all = await getCollection("posts");
+  const cities = new Set(
+    all.filter((p) => p.data.series === "godo-at-the-movies")
+      .map((p) => String(p.data.city ?? p.id?.split("/")[0] ?? "").toLowerCase().trim())
+      .filter(Boolean),
+  );
+  return [...cities].map((city) => ({ params: { city } }));
+}
+
+const { city } = Astro.params;
+const posts = (await getCollection("posts"))
+  .filter((p) => p.data.series === SERIES_ID && cityOf(p) === city)
+  .sort((a, b) => new Date(b.data.pubDate ?? 0).getTime() - new Date(a.data.pubDate ?? 0).getTime());
+const brand = `GoDo${getShortName(city!).replace(/\s+/g, "")}`;
+---
+<Base title={`GoDo at the Movies | ${brand}`} subtitle={`Movie reviews and where to see them in ${getShortName(city!)}.`} cityBase={city}>
+  <SeriesArchive seriesId={SERIES_ID} posts={posts} city={city} />
+</Base>

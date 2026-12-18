@@ -1,0 +1,31 @@
+---
+/** Series badge, spoiler badge and the optional score chip, under the headline. */
+import "../../styles/godomovies.css";
+import GoDoMoviesMark from "./GoDoMoviesMark.astro";
+import { SPOILER_LEVELS, formatRating, seriesInfo } from "../../lib/review.js";
+interface Props { review?: any; series?: string; seriesHref?: string }
+const { review, series, seriesHref } = Astro.props;
+const s = seriesInfo(series);
+const spoiler = review ? SPOILER_LEVELS[review.spoilers] : null;
+const toneClass = { safe: "gdm-pillSafe", caution: "gdm-pillCaution", warning: "gdm-pillWarning" };
+const score = review && typeof review.rating === "number" ? formatRating(review.rating) : "";
+---
+{(s || review) && (
+  <div class="gdm gdm-badges">
+    {s && (
+      <a class="gdm-pill gdm-pillSeries" href={seriesHref}>
+        <GoDoMoviesMark size={12} />
+      </a>
+    )}
+    {spoiler && (
+      <span class={`gdm-pill ${toneClass[spoiler.tone]}`} title={spoiler.note}>
+        <span aria-hidden="true">{spoiler.tone === "safe" ? "✓" : "⚠"}</span>{spoiler.label}
+      </span>
+    )}
+    {score && (
+      <a class="gdm-pill gdm-pillScore" href="#gdm-verdict" aria-label={`Score: ${score} out of 10. Jump to the verdict.`}>
+        <span class="gdm-star" aria-hidden="true">★</span><strong>{score}</strong>/10
+      </a>
+    )}
+  </div>
+)}

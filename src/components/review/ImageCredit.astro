@@ -1,0 +1,15 @@
+---
+/** Credit line under a hero image: credit, source (linked) and usage permission. */
+import "../../styles/godomovies.css";
+import { IMAGE_PERMISSIONS } from "../../lib/review.js";
+interface Props { credit?: any }
+const { credit } = Astro.props;
+const perm = credit?.permission ? IMAGE_PERMISSIONS[credit.permission] : "";
+---
+{credit && (credit.credit || credit.source || perm) && (
+  <p class="gdm gdm-credit">
+    {credit.credit && <>Image: {credit.credit}</>}
+    {credit.source && <>{credit.credit ? " · " : "Image: "}{credit.sourceUrl ? <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer">{credit.source}</a> : credit.source}</>}
+    {perm && <>{(credit.credit || credit.source) ? " · " : "Image: "}{perm}</>}
+  </p>
+)}
