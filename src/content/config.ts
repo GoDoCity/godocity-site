@@ -16,6 +16,7 @@ const authorEnum = z.enum([
   "Reese Montgomery",
   "Deb Davis",
   "Logan King",
+  "Sean Mallon",
   // Unsigned/house pieces. Bylines show "Staff" as plain text (no profile
   // link) — see src/lib/authors.ts.
   "Staff"

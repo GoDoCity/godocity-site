@@ -145,7 +145,7 @@ const articles: ArticleItem[] = [
         </div>
 
         <div class="bioCol">
-          <div class="journalistPill">Journalist · GoDoDaytona</div>
+          <div class="journalistPill">{data.role || "Journalist"} · GoDoDaytona</div>
           <h1 class="journalistName">{data.name}</h1>
           <div class="journalistBio prose">
             <Content />
