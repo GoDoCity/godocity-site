@@ -1,9 +1,9 @@
 ---
 title: 'Avengers: Doomsday — Marvel Goes Dark, and It Delivers'
 pubDate: 2026-12-18
-author: Charles King
+author: Sean Mallon
 category: Culture
-subtopic: Theatre
+subtopic: Cinema
 sponsorTier: None
 tags:
   - Movies

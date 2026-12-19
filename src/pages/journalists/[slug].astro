@@ -136,7 +136,7 @@ console.log(`  Total articles matched: ${articles.length}`);
         </div>
 
         <div class="bioCol">
-          <div class="journalistPill">Journalist</div>
+          <div class="journalistPill">{data.role || "Journalist"}</div>
           <h1 class="journalistName">{data.name}</h1>
           <div class="journalistBio prose">
             <Content />

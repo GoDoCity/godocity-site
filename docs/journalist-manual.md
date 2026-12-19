@@ -142,8 +142,60 @@ guide is hidden on every feed.*
 
 ## 9. Authors and journalist profiles
 
-*To be written. "Staff" is a valid author and is shown as plain text; any
-other author links to their journalist profile if one exists.*
+"Staff" is a valid author and is shown as plain text; any other author links
+to their journalist profile if one exists.
+
+### Choosing the author of an article
+
+In the article editor, open **Author** and pick the writer's name. The list is
+the same in every market. The name you pick is the byline, and it links to the
+writer's profile page (for example `/journalists/charles-king/`).
+
+**Film & Entertainment: Sean Mallon.** For a GoDo at the Movies review, set
+**Author** to **Sean Mallon**. His byline links to his contributor profile at
+`/journalists/sean-mallon/`, which works for articles in any market,
+GoDoAsheville included.
+
+Sean has no GitHub or CMS account. He sends his review to an editor, who
+enters it in Sveltia with **Author** set to Sean Mallon and publishes it after
+the usual edit. (A secure contributor submission and approval form is on the
+roadmap.)
+
+### Profiles
+
+Profiles live in **Journalists**. Each one has a Name, Photo, **Role / Title**
+(shown as the badge above the name on the profile page, such as "Newsletter
+Editor" or "Film & Entertainment Contributor") and a Bio. **Featured on
+Homepage** adds the person to the Editorial Team sidebar.
+
+The Name in a profile must match the name in the Author list exactly. A new
+writer needs both: a developer adds the name to the Author list (and to the
+site's author roster), and an editor creates the profile in **Journalists**.
+Contributors never need repository access to be credited.
+
+### Movie reviews: Culture → Cinema
+
+Film reviews and movie coverage go under **Category: Culture** and
+**Subtopic: Cinema**. The article's breadcrumb then links to that market's
+Cinema page (for example `/daytona/culture/cinema/`), which lists every Cinema
+article in the market. The Cinema page appears once the first Cinema article
+is published there.
+
+### GoDo at the Movies (planned)
+
+GoDo at the Movies is GoDo's network-wide movie review series. Until its
+dedicated features ship, write a review as a normal article:
+
+- Author: the reviewer; Category **Culture**; Subtopic **Cinema**.
+- Add the tags `GoDo at the Movies` and `Movie Reviews`.
+- Put the score in the text (for example "8.8/10") and say "spoiler-free" at
+  the top if it is.
+- Reviews are editorial. Leave **Sponsorship Tier** at *None (editorial)*.
+  Theaters and studios never pay for a review or its score.
+
+The planned version adds Sveltia fields for the score, rating card, ranking
+cards, spoiler labels, film details, showtime links and a series page, so no
+one has to write HTML. This section will be rewritten when those fields ship.
 
 ## 10. Advertising creatives
 
@@ -177,3 +229,6 @@ manual apply to every market.*
 - **2026-12-16:** Manual started. Added section 4 (inline photo display:
   Fill / Fit / Original) and section 10 (advertising creatives shown whole in
   every placement).
+- **2026-12-18:** Section 9: choosing an author, profile roles, the
+  Film & Entertainment contributor, the Culture → Cinema subtopic and planned
+  GoDo at the Movies reviews.

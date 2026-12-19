@@ -64,6 +64,7 @@ collections:
           - {label: "Reese Montgomery",value: "Reese Montgomery"}
           - {label: "Deb Davis",       value: "Deb Davis"}
           - {label: "Logan King",      value: "Logan King"}
+          - {label: "Sean Mallon",      value: "Sean Mallon"}
       - label: "Category"
         name: "category"
         widget: "select"
@@ -84,7 +85,7 @@ collections:
         name: "subtopic"
         widget: "select"
         required: false
-        hint: "Sub-category — links to the topic's subtopic archive page."
+        hint: "Sub-category — links to the topic's subtopic archive page. Movie reviews and film coverage (GoDo at the Movies): Category Culture + Subtopic Cinema."
         options:
           - {label: "Landmarks",     value: "Landmarks"}
           - {label: "Pioneers",      value: "Pioneers"}
@@ -121,6 +122,7 @@ collections:
           - {label: "Nightlife",     value: "Nightlife"}
           - {label: "Music",         value: "Music"}
           - {label: "Theatre",       value: "Theatre"}
+          - {label: "Cinema",        value: "Cinema"}
           - {label: "Development",   value: "Development"}
           - {label: "Openings",      value: "Openings"}
           - {label: "Tech",          value: "Tech"}
@@ -787,6 +789,7 @@ collections:
           - {label: "Reese Montgomery",value: "Reese Montgomery"}
           - {label: "Deb Davis",       value: "Deb Davis"}
           - {label: "Logan King",      value: "Logan King"}
+          - {label: "Sean Mallon",      value: "Sean Mallon"}
       - {label: "Hero Image", name: "heroImage", widget: "image", required: false, hint: "Optional banner image displayed above the title."}
       - {label: "Category", name: "category", widget: "hidden", default: "DIY"}
 
@@ -885,6 +888,7 @@ collections:
           - {label: "Reese Montgomery",  value: "Reese Montgomery"}
           - {label: "Deb Davis",         value: "Deb Davis"}
           - {label: "Logan King",        value: "Logan King"}
+          - {label: "Sean Mallon",        value: "Sean Mallon"}
           - {label: "Staff",            value: "Staff"}
       - label: "Subtopic"
         name: "subtopic"
