@@ -45,6 +45,11 @@ html[data-color-scheme="dark"] .gdm {
 .gdm-mark svg { flex: none; }
 .gdm-markText { font-weight: 900; letter-spacing: 0.02em; white-space: nowrap; }
 .gdm-markText em { font-style: normal; color: var(--gdm-gold); }
+/* Large lockups (series landing hero) scale with the viewport and may wrap,
+   so the wordmark never clips on phones. */
+.gdmHeroTitle .gdm-mark { font-size: clamp(26px, 8vw, 40px) !important; flex-wrap: wrap; row-gap: 0.15em; max-width: 100%; }
+.gdmHeroTitle .gdm-mark svg { width: 1.4em; height: 1em; }
+.gdmHeroTitle .gdm-markText { white-space: normal; }
 
 /* ── Headline badges ── */
 .gdm-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 14px; }
