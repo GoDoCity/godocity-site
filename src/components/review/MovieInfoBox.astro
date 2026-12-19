@@ -1,0 +1,26 @@
+---
+/** Film details at the top of a review. Every line is optional. */
+import "../../styles/godomovies.css";
+import { filmLabel, filmFacts } from "../../lib/review.js";
+interface Props { review: any; fallbackPoster?: string }
+const { review } = Astro.props;
+const facts = filmFacts(review);
+---
+{review?.filmTitle && (
+  <aside class={`gdm gdm-info ${review.poster ? "" : "noPoster"}`} aria-label="Movie details">
+    {review.poster && <img class="gdm-infoPoster" src={review.poster} alt={`${review.filmTitle} poster`} loading="lazy" decoding="async" />}
+    <div>
+      <p class="gdm-infoKicker">The movie</p>
+      <p class="gdm-infoTitle">{filmLabel(review)}</p>
+      {facts && <p class="gdm-infoFacts">{facts}</p>}
+      {(review.directors.length > 0 || review.cast.length > 0 || review.watchedAt || review.trailerUrl) && (
+        <dl class="gdm-infoList">
+          {review.directors.length > 0 && <><dt>{review.directors.length > 1 ? "Directors" : "Director"}</dt><dd>{review.directors.join(", ")}</dd></>}
+          {review.cast.length > 0 && <><dt>Starring</dt><dd>{review.cast.join(", ")}</dd></>}
+          {review.watchedAt && <><dt>Seen at</dt><dd>{review.watchedAt}</dd></>}
+          {review.trailerUrl && <><dt>Trailer</dt><dd><a class="gdm-infoLink" href={review.trailerUrl} target="_blank" rel="noopener noreferrer">Watch the trailer</a></dd></>}
+        </dl>
+      )}
+    </div>
+  </aside>
+)}

@@ -1,0 +1,40 @@
+---
+/**
+ * Numbered ranking cards. Reusable on any article ("Rankings" field), not only
+ * reviews. `highlight` marks the card whose title matches (the reviewed film).
+ */
+import "../../styles/godomovies.css";
+import { formatRating, ratingPercent } from "../../lib/review.js";
+interface Props { items: any[]; heading?: string; highlight?: string }
+const { items = [], heading = "Rankings", highlight = "" } = Astro.props;
+const norm = (s: string) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const hl = norm(highlight);
+---
+{items.length > 0 && (
+  <section class="gdm gdm-rankings" aria-label={heading}>
+    <h2 class="gdm-sectionHead">{heading}</h2>
+    <ol class="gdm-rankList">
+      {items.map((it) => (
+        <li class={`gdm-rankCard ${hl && norm(it.title) === hl ? "isHighlight" : ""}`} value={it.rank}>
+          <span class="gdm-rankNum" aria-hidden="true">{it.rank}</span>
+          <div>
+            <p class="gdm-rankTitle"><span class="sr-only">#{it.rank}: </span>{it.title}{it.year && <span class="gdm-rankYear"> ({it.year})</span>}</p>
+            {it.text && <p class="gdm-rankText">{it.text}</p>}
+            {typeof it.score === "number" && (
+              <div class="gdm-rankScore">
+                <span>{formatRating(it.score)}/10</span>
+                <div class="gdm-bar" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow={it.score} aria-label={`${formatRating(it.score)} out of 10`}>
+                  <span class="gdm-barFill" style={`width:${ratingPercent(it.score)}%`}></span>
+                </div>
+              </div>
+            )}
+          </div>
+          {it.image && <img class="gdm-rankImg" src={it.image} alt={it.title} loading="lazy" decoding="async" />}
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+<style is:global>
+  .gdm .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>

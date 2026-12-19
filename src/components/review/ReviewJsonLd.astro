@@ -1,0 +1,13 @@
+---
+/** schema.org Review / Movie JSON-LD for a review page. Renders nothing without a film title. */
+import { buildReviewJsonLd } from "../../lib/review.js";
+interface Props { review: any; headline: string; path: string; author: string; authorPath?: string | null; publisher: string; datePublished?: any; image?: string; description?: string }
+const p = Astro.props;
+const origin = (Astro.site?.origin ?? Astro.url.origin).replace(/\/$/, "");
+const ld = buildReviewJsonLd({
+  review: p.review, headline: p.headline, url: origin + p.path, origin,
+  author: p.author, authorUrl: p.authorPath ? origin + p.authorPath : undefined,
+  publisher: p.publisher, datePublished: p.datePublished, image: p.image, description: p.description,
+});
+---
+{ld && <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />}

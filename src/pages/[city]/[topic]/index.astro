@@ -67,6 +67,7 @@ function kickerParts(post) {
    so /daytona/biz/ exists even when no posts are tagged "biz" yet.
    Tag-derived topics beyond the known list are also included.
    "events" is excluded — that segment is owned by [city]/events/index.astro.
+   "movies" likewise belongs to the GoDo at the Movies page, [city]/movies/index.astro.
 ──────────────────────────────────────────────────────────────────────────── */
 export async function getStaticPaths() {
   const all = await getCollection("posts");
@@ -108,7 +109,7 @@ export async function getStaticPaths() {
     for (const tag of (Array.isArray(post.data.tags) ? post.data.tags : [])) {
       const key  = _tagKey(tag);
       const slug = _tagSlug(key);
-      if (slug && slug !== "events" && !map.has(`${city}|||${slug}`)) {
+      if (slug && slug !== "events" && slug !== "movies" && !map.has(`${city}|||${slug}`)) {
         map.set(`${city}|||${slug}`, key);
       }
     }

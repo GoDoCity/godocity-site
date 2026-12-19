@@ -157,11 +157,95 @@ collections:
           - {label: "Spotlight", value: "Spotlight"}
           - {label: "Partner Highlight", value: "Partner Highlight"}
           - {label: "Local Guide", value: "Local Guide"}
+      - label: "Series"
+        name: "series"
+        widget: "select"
+        required: false
+        hint: "Editorial series. GoDo at the Movies adds the series badge and lists the article on the Movies page. Leave empty for ordinary articles."
+        options:
+          - {label: "GoDo at the Movies", value: "godo-at-the-movies"}
+      - label: "Movie review (GoDo at the Movies)"
+        name: "review"
+        widget: "object"
+        required: false
+        collapsed: true
+        hint: "Fill in only for a movie review. Needs at least the Film title; everything else is optional. A review must stay editorial: Sponsorship Tier must be None."
+        fields:
+          - {label: "Film title", name: "filmTitle", widget: "string", required: false}
+          - {label: "Release year", name: "releaseYear", widget: "number", value_type: "int", min: 1888, max: 2100, required: false}
+          - {label: "Score out of 10", name: "rating", widget: "number", value_type: "float", min: 0, max: 10, step: 0.1, required: false, hint: "Optional, e.g. 8.8. Shown near the headline and on the verdict card. Leave empty for no score."}
+          - {label: "Verdict (one line)", name: "verdict", widget: "string", required: false, hint: "Up to 140 characters, e.g. Not perfect, but phenomenal."}
+          - {label: "Verdict summary", name: "verdictSummary", widget: "text", required: false, hint: "Two or three sentences for the verdict card."}
+          - label: "Spoilers"
+            name: "spoilers"
+            widget: "select"
+            required: false
+            hint: "Shown as a badge under the headline. Empty = Spoiler-free."
+            options:
+              - {label: "Spoiler-free", value: "spoiler-free"}
+              - {label: "Mild spoilers", value: "mild"}
+              - {label: "Spoilers ahead", value: "spoilers"}
+          - {label: "Seen at (theater)", name: "watchedAt", widget: "string", required: false}
+          - {label: "Poster", name: "poster", widget: "image", required: false, hint: "Studio poster or still you may use (credit it below in Hero Image Credit if it is the hero)."}
+          - {label: "Director(s)", name: "directors", widget: "list", required: false}
+          - {label: "Starring", name: "cast", widget: "list", required: false, hint: "Three to five names."}
+          - {label: "Runtime (minutes)", name: "runtimeMinutes", widget: "number", value_type: "int", min: 1, max: 1000, required: false}
+          - label: "MPA rating"
+            name: "mpaRating"
+            widget: "select"
+            required: false
+            options: ["G", "PG", "PG-13", "R", "NC-17", "Not rated"]
+          - {label: "Genres", name: "genres", widget: "list", required: false}
+          - {label: "Trailer link", name: "trailerUrl", widget: "string", required: false, hint: "Full https:// link."}
+          - label: "Where to see it (showtime links)"
+            name: "showtimes"
+            widget: "list"
+            required: false
+            hint: "Local theaters' own pages for this film. Plain links only: no affiliate codes, and theaters never pay to be listed."
+            fields:
+              - {label: "Theater", name: "theater", widget: "string"}
+              - {label: "Link", name: "url", widget: "string", hint: "Full https:// link to the theater's page for this film."}
+              - {label: "Note", name: "note", widget: "string", required: false, hint: "e.g. IMAX, Dolby, choose the Palm Coast location"}
+      - {label: "Rankings heading", name: "rankingsHeading", widget: "string", required: false, hint: "Title above the ranking cards, e.g. My Avengers Rankings. Default: Rankings."}
+      - label: "Rankings (numbered cards)"
+        name: "rankings"
+        widget: "list"
+        required: false
+        hint: "Optional numbered cards shown after the article. Works on any article. A reviewed film's own card is highlighted."
+        summary: "#{{fields.rank}} {{fields.title}}"
+        fields:
+          - {label: "Rank", name: "rank", widget: "number", value_type: "int", min: 1, max: 100}
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Year", name: "year", widget: "number", value_type: "int", min: 1888, max: 2100, required: false}
+          - {label: "Short text", name: "text", widget: "text", required: false}
+          - {label: "Score out of 10", name: "score", widget: "number", value_type: "float", min: 0, max: 10, step: 0.1, required: false}
+          - {label: "Image", name: "image", widget: "image", required: false}
       - {label: "Tags", name: "tags", widget: "list", required: false}
       - {label: "Description", name: "description", widget: "text", required: false}
       - {label: "Thumbnail", name: "thumbnail", widget: "image", required: false, hint: "Small image for list views (optional). Falls back to Hero Image if not set."}
       - {label: "Inline Photo Display", name: "imageDisplay", widget: "select", required: false, default: "fill", options: [{label: "Fill — crop to a uniform 16:10 frame (default)", value: "fill"}, {label: "Fit — show the whole photo inside the frame", value: "fit"}, {label: "Original — keep each photo's own shape", value: "original"}], hint: "How photos inside the Body are framed. Fill suits most photos; Fit is for promos, posters and flyers with text near the edges; Original for tall or unusual shapes. One photo can differ: end its alt text with {fit}, {original} or {fill}."}
       - {label: "Hero Image", name: "heroImage", widget: "image", required: false}
+      - label: "Hero Image Credit"
+        name: "heroCredit"
+        widget: "object"
+        required: false
+        collapsed: true
+        hint: "Who made the hero image, where it came from and why we may use it. Shown under the hero."
+        fields:
+          - {label: "Credit", name: "credit", widget: "string", required: false, hint: "e.g. Marvel Studios, or the photographer's name"}
+          - {label: "Source", name: "source", widget: "string", required: false, hint: "e.g. Disney press kit"}
+          - {label: "Source link", name: "sourceUrl", widget: "string", required: false}
+          - label: "Usage permission"
+            name: "permission"
+            widget: "select"
+            required: false
+            options:
+              - {label: "Our photo", value: "owned"}
+              - {label: "Licensed", value: "licensed"}
+              - {label: "Publicity / press kit", value: "press-kit"}
+              - {label: "Used with permission", value: "permission"}
+              - {label: "Creative Commons", value: "cc"}
+              - {label: "Public domain", value: "public-domain"}
       - {label: "City", name: "city", widget: "hidden", default: "daytona"}
       - {label: "Featured", name: "featured", widget: "boolean", required: false, default: false}
       - {label: "Newsletter: Relevant Until", name: "relevantUntil", widget: "datetime", required: false, date_format: "YYYY-MM-DD", time_format: false, hint: "Optional, newsletter only. Last edition date this article may lead the newsletter (e.g. 2026-12-24 for a Christmas guide). After it, it is never picked as a lead, automatically or from a Newsletter Block. Doesn't change the website or the Featured page."}
@@ -956,6 +1040,26 @@ collections:
       - {label: "Image Alt Text", name: "imgAlt", widget: "string", required: false}
       - {label: "CTA Button Text", name: "ctaText", widget: "string", required: false, default: "Learn more"}
       - {label: "CTA Link URL", name: "ctaHref", widget: "string"}
+
+  # ── Series pages ──────────────────────────────────────────────────────────
+  # Intro copy for editorial series landing pages (/movies/ and /<city>/movies/).
+  # One JSON file; each series is a block in it. Market-independent.
+  - name: "series-pages"
+    label: "Series pages"
+    files:
+      - name: "series"
+        label: "Series pages"
+        file: "src/data/series.json"
+        fields:
+          - label: "GoDo at the Movies"
+            name: "godo-at-the-movies"
+            widget: "object"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Tagline", name: "tagline", widget: "string", required: false}
+              - {label: "Intro", name: "intro", widget: "text", required: false}
+              - {label: "Header image", name: "image", widget: "image", required: false, hint: "Wide image behind the page header (optional)."}
+              - {label: "Independence note", name: "independenceNote", widget: "text", required: false, hint: "Shown on the verdict card and the series page."}
 
   - name: "journalists"
     label: "Journalists"
