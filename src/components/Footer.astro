@@ -3,14 +3,20 @@
  * Footer should ONLY render in the true page footer.
  * If you see this at the top, Footer is being rendered somewhere else (Header or post template).
  */
-import { getShortName } from "../lib/cityConfigs.js";
+import { getShortName, allCitySlugs } from "../lib/cityConfigs.js";
 
 const year = new Date().getFullYear();
 
-const rawBase = Astro.props?.cityBase ? String(Astro.props.cityBase).trim() : "";
-const cityBase = rawBase ? `/${rawBase.replace(/^\/+/, "").replace(/\/+$/, "")}` : "/daytona";
+// The market comes from the cityBase prop, or else from the URL's first
+// segment when it is a configured market (/asheville/…). Never from the page
+// title: that made the footer read "Avengers: Doomsday … is part of the
+// GoDoCity network" on article pages.
+const rawBase = Astro.props?.cityBase ? String(Astro.props.cityBase).trim().replace(/^\/+/, "").replace(/\/+$/, "") : "";
+const firstSegment = String(Astro.url?.pathname ?? "").split("/").filter(Boolean)[0]?.toLowerCase() ?? "";
+const marketSlug = rawBase || (allCitySlugs.includes(firstSegment) ? firstSegment : "");
+const cityBase = marketSlug ? `/${marketSlug}` : "/daytona";
 
-const siteName = Astro.props?.title ?? (rawBase ? `GoDo${getShortName(rawBase)}` : "GoDoCity");
+const siteName = marketSlug ? `GoDo${getShortName(marketSlug).replace(/\s+/g, "")}` : "GoDoCity";
 ---
 
 <footer class="siteFooter">
