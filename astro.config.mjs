@@ -4,6 +4,9 @@ import { existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import rehypeEditorialImages from "./src/lib/rehype-editorial-images.mjs";
+import seoFiles from "./src/integrations/seo-files.mjs";
+import { CITY_CONFIGS } from "./src/lib/cityConfigs.js";
+import { brandFor } from "./src/lib/seo/site.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -123,5 +126,6 @@ export default defineConfig({
   markdown: {
     rehypePlugins: rehypeEditorialImages, // [rehype-raw, editorial images]
   },
-  integrations: [generateRedirects(), emailJpegTwins()],
+  // seoFiles runs after generateRedirects: it skips _redirects sources.
+  integrations: [generateRedirects(), seoFiles({ markets: new Set(Object.keys(CITY_CONFIGS)), brandFor }), emailJpegTwins()],
 });

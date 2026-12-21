@@ -117,6 +117,16 @@ const CK_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
 <Base
   title={data.title}
   cityBase={city}
+  description={(data as any).description || (data as any).intro}
+  image={(data as any).image || (data as any).heroImage}
+  article={{
+    headline: data.title,
+    description: (data as any).description || (data as any).intro,
+    image: (data as any).image || (data as any).heroImage,
+    published: rawDate,
+    authorName: (data as any).author,
+    section: "Guides",
+  }}
 >
 <div class="pageWrap">
 

@@ -1,0 +1,52 @@
+# robots.txt for https://godocity.com
+#
+# Search engines and AI search/answer tools may crawl and index public pages.
+# Our content may NOT be used to train or fine-tune AI models.
+#
+# Content signals (https://contentsignals.org):
+#   search=yes   — build a search index and show links and short excerpts
+#   ai-input=yes — use pages to ground AI search answers, with attribution
+#   ai-train=no  — no AI model training or fine-tuning
+#
+# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF
+# RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT
+# AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*/vibe-check/admin/
+Disallow: /*?email=
+Disallow: /*&email=
+
+# Crawlers that collect content for AI model training only.
+# Their companies' search and user-triggered agents (OAI-SearchBot,
+# ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Googlebot,
+# Bingbot, Applebot) are not listed here and fall under the rules above.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+Sitemap: https://godocity.com/sitemap-index.xml
