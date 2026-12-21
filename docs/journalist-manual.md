@@ -15,7 +15,7 @@ click in Sveltia, not how the code works.
 1. [The GoDo editorial workflow at a glance](#1-the-godo-editorial-workflow-at-a-glance)
 2. [Signing in to Sveltia CMS](#2-signing-in-to-sveltia-cms) *(to be written)*
 3. [Writing an article](#3-writing-an-article) *(to be written)*
-4. [Photos inside an article (Body)](#4-photos-inside-an-article-body)
+4. [Photos inside an article (Body)](#4-photos-inside-an-article-body), including [permission and relevance](#permission-and-relevance-every-photo-every-placement) and [file photos in the newsletter](#file-photos-in-the-newsletter)
 5. [Guides, DIY guides and The Find](#5-guides-diy-guides-and-the-find) *(to be written)*
 6. [Events](#6-events) *(to be written)*
 7. [Newsroom leads and curated links](#7-newsroom-leads-and-curated-links) *(to be written)*
@@ -122,6 +122,54 @@ The Hard Rock promo is a wide 2:1 banner with "EAT, ROCK & BE Merry!" running
 to its left edge. On **Fill**, the 16:10 frame cut off the "E" of "EAT". It
 now uses **Original** (`data-display="original"`), so the whole banner shows
 at its real size. The other photos in the article stay on Fill.
+
+### Permission and relevance (every photo, every placement)
+
+These rules apply to every photo GoDo publishes, in every market: in an
+article, on a page, in a newsletter block and in the automated newsletter.
+
+1. **Permission first.** Publish a photo only when we have documented
+   permission to use it. Record five things: who holds the rights (the
+   photographer or organization), the basis (staff photo, licensed, written
+   permission), who confirmed it, the date, and where the evidence is kept
+   (the email, contract or file). "It was on their website" or "they posted
+   it on Facebook" is not permission. Another outlet's photo is never ours
+   to reuse, even with a credit line.
+2. **Relevant, not merely available.** A photo must show what the story is
+   about: the people, place or event in it. A good-looking local photo
+   that is about something else misleads readers. Do not use a concert
+   crowd on a flooding story or a beach sunset on a crime story.
+3. **No stock photos on hard news.** Weather emergencies, crashes, crimes,
+   fires and other public-safety stories run only with a photo of the
+   actual scene or subject, never a file photo.
+4. **No photo is fine.** A story without a photograph is always acceptable,
+   and it is better than one with the wrong photograph. Leave the image
+   field empty.
+
+### File photos in the newsletter
+
+When the newsletter's lead story has no photo we may use, the builder can
+show a **File photo** (captioned "File photo") from GoDo's own photo bank,
+`public/images/newsletter-fallbacks/photos.json` in the godoevents-site
+repository. It follows the rules above automatically:
+
+- A bank photo is used **only if its permission record is complete**
+  (holder, basis, confirmed by, date, record). An entry without one is
+  skipped. To pull a photo without deleting it, set `"enabled": false`.
+- Each bank photo lists the story **topics** it fits and the **subjects**
+  a story must mention (for example "Bandshell"). The builder uses it only
+  when the lead matches both.
+- Weather and public-safety leads **never** get a file photo.
+- If no bank photo fits, the lead runs **without a photo**.
+
+To add a photo to the bank, send the editor the photo (at least 1,200 px
+wide), its alt text, the topics and subjects it fits, and its permission
+record. The run log says why each bank photo was or wasn't used
+("not eligible: no documented publication permission").
+
+**Current status (21 Dec 2026):** the only bank photo, a sunset concert
+crowd at the Daytona Beach Bandshell, is **disabled** until its publication
+permission is documented. Until then the newsletter uses no file photos.
 
 ## 5. Guides, DIY guides and The Find
 
@@ -232,3 +280,7 @@ manual apply to every market.*
 - **2026-12-18:** Section 9: choosing an author, profile roles, the
   Film & Entertainment contributor, the Culture → Cinema subtopic and planned
   GoDo at the Movies reviews.
+- **2026-12-21:** Section 4: permission and relevance rules for every
+  photo; file photos in the newsletter (permission record required, must fit
+  the story, never on hard news, no photo when none fits). Bandshell file
+  photo disabled until its permission is documented.
