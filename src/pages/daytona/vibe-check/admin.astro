@@ -7,8 +7,9 @@
  * which requires the ADMIN_TOKEN. The page itself holds no secrets, so serving
  * it publicly is safe — it's noindexed and does nothing without the token.
  *
- * Adjustments are logged +/- offsets on top of real votes; real votes are never
- * edited. "Undo" posts the opposite offset so the log stays complete.
+ * Public poll results show actual recorded votes only (since 21 Dec 2026).
+ * The manual adjustment log is shown read-only for auditing; it is never
+ * deleted, and new adjustments are no longer accepted.
  */
 import { allCitySlugs, getVibeCheck, getDisplayName } from "../../../lib/cityConfigs.js";
 import { VIBE_CATEGORIES } from "../../../lib/vibeBoard.js";
@@ -47,7 +48,7 @@ const polls = allCitySlugs
     </div>
 
     <div data-panel="poll">
-    <p class="hint">Adjustments are logged offsets on top of real votes. Real votes are never changed.</p>
+    <p class="hint">Readers see actual recorded votes only. Earlier manual adjustments are listed below for auditing; they no longer change public results.</p>
 
     <section class="panel" data-auth>
       <label>Poll
@@ -72,18 +73,14 @@ const polls = allCitySlugs
       <h2>Counts <span class="sub" data-totals></span></h2>
       <table>
         <thead>
-          <tr><th>Option</th><th>Real</th><th>Offset</th><th>Shown</th><th>Adjust</th></tr>
+          <tr><th>Option</th><th>Actual votes (shown publicly)</th><th>Historical offset (not shown)</th><th>Shown before 21 Dec</th></tr>
         </thead>
         <tbody data-rows></tbody>
       </table>
-      <label>Note for this change (optional)
-        <input type="text" data-note maxlength="500" placeholder="e.g. removed duplicate votes from one IP" />
-      </label>
-
-      <h2>Adjustment log</h2>
+      <h2>Adjustment history (audit, read-only)</h2>
       <table>
         <thead>
-          <tr><th>When</th><th>Option</th><th>Delta</th><th>Note</th><th></th></tr>
+          <tr><th>When</th><th>Option</th><th>Delta</th><th>Note</th></tr>
         </thead>
         <tbody data-log></tbody>
       </table>
@@ -122,7 +119,6 @@ const polls = allCitySlugs
     const customPollEl = $<HTMLInputElement>("[data-custom-poll]");
     const customOptsEl = $<HTMLTextAreaElement>("[data-custom-opts]");
     const msgEl = $("[data-msg]");
-    const noteEl = $<HTMLInputElement>("[data-note]");
 
     // Per-tab convenience only — the token is never written to localStorage.
     try { tokenEl.value = sessionStorage.getItem("vibe-admin-token") ?? ""; } catch {}
@@ -179,20 +175,9 @@ const polls = allCitySlugs
       }
     }
 
-    async function adjust(pollId: string, option: string, delta: number, note: string) {
-      msgEl.textContent = "Saving…";
-      try {
-        await api("POST", "", { poll_id: pollId, option_label: option, delta, note });
-        noteEl.value = "";
-        await load();
-      } catch (err) {
-        msgEl.textContent = `Error: ${(err as Error).message}`;
-      }
-    }
-
     function render(pollId: string, d: any) {
       $("[data-totals]").textContent =
-        `— ${d.real_total} real votes · ${d.displayed_total} shown`;
+        `— ${d.real_total} actual votes (shown publicly) · ${d.previously_shown_total ?? d.displayed_total} shown before 21 Dec`;
 
       const rows = $("[data-rows]");
       rows.replaceChildren();
@@ -203,25 +188,8 @@ const polls = allCitySlugs
           cell(option),
           cell(d.real[option] ?? 0),
           cell(offset > 0 ? `+${offset}` : offset),
-          cell(d.displayed[option] ?? 0),
+          cell((d.previously_shown ?? d.displayed)[option] ?? 0),
         );
-        const td = document.createElement("td");
-        td.className = "adjust";
-        const input = document.createElement("input");
-        input.type = "number";
-        input.step = "1";
-        input.placeholder = "±";
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = "Apply";
-        btn.addEventListener("click", () => {
-          const delta = Number(input.value);
-          if (!Number.isInteger(delta) || delta === 0) { msgEl.textContent = "Enter a non-zero whole number."; return; }
-          if (!confirm(`${delta > 0 ? "Add" : "Remove"} ${Math.abs(delta)} vote(s) ${delta > 0 ? "to" : "from"} "${option}"?`)) return;
-          adjust(pollId, option, delta, noteEl.value.trim());
-        });
-        td.append(input, btn);
-        tr.append(td);
         rows.append(tr);
       }
 
@@ -229,8 +197,8 @@ const polls = allCitySlugs
       log.replaceChildren();
       if (!d.adjustments.length) {
         const tr = document.createElement("tr");
-        const td = cell("No adjustments yet.");
-        td.colSpan = 5;
+        const td = cell("No adjustments recorded.");
+        td.colSpan = 4;
         tr.append(td);
         log.append(tr);
       }
@@ -242,16 +210,6 @@ const polls = allCitySlugs
           cell(a.delta > 0 ? `+${a.delta}` : a.delta),
           cell(a.note ?? ""),
         );
-        const td = document.createElement("td");
-        const undo = document.createElement("button");
-        undo.type = "button";
-        undo.textContent = "Undo";
-        undo.addEventListener("click", () => {
-          if (!confirm(`Post a ${-a.delta > 0 ? "+" : ""}${-a.delta} offset to reverse #${a.id}?`)) return;
-          adjust(pollId, a.option_label, -a.delta, `undo #${a.id}`);
-        });
-        td.append(undo);
-        tr.append(td);
         log.append(tr);
       }
 
@@ -398,8 +356,6 @@ const polls = allCitySlugs
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
     th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-    td.adjust { display: flex; gap: 6px; }
-    td.adjust input { width: 80px; }
     td button { padding: 6px 10px; font-size: 13px; }
     [hidden] { display: none !important; }
 

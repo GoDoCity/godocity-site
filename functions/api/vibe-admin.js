@@ -4,10 +4,13 @@
  * vote counts. Used by src/pages/daytona/vibe-check/admin.astro.
  *
  * Endpoint : GET  /api/vibe-admin?poll=<pollId>&option=<label>&option=<label>…
- *              → real vote counts per option, summed offsets, displayed totals,
- *                and the full adjustment log for the poll.
- *            POST /api/vibe-admin   (JSON: { poll_id, option_label, delta, note })
- *              → appends one offset row to vibe_check_adjustments.
+ *              → actual vote counts per option (what the public poll shows),
+ *                the historical offsets, and the full adjustment log (audit).
+ *            POST /api/vibe-admin   → 410: retired 21 Dec 2026.
+ *
+ * Since 21 Dec 2026 public results show actual recorded votes only. Offsets in
+ * vibe_check_adjustments no longer change what readers see, so new ones are
+ * refused; the existing log is kept unchanged for auditing (never deleted).
  * Auth     : Authorization: Bearer <ADMIN_TOKEN>
  *
  * Real votes (vibe_check_votes) are never modified — every change is a logged
@@ -46,9 +49,13 @@ export async function onRequestGet({ request, env }) {
     }));
     const realTotal = await sbCount(env, `vibe_check_votes?question_text=eq.${enc(pollId)}`);
 
+    // Public results = actual votes. "previously_shown" is what readers saw
+    // while offsets were applied (before 21 Dec 2026), for the audit view only.
     const displayed = {};
+    const previouslyShown = {};
     for (const label of labels) {
-      displayed[label] = Math.max(0, (real[label] ?? 0) + (offsets[label] ?? 0));
+      displayed[label] = real[label] ?? 0;
+      previouslyShown[label] = Math.max(0, (real[label] ?? 0) + (offsets[label] ?? 0));
     }
 
     return jsonResponse({
@@ -60,6 +67,9 @@ export async function onRequestGet({ request, env }) {
       offsets,
       displayed,
       displayed_total: Object.values(displayed).reduce((a, b) => a + b, 0),
+      previously_shown: previouslyShown,
+      previously_shown_total: Object.values(previouslyShown).reduce((a, b) => a + b, 0),
+      public_counts: "actual",
       adjustments,
     });
   } catch (err) {
@@ -70,6 +80,11 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   const denied = checkAuth(request, env);
   if (denied) return denied;
+  // Retired: public results show actual votes only, so an offset would only add
+  // a misleading log row. The handler below is kept for reference and history.
+  if (env.VIBE_ADJUSTMENTS_ENABLED !== "true") {
+    return jsonResponse({ ok: false, error: "Adjustments are retired: public results show actual votes only. The history is kept read-only." }, 410);
+  }
 
   let body;
   try {
