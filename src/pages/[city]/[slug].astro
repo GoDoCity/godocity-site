@@ -9,6 +9,15 @@ import { getCollection, render } from "astro:content";
 import { isStaffAuthor } from "../../lib/authors";
 import ArticleSidebar from "../../components/ArticleSidebar.astro";
 import { getDisplayName, getShortName } from "../../lib/cityConfigs.js";
+import ReviewBadges from "../../components/review/ReviewBadges.astro";
+import MovieInfoBox from "../../components/review/MovieInfoBox.astro";
+import RankingCards from "../../components/review/RankingCards.astro";
+import VerdictCard from "../../components/review/VerdictCard.astro";
+import Showtimes from "../../components/review/Showtimes.astro";
+import ImageCredit from "../../components/review/ImageCredit.astro";
+import ReviewJsonLd from "../../components/review/ReviewJsonLd.astro";
+import seriesData from "../../data/series.json";
+import { seriesInfo } from "../../lib/review.js";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
@@ -97,6 +106,16 @@ try {
 
 const pageCity = city.toLowerCase().trim();
 
+/* GoDo at the Movies / editorial series (all optional; see src/lib/review.js).
+   Editorial independence: no "Presented by" sponsor card on a review. */
+const review = data.review;
+const series = seriesInfo(data.series);
+const seriesHref = series ? `/${pageCity}/${series.path}/` : undefined;
+const rankings = data.rankings ?? [];
+const authorHref = isStaffAuthor(authorName) ? null : `/journalists/${authorSlug}/`;
+const postPath = `/${pageCity}/${post.slug.split("/").pop()}/`;
+if (review) sponsor = null;
+
 
 /* ── "More from" articles: same city, exclude current, newest first ── */
 const currentSlug = post.slug;
@@ -163,6 +182,7 @@ const CK_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
               ? <span class="bylineAuthor">{authorName}</span>
               : <a class="bylineAuthor" href={`/journalists/${authorSlug}/`}>{authorName}</a>}
           </p>
+          <ReviewBadges review={review} series={data.series} seriesHref={seriesHref} />
         </header>
 
         {data.description && (
@@ -176,10 +196,24 @@ const CK_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
               onerror="this.closest('.heroWrap').style.display='none'" />
           </div>
         )}
+        {heroImg && <ImageCredit credit={data.heroCredit} />}
+
+        {review && <MovieInfoBox review={review} />}
 
         <div class="articleBody prose">
           <Content />
         </div>
+
+        <RankingCards items={rankings} heading={data.rankingsHeading || "Rankings"} highlight={review?.filmTitle} />
+        {review && (
+          <>
+            <VerdictCard review={review} author={authorName} authorHref={authorHref}
+              note={series ? seriesData[series.id]?.independenceNote : undefined} showMark={!!series} />
+            <Showtimes items={review.showtimes} marketName={cityShort} filmTitle={review.filmTitle} />
+            <ReviewJsonLd review={review} headline={data.title} path={postPath} author={authorName} authorPath={authorHref}
+              publisher={`GoDo${cityShort}`} datePublished={pubDateRaw} image={heroImg} description={data.description} />
+          </>
+        )}
 
         {sponsor && (
           <div class="articleSponsor" role="complementary"

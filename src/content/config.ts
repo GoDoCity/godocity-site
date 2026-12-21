@@ -1,5 +1,6 @@
 // src/content/config.ts
 import { defineCollection, z } from "astro:content";
+import { seriesSchema, reviewSchema, rankingsSchema, imageCreditSchema, checkReviewIndependence } from "../lib/review.js";
 
 // The "Official Roster" - Add new names here as they join the team!
 const authorEnum = z.enum([
@@ -46,7 +47,15 @@ const posts = defineCollection({
       lat:     z.number().optional(),
       lng:     z.number().optional(),
     })).optional(),
-  }),
+    // Editorial series (GoDo at the Movies…), the optional movie review group,
+    // reusable ranking cards and the hero image's credit/permission. Schemas
+    // live in src/lib/review.js so tests can run them outside Astro.
+    series:     seriesSchema,
+    review:     reviewSchema,
+    rankingsHeading: z.preprocess((v) => (v === "" || v === null ? undefined : v), z.string().optional()),
+    rankings:   rankingsSchema,
+    heroCredit: imageCreditSchema,
+  }).superRefine(checkReviewIndependence),
 });
 
 const guides = defineCollection({

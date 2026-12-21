@@ -3,6 +3,16 @@ import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
 import { isStaffAuthor } from "../../../lib/authors";
 import ArticleSidebar from "../../../components/ArticleSidebar.astro";
+import ReviewBadges from "../../../components/review/ReviewBadges.astro";
+import MovieInfoBox from "../../../components/review/MovieInfoBox.astro";
+import RankingCards from "../../../components/review/RankingCards.astro";
+import VerdictCard from "../../../components/review/VerdictCard.astro";
+import Showtimes from "../../../components/review/Showtimes.astro";
+import ImageCredit from "../../../components/review/ImageCredit.astro";
+import ReviewJsonLd from "../../../components/review/ReviewJsonLd.astro";
+import seriesData from "../../../data/series.json";
+import { seriesInfo } from "../../../lib/review.js";
+import { getShortName } from "../../../lib/cityConfigs.js";
 
 /* Featured flag normalization */
 function isFeatured(post) {
@@ -145,6 +155,14 @@ const subtopicKey   = tagKey(subtopicRaw);
 const subtopicSlug  = tagSlugFromKey(subtopicKey);
 const subtopicLabel = tagLabelFromKey(subtopicKey).toUpperCase();
 
+/* GoDo at the Movies / editorial series (all optional; see src/lib/review.js) */
+const review = post.data.review;
+const series = seriesInfo(post.data.series);
+const seriesHref = series ? `/daytona/${series.path}/` : undefined;
+const rankings = post.data.rankings ?? [];
+const authorHref = isStaffAuthor(author) ? null : `/daytona/journalists/${authorSlug}/`;
+const postPath = `/daytona/posts/${post.slug.split("/").pop()}/`;
+
 ---
 
 <Base title={title} subtitle={subtitle} cityBase="daytona">
@@ -174,6 +192,8 @@ const subtopicLabel = tagLabelFromKey(subtopicKey).toUpperCase();
               : <a class="bylineAuthor" href={`/daytona/journalists/${authorSlug}/`}>{author}</a>}
           </p>
 
+          <ReviewBadges review={review} series={post.data.series} seriesHref={seriesHref} />
+
           {post.data.description && (
             <p class="postDek">{post.data.description}</p>
           )}
@@ -182,10 +202,24 @@ const subtopicLabel = tagLabelFromKey(subtopicKey).toUpperCase();
             <img class="heroFull" src={hero} alt={post.data.title ?? "Post image"} loading="eager" decoding="async"
               onerror={`this.src='${FALLBACK_IMG}';this.onerror=null;`} />
           </figure>
+          <ImageCredit credit={post.data.heroCredit} />
+
+          {review && <MovieInfoBox review={review} />}
 
           <article class="postBody" id="post-body" data-toc={showTableOfContents ? "true" : "false"}>
             <Content />
           </article>
+
+          <RankingCards items={rankings} heading={post.data.rankingsHeading || "Rankings"} highlight={review?.filmTitle} />
+          {review && (
+            <>
+              <VerdictCard review={review} author={author} authorHref={authorHref}
+                note={series ? seriesData[series.id]?.independenceNote : undefined} showMark={!!series} />
+              <Showtimes items={review.showtimes} marketName={getShortName("daytona")} filmTitle={review.filmTitle} />
+              <ReviewJsonLd review={review} headline={title} path={postPath} author={author} authorPath={authorHref}
+                publisher={`GoDo${getShortName("daytona")}`} datePublished={pub} image={hero} description={post.data.description} />
+            </>
+          )}
 
           {relatedPosts.length > 0 && (
             <div class="relatedWrap">

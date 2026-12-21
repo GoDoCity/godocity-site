@@ -1,0 +1,20 @@
+---
+/**
+ * Local theater / showtime links the editor entered. Plain links chosen by the
+ * editor: no affiliate codes, no paid placement.
+ */
+import "../../styles/godomovies.css";
+interface Props { items: any[]; marketName?: string; filmTitle?: string }
+const { items = [], marketName = "", filmTitle = "" } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="gdm gdm-showtimes" aria-label="Showtimes">
+    <h2>{filmTitle ? `Where to see ${filmTitle}` : "Where to see it"}{marketName && ` in ${marketName}`}</h2>
+    <ul class="gdm-showList">
+      {items.map((s) => (
+        <li><a class="gdm-showLink" href={s.url} target="_blank" rel="noopener noreferrer">{s.theater}{s.note && <span>{s.note}</span>}</a></li>
+      ))}
+    </ul>
+    <p class="gdm-showNote">Showtimes change: check with the theater. Links are for convenience; theaters don't pay to be listed.</p>
+  </section>
+)}
