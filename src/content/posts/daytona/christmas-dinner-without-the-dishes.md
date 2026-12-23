@@ -237,6 +237,6 @@ And don't forget to show a little extra appreciation to the folks working on Chr
 
 However you spend the holiday, we hope it's filled with good food, good company and a whole lot fewer dishes.
 
-It's been quite a year for the Greater Daytona Beach dining scene. If you missed our 2026 Restaurant Roundup earlier this month, take a look at the new restaurants that have been popping up around town. In the meantime, here's who's doing the cooking this Christmas. [https://godocity-site.pages.dev/daytona/posts/restaurant-roundup-meet-your-new-favorite-greater-daytona-beach-restaurant/](https://godocity-site.pages.dev/daytona/posts/restaurant-roundup-meet-your-new-favorite-greater-daytona-beach-restaurant/)
+It's been quite a year for the Greater Daytona Beach dining scene. If you missed our 2026 Restaurant Roundup earlier this month, take a look at the new restaurants that have been popping up around town. In the meantime, here's who's doing the cooking this Christmas. [https://godocity.com/daytona/posts/restaurant-roundup-meet-your-new-favorite-greater-daytona-beach-restaurant/](https://godocity.com/daytona/posts/restaurant-roundup-meet-your-new-favorite-greater-daytona-beach-restaurant/)
 
 Merry Christmas from all of us at GoDoDaytona!
