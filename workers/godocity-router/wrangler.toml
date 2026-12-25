@@ -1,0 +1,22 @@
+# godocity-router — see src/index.ts and README.md.
+#
+# NOT DEPLOYED. Deploying and adding the route need the owner's approval
+# (release 3 of the SEO launch plan). Run wrangler from THIS folder: the
+# godoevents-site root .env holds a DNS-only token that breaks Worker deploys.
+name = "godocity-router"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Enabled at release 3, after a test on a non-production route:
+# routes = [{ pattern = "godocity.com/*", zone_name = "godocity.com" }]
+
+[vars]
+# A dedicated, noindexed host for the events Pages project, so the Worker
+# never fetches a *.pages.dev URL that will itself redirect to godocity.com.
+# Until that custom domain exists, https://godoevents-site.pages.dev works.
+EVENTS_ORIGIN = "https://godoevents-site.pages.dev"
+EVENT_MARKETS = "daytona"
+PUBLIC_HOST = "godocity.com"
+# Future engagement pages on godoevents-site (games, quizzes): add "/<name>/".
+ENGAGEMENT_PREFIXES = ""
