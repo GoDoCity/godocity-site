@@ -205,9 +205,10 @@ const isDev = import.meta.env.DEV;
     showResultsView(card);
   }
 
-  // Real votes (vibe_check_votes) plus admin offsets (vibe_check_adjustments).
-  // Offsets are clamped so no option displays below zero. If the adjustments
-  // table is missing or unreadable the poll falls back to real votes only.
+  // Actual recorded votes only (vibe_check_votes). Manual offsets in
+  // vibe_check_adjustments are NOT added: since 21 Dec 2026 public results show
+  // real votes only, and the adjustment history stays in the database for the
+  // Vibe Admin audit view (functions/api/vibe-admin.js).
   // Per-option exact HEAD counts, so totals aren't capped by the REST API's
   // default 1000-row response limit.
   async function fetchCounts(card: Element, pollId: string) {
@@ -215,15 +216,12 @@ const isDev = import.meta.env.DEV;
     const labels = [...card.querySelectorAll<HTMLElement>("[data-result-row]")]
       .map((row) => row.dataset.label ?? "")
       .filter(Boolean);
-    const [voteCounts, adj] = await Promise.all([
-      Promise.all(labels.map((label) =>
-        sb.from("vibe_check_votes")
-          .select("*", { count: "exact", head: true })
-          .eq("question_text", pollId)
-          .eq("option_selected", label)
-      )),
-      sb.from("vibe_check_adjustments").select("option_label, delta").eq("poll_id", pollId),
-    ]);
+    const voteCounts = await Promise.all(labels.map((label) =>
+      sb.from("vibe_check_votes")
+        .select("*", { count: "exact", head: true })
+        .eq("question_text", pollId)
+        .eq("option_selected", label)
+    ));
 
     const counts: Record<string, number> = {};
     let realVotes = 0;
@@ -232,15 +230,6 @@ const isDev = import.meta.env.DEV;
       counts[labels[i]] = count ?? 0;
       realVotes += count ?? 0;
     });
-    const offsets: Record<string, number> = {};
-    if (!adj.error) {
-      (adj.data ?? []).forEach((row) => {
-        offsets[row.option_label] = (offsets[row.option_label] ?? 0) + row.delta;
-      });
-    }
-    for (const label of labels) {
-      counts[label] = Math.max(0, counts[label] + (offsets[label] ?? 0));
-    }
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
     return { counts, realVotes, total };
   }
