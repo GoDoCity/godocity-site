@@ -36,7 +36,7 @@ _Event information last reviewed December 28, 2026._
 
 ### New Year's Eve on Main Street — Daytona Beach
 
-<figure><img src="/images/db-nye-ai-enhanced.png" alt=""><figcaption>AI-enhanced illustrative image. Photo courtesy of GoDoDaytona staff</figcaption></figure>
+<figure><img src="/images/db-nye-ai-enhanced.png" alt=""><figcaption>Photo courtesy of GoDoDaytona staff</figcaption></figure>
 
 Daytona Beach's biggest New Year's Eve street celebration returns for its 20th year, closing Main Street between Atlantic Avenue and Peninsula Drive to vehicle traffic and turning it into one enormous pedestrian party.
 
@@ -408,7 +408,7 @@ The public celebration at Artisan Alley Garage includes a costume contest, live 
 
 ### New Year's Eve Beach Campfires — Daytona Beach
 
-![{original}](/images/db-bonfire-nsb.webp)
+<figure><img src="/images/db-bonfire-nsb.webp" alt="{original}"><figcaption>Image courtesy DB-Bonfire-NSB</figcaption></figure>
 
 Instead of watching the fireworks from Main Street, you can spend the evening around a reserved beach bonfire near the Daytona Beach Pier.
 
