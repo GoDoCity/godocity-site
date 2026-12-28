@@ -408,7 +408,7 @@ The public celebration at Artisan Alley Garage includes a costume contest, live 
 
 ### New Year's Eve Beach Campfires — Daytona Beach
 
-<figure><img src="/images/db-bonfire-nsb.webp" alt="{original}"><figcaption>Image courtesy DB-Bonfire-NSB</figcaption></figure>
+<figure><img src="/images/db-bonfire-nsb.webp" alt="{fill}"><figcaption>Image courtesy DB-Bonfire-NSB</figcaption></figure>
 
 Instead of watching the fireworks from Main Street, you can spend the evening around a reserved beach bonfire near the Daytona Beach Pier.
 
