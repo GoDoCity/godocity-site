@@ -13,9 +13,9 @@ tags:
   - Live Music
   - Family Activities
 description: From fireworks over the Atlantic and a midnight surfboard drop to waterfront dining, live music and celebrations for those who can't quite make it to midnight, here's where to spend the final hours of 2026.
-thumbnail: /images/hammock-nye-2027.webp
-imageDisplay: fill
-heroImage: /images/july-4-2017-4.jpg
+thumbnail: /images/july-4-2017-4.jpg
+imageDisplay: fit
+heroImage: /images/hammock-nye-2027.webp
 city: daytona
 featured: true
 relevantUntil: ''
