@@ -123,7 +123,7 @@ The early celebration includes food, arcade credits and unlimited play on eligib
 
 ### Neon Party at Main Street Station — Daytona Beach
 
-<figure><img src="/images/main-st-station-nye.webp" alt=""><figcaption>Photo courtesy Main Street Station</figcaption></figure>
+<figure><img src="/images/main-st-station-nye.webp" alt="{original}"><figcaption>Photo courtesy Main Street Station</figcaption></figure>
 
 Pull out those neon shirts and glow bracelets. Main Street Station is hosting Papa Wheelee on its main stage and DJ Sparky for an evening of live music and dancing in the middle of Daytona's street celebration.
 
@@ -188,7 +188,7 @@ Jerry's Tiki Bar is hosting the Tommy Mac Band for a New Year's Eve performance 
 
 ### Flagler Avenue Countdown Jam — New Smyrna Beach
 
-<figure><img src="/images/nsb-flagler-av-nye-27.jpg" alt=""><figcaption>Photo courtesy of Flagler Avenue Hospitality Group </figcaption></figure>
+<figure><img src="/images/nsb-flagler-av-nye-27.jpg" alt="{original}"><figcaption>Photo courtesy of Flagler Avenue Hospitality Group </figcaption></figure>
 
 New Year's Eve festivities are already underway on Flagler Avenue. The Countdown Jam Music Festival runs December 26–31, with free live performances at multiple participating venues.
 
@@ -214,7 +214,7 @@ Advance tickets cost $15 through December 30, increasing to $25 on New Year's Ev
 
 ### New Year's Eve at Avanu on Flagler — New Smyrna Beach
 
-<figure><img src="/images/nsb-flagler-avenu.jpg" alt=""><figcaption>Photo courtesy Flagler Avanu</figcaption></figure>
+<figure><img src="/images/nsb-flagler-avenu.jpg" alt="{original}"><figcaption>Photo courtesy Flagler Avanu</figcaption></figure>
 
 DJ JimmyAli will provide the soundtrack for Avanu's New Year's Eve party, with music leading up to a midnight toast.
 
@@ -336,7 +336,7 @@ Riverpark Terrace has announced a special holiday menu and live music from Amy A
 
 ### Hard Rockers & High Rollers — Daytona Beach
 
-<figure><img src="/images/hard-rock-nye-2027.webp" alt=""><figcaption>photo courtesy Hard Rock Daytona </figcaption></figure>
+<figure><img src="/images/hard-rock-nye-2027.webp" alt="{original}"><figcaption>photo courtesy Hard Rock Daytona </figcaption></figure>
 
 Hard Rock Hotel Daytona Beach is taking inspiration from Casino Royale for its New Year's Eve party, complete with casino-style games, live music, DJs, food stations and midnight fireworks.
 
@@ -408,7 +408,7 @@ The public celebration at Artisan Alley Garage includes a costume contest, live 
 
 ### New Year's Eve Beach Campfires — Daytona Beach
 
-![](/images/db-bonfire-nsb.webp)
+![{original}](/images/db-bonfire-nsb.webp)
 
 Instead of watching the fireworks from Main Street, you can spend the evening around a reserved beach bonfire near the Daytona Beach Pier.
 
