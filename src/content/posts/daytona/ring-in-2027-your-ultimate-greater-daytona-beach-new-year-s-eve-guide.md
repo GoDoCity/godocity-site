@@ -32,7 +32,7 @@ New Year's Eve falls on Thursday, December 31. Unless otherwise noted, all event
 
 _Event information last reviewed December 28, 2026._
 
-## Fireworks, ball drops and community celebrations
+# **Fireworks, ball drops and community celebrations**
 
 ### New Year's Eve on Main Street — Daytona Beach
 
@@ -73,7 +73,7 @@ The fourth annual celebration at Veterans Park includes music, games, food, a mo
 - **Admission:** Free
 - [Celebration details](https://www.visitflagler.com/blog/5-ways-to-ring-in-the-new-year-right-in-palm-coast-and-the-flagler-beaches/)
 
-## Family-friendly celebrations
+# **Family-friendly celebrations**
 
 ### Noon Year's Eve at the Libraries
 
@@ -119,7 +119,7 @@ The early celebration includes food, arcade credits and unlimited play on eligib
 - [Early celebration tickets](https://www.prekindle.com/event/76999-celebrate-new-years-eve-early-at-dandb-daytona-beach)
 - [Late celebration tickets](https://www.prekindle.com/event/21475-midnight-looks-better-at-dave-and-busters-daytona-beach)
 
-## Live music, dancing and New Year's Eve parties
+# **Live music, dancing and New Year's Eve parties**
 
 ### Neon Party at Main Street Station — Daytona Beach
 
@@ -263,7 +263,7 @@ The 1405 Saloon is planning an evening with DJ Tommy D, hors d'oeuvres, a countd
 - **Admission:** Confirm directly with the venue
 - [Event information](https://www.visitflagler.com/event/new-years-eve-%26-1405-saloon/22957/)
 
-## Make dinner the main event
+# **Make dinner the main event**
 
 Not everyone wants to spend New Year's Eve in a crowded nightclub. Several local restaurants are offering special menus, allowing diners to make an entire evening out of dinner or continue on to another celebration afterward.
 
@@ -332,7 +332,7 @@ Riverpark Terrace has announced a special holiday menu and live music from Amy A
 - **Reservations:** Recommended, 386-427-2903
 - [Holiday menu](https://www.riverparkterrace.com/copy-of-dinner-menu)
 
-## Hotel parties and oceanfront celebrations
+# **Hotel parties and oceanfront celebrations**
 
 ### Hard Rockers & High Rollers — Daytona Beach
 
@@ -393,7 +393,7 @@ The Grand New Year's Eve Celebration in the Ocean Ballroom is restricted to club
 - **Reservations:** Published deadline December 28; contact the resort about remaining availability
 - [Complete resort celebration schedule](https://www.hammockbeach.com/play/holidays/new-years/)
 
-## Something a little different
+# **Something a little different**
 
 ### Cheers to 100 Years! — DeLand
 
@@ -439,7 +439,7 @@ If you're still making plans, you may want to look elsewhere for these two event
 - **31 Supper Club, Ormond Beach:** Both general dinner seating and VIP tickets are sold out. [Check with the restaurant](https://www.31supperclub.com/new-years-eve).
 - **The Magnolia New Year's Eve Gala, New Smyrna Beach:** The evening featuring The Buzzcatz is sold out. [Check ticket status](https://www.eventbrite.com/e/the-magnolia-new-years-eve-gala-2026-featuring-the-buzzcatz-tickets-1997146076677).
 
-## Celebrating without breaking the bank
+# **Celebrating without breaking the bank**
 
 You don't need to spend hundreds of dollars to have a good New Year's Eve.
 
