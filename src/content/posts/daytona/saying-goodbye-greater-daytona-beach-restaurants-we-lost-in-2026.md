@@ -38,7 +38,7 @@ As we prepare to welcome 2027, here's a look back at some of the restaurants, ca
 
 ### Hooters
 
-<figure><img src="/images/hooters.jpg" alt=""><figcaption>Photo courtesy Mark C.</figcaption></figure>
+<figure><img src="/images/hooters.jpg" alt="Exterior of the former Hooters restaurant on International Speedway Boulevard in Daytona Beach."><figcaption>Photo courtesy Mark C.</figcaption></figure>
 
 **Former location: 2100 W. International Speedway Blvd. | Closed October 8**
 
@@ -54,7 +54,7 @@ For a restaurant situated in the heart of Daytona's racing corridor, it was cert
 
 ### Takeya Japanese Steak House & Sushi Bar
 
-<figure><img src="/images/takeya-inside.jpg" alt=""><figcaption>Photo courtesy Dom B.</figcaption></figure>
+<figure><img src="/images/takeya-inside.jpg" alt="Interior dining area of Takeya Japanese Steak House in Ormond Beach."><figcaption>Photo courtesy Dom B.</figcaption></figure>
 
 **Former location: 220 N. Williamson Blvd. | Closed May 11**
 
@@ -114,7 +114,7 @@ Unfortunately, the restaurant didn't make it to its first anniversary, closing i
 
 ### Surfin' Scoops
 
-<figure><img src="/images/surf-n-scoop.jpg" alt=""><figcaption>Photo courtesy DaytonaBeach.com</figcaption></figure>
+<figure><img src="/images/surf-n-scoop.jpg" alt="Exterior of Surfin' Scoops ice cream shop in Ormond-by-the-Sea."><figcaption>Photo courtesy DaytonaBeach.com</figcaption></figure>
 
 **Former location: 1760 Ocean Shore Blvd., Ormond-by-the-Sea | Closed May 16**
 
@@ -136,7 +136,7 @@ The closure affected the Ormond Beach location, not the national restaurant chai
 
 ### Peach Valley Café
 
-<figure><img src="/images/peach-vally-po-26.png" alt=""><figcaption>Photo: GoDoDaytona staff</figcaption></figure>
+<figure><img src="/images/peach-vally-po-26.png" alt="Former Peach Valley Café restaurant on Nova Road in Port Orange."><figcaption>Photo: GoDoDaytona staff</figcaption></figure>
 
 **Former location: 3813 S. Nova Road | Closed September 29**
 
@@ -172,7 +172,7 @@ The location has since become [Yummy Sushi](https://yummysushiportorange.com/), 
 
 ### The Brat Haus
 
-<figure><img src="/images/brat-hause.png" alt=""><figcaption>Photo: GoDoDaytona staff</figcaption></figure>
+<figure><img src="/images/brat-hause.png" alt="Exterior of The Brat Haus German restaurant in New Smyrna Beach."><figcaption>Photo: GoDoDaytona staff</figcaption></figure>
 
 **Former location: 2810 N. Dixie Freeway | Closed September 18**
 
@@ -226,7 +226,7 @@ In its farewell announcement, the business explained that its space was being di
 
 ### Colt's **Pig Stand**
 
-<figure><img src="/images/colts-bbq.png" alt=""><figcaption>Photo courtesy Georgezilla</figcaption></figure>
+<figure><img src="/images/colts-bbq.png" alt="Exterior of the former Colt's Pig Stand restaurant in Orange City."><figcaption>Photo courtesy Georgezilla</figcaption></figure>
 
 **Former location: 1340 Saxon Blvd., Orange City | Closed November 25**
 
@@ -252,7 +252,7 @@ Florida business licensing records now identify the restaurant's food-service li
 
 ### Thai by Thai
 
-<figure><img src="/images/thai-thai-pc.png" alt=""><figcaption>Photo: GoDoDaytona staff</figcaption></figure>
+<figure><img src="/images/thai-thai-pc.png" alt="Thai by Thai restaurant storefront in Palm Coast."><figcaption>Photo: GoDoDaytona staff</figcaption></figure>
 
 **Former location: 250 Palm Coast Parkway NE, Palm Coast | Closed August 31**
 
