@@ -154,6 +154,7 @@ export const CITY_CONFIGS = {
 
   sandiego: {
     slug: "sandiego",
+    timeZone: "America/Los_Angeles",
     displayName: "San Diego",
     theme: "godo-pacific",
     brand1: "#006994",
@@ -182,6 +183,11 @@ export const CITY_CONFIGS = {
  */
 export function getCityConfig(slug) {
   return CITY_CONFIGS[String(slug ?? "").toLowerCase()] ?? null;
+}
+
+/** IANA time zone for a city's event dates. Eastern unless the city sets `timeZone`. */
+export function getTimeZoneForCity(slug) {
+  return getCityConfig(slug)?.timeZone ?? "America/New_York";
 }
 
 /**

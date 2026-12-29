@@ -10,9 +10,12 @@ import SidebarTipCallout from "../../components/SidebarTipCallout.astro";
 import { getCollection } from "astro:content";
 import { geocodeAddress } from "../../lib/geocode";
 import { cityDisplayName, isStrictlyFuture, resolveEngineEventUrl, getEventsUrl, ENGINE_API_BASE } from "../../lib/events.js";
-import { getCityConfig, getVibeCheck } from "../../lib/cityConfigs.js";
+import { getCityConfig, getTimeZoneForCity, getVibeCheck } from "../../lib/cityConfigs.js";
+import { byEventDay, cmsDateValue, eventDayLabels } from "../../lib/eventDate.js";
+import { cmsEventSource } from "../../lib/cmsEventSource.ts";
 const daytonaConfig = getCityConfig("daytona");
 const vibeCheck = getVibeCheck("daytona");
+const eventTimeZone = getTimeZoneForCity("daytona");
 
 function isDaytonaPost(post) {
   const city = String(post?.data?.city ?? "daytona").toLowerCase().trim();
@@ -141,7 +144,7 @@ try {
    filter lets a row through; sort is chronological by nearest upcoming date. */
 const allDaytonaMerged: any[] = allDaytona
   .filter((e: any) => isStrictlyFuture(e.data.eventDate, e.data.sponsored === true))
-  .sort((a: any, b: any) => String(a.data.eventDate).localeCompare(String(b.data.eventDate)));
+  .sort((a: any, b: any) => byEventDay(a.data.eventDate, b.data.eventDate, eventTimeZone));
 
 /* Home sidebar events — passed directly to SidebarEventsList (slices to 6 internally) */
 
@@ -149,8 +152,8 @@ const allDaytonaMerged: any[] = allDaytona
 const enginePins = allDaytona
   .filter((e: any) => e.data.lat != null && e.data.lng != null && (e.data.lat !== 0 || e.data.lng !== 0))
   .map((e: any) => {
-    const d = new Date(e.data.eventDate);
-    const dateStr = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    const { monFull, day } = eventDayLabels(e.data.eventDate, eventTimeZone);
+    const dateStr = `${monFull} ${day}`.trim();
     return {
       label:        e.data.title,
       address:      `${dateStr} · ${e.data.location ?? ""}`,
@@ -199,10 +202,8 @@ try {
     }
     if (lat == null || lng == null || (lat === 0 && lng === 0)) return null;
 
-    const d = new Date(e.data.eventDate);
-    const dateStr = isNaN(d.getTime())
-      ? ""
-      : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    const { monFull, day } = eventDayLabels(cmsDateValue(cmsEventSource(e), "eventDate", e.data.eventDate), eventTimeZone);
+    const dateStr = `${monFull} ${day}`.trim();
     return {
       label:     e.data.title,
       address:   `${dateStr}${dateStr ? " · " : ""}${e.data.location ?? ""}`,

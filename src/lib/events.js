@@ -17,7 +17,8 @@
  * all other city slugs still fall through to the Google Sheets singleton.
  */
 import { importFromSheet } from "./sheet-import.js";
-import { getCityConfig } from "./cityConfigs.js";
+import { getCityConfig, getTimeZoneForCity } from "./cityConfigs.js";
+import { byEventDay } from "./eventDate.js";
 import { readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -256,7 +257,7 @@ function _getDaytonaEngineEvents() {
       // identical ordering to the unified events hub.
       const upcoming = events
         .filter(e => isStrictlyFuture(e.data.eventDate, e.data.sponsored === true))
-        .sort((a, b) => (dateSortKey(a) < dateSortKey(b) ? -1 : dateSortKey(a) > dateSortKey(b) ? 1 : 0));
+        .sort((a, b) => byEventDay(a.data.eventDate, b.data.eventDate, getTimeZoneForCity("daytona")));
       console.log(`[events] getCityEvents(daytona) → ${upcoming.length} live engine events`);
       return upcoming;
     } catch (err) {
