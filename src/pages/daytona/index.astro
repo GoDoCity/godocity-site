@@ -11,7 +11,7 @@ import { getCollection } from "astro:content";
 import { geocodeAddress } from "../../lib/geocode";
 import { cityDisplayName, isStrictlyFuture, resolveEngineEventUrl, getEventsUrl, ENGINE_API_BASE } from "../../lib/events.js";
 import { getCityConfig, getTimeZoneForCity, getVibeCheck } from "../../lib/cityConfigs.js";
-import { byEventDay, eventDayLabels } from "../../lib/eventDate.js";
+import { bySidebarOrder, eventDayLabels, upcomingEventsUrl } from "../../lib/eventDate.js";
 import { cmsEventDate } from "../../lib/cmsEventSource.ts";
 const daytonaConfig = getCityConfig("daytona");
 const vibeCheck = getVibeCheck("daytona");
@@ -112,11 +112,7 @@ function _hpHasFeatured(tags: string | null): boolean {
 
 let allDaytona: any[] = [];
 try {
-  const _hpToday = new Date();
-  _hpToday.setUTCHours(0, 0, 0, 0);
-  const _hpRes = await fetch(
-    `${ENGINE_API_BASE}/api/events?market=daytona&limit=50&from=${encodeURIComponent(_hpToday.toISOString())}`
-  );
+  const _hpRes = await fetch(upcomingEventsUrl(ENGINE_API_BASE, "daytona", eventTimeZone));
   if (_hpRes.ok) {
     const _hpJson: any = await _hpRes.json();
     allDaytona = (_hpJson.events ?? []).map((e: any) => ({
@@ -124,6 +120,7 @@ try {
       data: {
         title:     e.title      ?? "Untitled Event",
         eventDate: e.start_datetime,
+        endDate:   e.end_datetime ?? null,
         location:  e.venue_name ?? (e.venue_address?.split(",")[0] ?? ""),
         city:      _hpExtractCity(e.venue_address ?? ""),
         url:       resolveEngineEventUrl(e.event_url) ?? "https://www.daytonabeach.com/events/",
@@ -144,7 +141,8 @@ try {
    filter lets a row through; sort is chronological by nearest upcoming date. */
 const allDaytonaMerged: any[] = allDaytona
   .filter((e: any) => isStrictlyFuture(e.data.eventDate, e.data.sponsored === true))
-  .sort((a: any, b: any) => byEventDay(a.data.eventDate, b.data.eventDate, eventTimeZone));
+  .sort((a: any, b: any) => bySidebarOrder(
+    { start: a.data.eventDate, end: a.data.endDate }, { start: b.data.eventDate, end: b.data.endDate }, eventTimeZone));
 
 /* Home sidebar events — passed directly to SidebarEventsList (slices to 6 internally) */
 

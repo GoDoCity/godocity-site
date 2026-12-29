@@ -163,7 +163,7 @@ function rowFields(e: any) {
 </div>
 
 <script>
-  import { byEventDay, eventDayKey, eventDayLabels } from "../lib/eventDate.js";
+  import { bySidebarOrder, eventDayKey, eventDayLabels, upcomingEventsUrl } from "../lib/eventDate.js";
 
   /* Client-side live sync — engine cities only (wrapper carries data-sel-live).
      Mirrors the server pipeline in events.js: map engine rows → drop past
@@ -179,16 +179,12 @@ function rowFields(e: any) {
 
   const marketFetches = new Map<string, Promise<any[] | null>>();
 
-  function fetchMarket(engine: string, market: string): Promise<any[] | null> {
+  function fetchMarket(engine: string, market: string, tz: string): Promise<any[] | null> {
     let p = marketFetches.get(market);
     if (!p) {
       p = (async () => {
         try {
-          const today = new Date();
-          today.setUTCHours(0, 0, 0, 0);
-          const res = await fetch(
-            `${engine}/api/events?market=${encodeURIComponent(market)}&limit=50&from=${encodeURIComponent(today.toISOString())}`
-          );
+          const res = await fetch(upcomingEventsUrl(engine, market, tz));
           if (!res.ok) return null;
           const json = await res.json();
           return json.events ?? [];
@@ -358,12 +354,13 @@ function rowFields(e: any) {
     let map: Record<string, string> = {};
     try { map = JSON.parse(wrap.dataset.selCityDisplay ?? "{}"); } catch {}
 
-    const events = await fetchMarket(engine, market);
+    const events = await fetchMarket(engine, market, tz);
     if (!events) return; // fetch failed — keep the build-time snapshot (still rotating)
 
     const upcoming = events
       .filter((e: any) => isSponsored(e.partner_tags) || eventDayKey(e.start_datetime, tz) >= cutoff)
-      .sort((a: any, b: any) => byEventDay(a.start_datetime, b.start_datetime, tz));
+      .sort((a: any, b: any) => bySidebarOrder(
+        { start: a.start_datetime, end: a.end_datetime }, { start: b.start_datetime, end: b.end_datetime }, tz));
     if (upcoming.length === 0) return; // empty feed — keep the snapshot
 
     if (wrap.dataset.selFeatureTop) {

@@ -18,7 +18,7 @@
  */
 import { importFromSheet } from "./sheet-import.js";
 import { getCityConfig, getTimeZoneForCity } from "./cityConfigs.js";
-import { byEventDay } from "./eventDate.js";
+import { bySidebarOrder, upcomingEventsUrl } from "./eventDate.js";
 import { readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -229,11 +229,8 @@ function _getDaytonaEngineEvents() {
   if (_daytonaEnginePromise !== null) return _daytonaEnginePromise;
   _daytonaEnginePromise = (async () => {
     try {
-      const today = new Date();
-      today.setUTCHours(0, 0, 0, 0);
-      const res = await fetch(
-        `${ENGINE_API_BASE}/api/events?market=daytona&limit=50&from=${encodeURIComponent(today.toISOString())}`
-      );
+      const timeZone = getTimeZoneForCity("daytona");
+      const res = await fetch(upcomingEventsUrl(ENGINE_API_BASE, "daytona", timeZone));
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       const events = (json.events ?? []).map(e => ({
@@ -257,7 +254,8 @@ function _getDaytonaEngineEvents() {
       // identical ordering to the unified events hub.
       const upcoming = events
         .filter(e => isStrictlyFuture(e.data.eventDate, e.data.sponsored === true))
-        .sort((a, b) => byEventDay(a.data.eventDate, b.data.eventDate, getTimeZoneForCity("daytona")));
+        .sort((a, b) => bySidebarOrder(
+          { start: a.data.eventDate, end: a.data.endDate }, { start: b.data.eventDate, end: b.data.endDate }, timeZone));
       console.log(`[events] getCityEvents(daytona) → ${upcoming.length} live engine events`);
       return upcoming;
     } catch (err) {
