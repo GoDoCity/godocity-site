@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node tests/submissions.test.mjs && node --test tests/newsletter-layout.test.mjs tests/newsletter-banners.test.mjs"
+    "test": "node tests/submissions.test.mjs && node --test tests/newsletter-layout.test.mjs tests/newsletter-banners.test.mjs tests/vibe-actual-votes.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.99.2",
