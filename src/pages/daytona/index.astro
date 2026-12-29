@@ -11,8 +11,8 @@ import { getCollection } from "astro:content";
 import { geocodeAddress } from "../../lib/geocode";
 import { cityDisplayName, isStrictlyFuture, resolveEngineEventUrl, getEventsUrl, ENGINE_API_BASE } from "../../lib/events.js";
 import { getCityConfig, getTimeZoneForCity, getVibeCheck } from "../../lib/cityConfigs.js";
-import { byEventDay, cmsDateValue, eventDayLabels } from "../../lib/eventDate.js";
-import { cmsEventSource } from "../../lib/cmsEventSource.ts";
+import { byEventDay, eventDayLabels } from "../../lib/eventDate.js";
+import { cmsEventDate } from "../../lib/cmsEventSource.ts";
 const daytonaConfig = getCityConfig("daytona");
 const vibeCheck = getVibeCheck("daytona");
 const eventTimeZone = getTimeZoneForCity("daytona");
@@ -187,7 +187,8 @@ try {
 
   cmsPins = (await Promise.all(_cmsDaytona.map(async (e: any) => {
     const isSponsored = e.data.isSponsored === true || e.data.featured === true;
-    if (!isStrictlyFuture(e.data.eventDate, isSponsored)) return null;
+    const eventDate = cmsEventDate(e, "eventDate");
+    if (!isStrictlyFuture(eventDate, isSponsored)) return null;
 
     let lat: number | null = e.data.lat ?? null;
     let lng: number | null = e.data.lng ?? null;
@@ -202,7 +203,7 @@ try {
     }
     if (lat == null || lng == null || (lat === 0 && lng === 0)) return null;
 
-    const { monFull, day } = eventDayLabels(cmsDateValue(cmsEventSource(e), "eventDate", e.data.eventDate), eventTimeZone);
+    const { monFull, day } = eventDayLabels(eventDate, eventTimeZone);
     const dateStr = `${monFull} ${day}`.trim();
     return {
       label:     e.data.title,

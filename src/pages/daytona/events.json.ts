@@ -16,8 +16,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { geocodeAddress } from "../../lib/geocode";
-import { cmsDateValue } from "../../lib/eventDate.js";
-import { cmsEventSource } from "../../lib/cmsEventSource";
+import { cmsEventDate } from "../../lib/cmsEventSource";
 
 export const prerender = true;
 
@@ -60,8 +59,8 @@ export const GET: APIRoute = async () => {
         market_id:      "daytona",
         title:          e.data.title,
         description:    e.data.description ?? null,
-        start_datetime: cmsDateValue(cmsEventSource(e), "eventDate", e.data.eventDate),
-        end_datetime:   cmsDateValue(cmsEventSource(e), "endDate", e.data.endDate),
+        start_datetime: cmsEventDate(e, "eventDate"),
+        end_datetime:   cmsEventDate(e, "endDate"),
         venue_name:     e.data.location ?? null,
         venue_address:  e.data.address ?? null,
         latitude:       lat,

@@ -6,8 +6,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { byEventDay, cmsDateValue, eventDayKey, eventDayLabels } from "../src/lib/eventDate.js";
+import { readdirSync, readFileSync } from "node:fs";
+import { byEventDay, cmsDateValue, eventDayKey, eventDayLabels, eventDayLong } from "../src/lib/eventDate.js";
 import { getTimeZoneForCity } from "../src/lib/cityConfigs.js";
 
 const ET = "America/New_York";
@@ -61,7 +61,7 @@ test("rows sort by the day they show", () => {
 test("a missing or broken date shows no day instead of a wrong one", () => {
   for (const raw of [null, undefined, "", "soon", "2026-02-31", new Date(NaN)]) {
     assert.equal(eventDayKey(raw, ET), "");
-    assert.deepEqual(eventDayLabels(raw, ET), { dow: "", day: "", mon: "", monFull: "" });
+    assert.deepEqual(eventDayLabels(raw, ET), { dow: "", dowFull: "", day: "", mon: "", monFull: "" });
   }
 });
 
@@ -74,6 +74,31 @@ test("CMS dates: date only stays a date, a 7 PM start stays a moment", () => {
   assert.equal(cmsDateValue(md("eventDate: 2026-12-30T19:00:00-05:00"), "eventDate", midnight), "2026-12-31T00:00:00.000Z");
   assert.equal(show(cmsDateValue(md("eventDate: 2026-12-30T19:00:00-05:00"), "eventDate", midnight), ET), "WED 30 DEC");
   assert.equal(cmsDateValue(md("eventDate: 2026-12-31"), "endDate", undefined), null);
+});
+
+test("a CMS event on Dec 31 at 7 PM Eastern never shows January 1", () => {
+  // 7 PM Eastern in winter (8 PM in summer) is exactly midnight UTC the next day.
+  const md = "---\neventDate: 2026-12-31T19:00:00-05:00\n---\n";
+  const parsed = new Date("2026-12-31T19:00:00-05:00"); // what Astro passes on
+  assert.equal(parsed.toISOString(), "2027-01-01T00:00:00.000Z");
+  assert.equal(eventDayKey(parsed, ET), "2026-12-31");
+  assert.equal(eventDayLong(cmsDateValue(md, "eventDate", parsed), ET), "Thursday, December 31, 2026");
+  assert.equal(show(new Date("2026-07-04T20:00:00-04:00"), ET), "SAT 4 JUL");
+});
+
+test("every page that shows CMS events reads the editor's date, not the Date object", () => {
+  const root = new URL("../src/", import.meta.url);
+  const users = readdirSync(root, { recursive: true })
+    .map((f) => String(f).replaceAll("\\", "/"))
+    .filter((f) => /\.(astro|ts|js)$/.test(f))
+    .map((f) => [f, readFileSync(new URL(f.split("/").map(encodeURIComponent).join("/"), root), "utf8")])
+    .filter(([, src]) => /await getCollection\("events"\)/.test(src));
+  assert.deepEqual(users.map(([f]) => f).sort(), [
+    "lib/getMergedCityEvents.ts", "pages/[city]/events/[slug].astro", "pages/[city]/events/index.astro",
+    "pages/daytona/events.json.ts", "pages/daytona/index.astro",
+  ]);
+  for (const [f, src] of users) assert.match(src, /cmsEventDate\(e(vent)?, "eventDate"\)/, f);
+  assert.doesNotMatch(users.find(([f]) => f.endsWith("[slug].astro"))[1], /new Date\([\w.]*(eventDate|endDate)\)/);
 });
 
 test("the sidebar never reads a day through the machine's own time zone", () => {

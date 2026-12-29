@@ -20,11 +20,9 @@ const LOCAL_DATE = /^(\d{4}-\d{2}-\d{2})(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)
 /** "YYYY-MM-DD" of the event in `timeZone`, or "" when there is no valid date. */
 export function eventDayKey(raw, timeZone = DEFAULT_TIME_ZONE) {
   if (raw == null || raw === "") return "";
-  // The CMS hands dates over as Date objects; one with no time is midnight UTC.
+  // A Date object is always a moment. It cannot say "no time was given": midnight
+  // UTC is also a real 7 PM Eastern start. CMS dates go through cmsEventDate().
   const isDate = raw instanceof Date;
-  if (isDate && Number.isNaN(raw.getTime())) return "";
-  if (isDate && raw.getTime() % 86_400_000 === 0) return raw.toISOString().slice(0, 10);
-
   const local = isDate ? null : LOCAL_DATE.exec(String(raw).trim());
   if (local) {
     const day = new Date(`${local[1]}T12:00:00Z`);
@@ -35,15 +33,21 @@ export function eventDayKey(raw, timeZone = DEFAULT_TIME_ZONE) {
   return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
 }
 
-/** Calendar-block labels: { dow: "THU", day: "31", mon: "DEC", monFull: "Dec" }. Blank when undated. */
+/** Calendar-block labels: { dow: "THU", dowFull: "Thursday", day: "31", mon: "DEC", monFull: "Dec" }. Blank when undated. */
 export function eventDayLabels(raw, timeZone = DEFAULT_TIME_ZONE) {
   const key = eventDayKey(raw, timeZone);
-  if (!key) return { dow: "", day: "", mon: "", monFull: "" };
+  if (!key) return { dow: "", dowFull: "", day: "", mon: "", monFull: "" };
   // Noon UTC, formatted in UTC: no zone can move the day.
   const noon = new Date(`${key}T12:00:00Z`);
   const part = (opts) => noon.toLocaleDateString("en-US", { timeZone: "UTC", ...opts });
   const monFull = part({ month: "short" });
-  return { dow: part({ weekday: "short" }).toUpperCase(), day: String(Number(key.slice(8))), mon: monFull.toUpperCase(), monFull };
+  return { dow: part({ weekday: "short" }).toUpperCase(), dowFull: part({ weekday: "long" }), day: String(Number(key.slice(8))), mon: monFull.toUpperCase(), monFull };
+}
+
+/** "Thursday, December 31, 2026", or "" when undated. */
+export function eventDayLong(raw, timeZone = DEFAULT_TIME_ZONE) {
+  const key = eventDayKey(raw, timeZone);
+  return key && new Date(`${key}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric" });
 }
 
 /** Sort comparator: by the event's own day (sources mix dates, UTC and offset times). */
@@ -52,7 +56,7 @@ export function byEventDay(rawA, rawB, timeZone = DEFAULT_TIME_ZONE) {
 }
 
 /**
- * A CMS event's date as its editor wrote it, for feeds. By the time Astro
+ * A CMS event's date as its editor wrote it. By the time Astro
  * hands it over, a date with no time and a 7 PM Eastern start are both midnight
  * UTC, so the Markdown source decides: date only → "YYYY-MM-DD", else UTC ISO.
  */
