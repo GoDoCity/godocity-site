@@ -56,6 +56,30 @@ export function byEventDay(rawA, rawB, timeZone = DEFAULT_TIME_ZONE) {
 }
 
 /**
+ * Engine request for a city's events from today on. The engine compares `from`
+ * as text, so it must be a plain date: "2026-12-29" sorts before
+ * "2026-12-29T00:00:00.000Z", and a timestamp dropped every event today that
+ * has no time. "Today" is the city's, not UTC's, which changes at 7 PM Eastern.
+ */
+export function upcomingEventsUrl(engine, market, timeZone = DEFAULT_TIME_ZONE, now = new Date()) {
+  return `${engine}/api/events?market=${encodeURIComponent(market)}&limit=75&from=${eventDayKey(now, timeZone)}`;
+}
+
+/** Longer than overnight: an exhibit or a season, which the engine dates "today" every day it runs. */
+function isLongRun(start, end, timeZone) {
+  const [from, to] = [eventDayKey(start, timeZone), eventDayKey(end, timeZone)];
+  return !!from && !!to && Date.parse(to) - Date.parse(from) > 86_400_000;
+}
+
+/**
+ * Sidebar order: events by day, then long runs. Listed by day, the runs would
+ * fill the list every morning and hide the events that happen only once.
+ */
+export function bySidebarOrder(a, b, timeZone = DEFAULT_TIME_ZONE) {
+  return Number(isLongRun(a.start, a.end, timeZone)) - Number(isLongRun(b.start, b.end, timeZone)) || byEventDay(a.start, b.start, timeZone);
+}
+
+/**
  * A CMS event's date as its editor wrote it. By the time Astro
  * hands it over, a date with no time and a 7 PM Eastern start are both midnight
  * UTC, so the Markdown source decides: date only → "YYYY-MM-DD", else UTC ISO.

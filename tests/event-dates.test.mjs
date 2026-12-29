@@ -7,7 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
-import { byEventDay, cmsDateValue, eventDayKey, eventDayLabels, eventDayLong } from "../src/lib/eventDate.js";
+import { byEventDay, bySidebarOrder, cmsDateValue, eventDayKey, eventDayLabels, eventDayLong, upcomingEventsUrl } from "../src/lib/eventDate.js";
 import { getTimeZoneForCity } from "../src/lib/cityConfigs.js";
 
 const ET = "America/New_York";
@@ -99,6 +99,33 @@ test("every page that shows CMS events reads the editor's date, not the Date obj
   ]);
   for (const [f, src] of users) assert.match(src, /cmsEventDate\(e(vent)?, "eventDate"\)/, f);
   assert.doesNotMatch(users.find(([f]) => f.endsWith("[slug].astro"))[1], /new Date\([\w.]*(eventDate|endDate)\)/);
+});
+
+test("the engine is asked for events from the city's today, as a plain date", () => {
+  const from = (now, tz) => new URL(upcomingEventsUrl("https://engine.test", "daytona", tz, new Date(now))).searchParams.get("from");
+  assert.equal(from("2026-12-29T17:00:00Z", ET), "2026-12-29");
+  assert.equal(from("2026-12-30T02:00:00Z", ET), "2026-12-29", "9 PM Eastern is still today");
+  assert.equal(from("2026-12-30T05:01:00Z", ET), "2026-12-30", "just past midnight");
+  assert.equal(from("2026-12-30T05:01:00Z", "America/Los_Angeles"), "2026-12-29");
+  // The engine compares text: today's events with no time must not sort before `from`.
+  assert.ok("2026-12-29" >= from("2026-12-29T17:00:00Z", ET));
+  for (const f of ["components/SidebarEventsList.astro", "lib/events.js", "pages/daytona/index.astro"]) {
+    assert.doesNotMatch(readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8"), /&from=|setUTCHours/, f);
+  }
+});
+
+test("long runs follow dated events, so they cannot push New Year's Eve off the list", () => {
+  const rows = [
+    { t: "Magic of Lights", start: "2026-12-30", end: "2027-01-02" },
+    { t: "Art exhibition", start: "2026-12-30", end: "2027-02-27" },
+    { t: "Trivia Night", start: "2026-12-30", end: "2026-12-30" },
+    { t: "No end date", start: "2026-12-30", end: null },
+    { t: "NYE party (ends after midnight)", start: "2026-12-31", end: "2027-01-01" },
+    { t: "NYE show", start: "2026-12-31T22:00:00-05:00", end: "2027-01-01T00:30:00-05:00" },
+  ];
+  assert.deepEqual([...rows].sort((a, b) => bySidebarOrder(a, b, ET)).map((r) => r.t), [
+    "Trivia Night", "No end date", "NYE party (ends after midnight)", "NYE show", "Magic of Lights", "Art exhibition",
+  ]);
 });
 
 test("the sidebar never reads a day through the machine's own time zone", () => {
