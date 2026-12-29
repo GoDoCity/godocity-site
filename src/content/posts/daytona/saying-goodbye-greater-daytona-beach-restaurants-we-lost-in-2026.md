@@ -224,7 +224,7 @@ Since opening in 2017, the restaurant had offered Southern-inspired dishes, week
 
 In its farewell announcement, the business explained that its space was being divided into smaller units, making it impractical to continue operating there. It had no immediate plans to reopen elsewhere.
 
-### Colt's BBQ & Steakhouse
+### Colt's **Pig Stand**
 
 <figure><img src="/images/colts-bbq.png" alt=""><figcaption>photo courtesy Georgezilla</figcaption></figure>
 
