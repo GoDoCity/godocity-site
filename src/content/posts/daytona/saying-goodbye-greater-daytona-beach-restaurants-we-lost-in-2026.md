@@ -114,7 +114,7 @@ Unfortunately, the restaurant didn't make it to its first anniversary, closing i
 
 ### Surfin' Scoops
 
-<figure><img src="/images/surf-n-scoop.jpg" alt=""><figcaption>photo courtesy DaytonaBeach.com</figcaption></figure>
+<figure><img src="/images/surf-n-scoop.jpg" alt=""><figcaption>Photo courtesy DaytonaBeach.com</figcaption></figure>
 
 **Former location: 1760 Ocean Shore Blvd., Ormond-by-the-Sea | Closed May 16**
 
@@ -136,7 +136,7 @@ The closure affected the Ormond Beach location, not the national restaurant chai
 
 ### Peach Valley Café
 
-<figure><img src="/images/peach-vally-po-26.png" alt=""><figcaption>Photo courtesy staff</figcaption></figure>
+<figure><img src="/images/peach-vally-po-26.png" alt=""><figcaption>Photo: GoDoDaytona staff</figcaption></figure>
 
 **Former location: 3813 S. Nova Road | Closed September 29**
 
@@ -172,7 +172,7 @@ The location has since become [Yummy Sushi](https://yummysushiportorange.com/), 
 
 ### The Brat Haus
 
-<figure><img src="/images/brat-hause.png" alt=""><figcaption>photo courtesy staff</figcaption></figure>
+<figure><img src="/images/brat-hause.png" alt=""><figcaption>Photo: GoDoDaytona staff</figcaption></figure>
 
 **Former location: 2810 N. Dixie Freeway | Closed September 18**
 
@@ -226,7 +226,7 @@ In its farewell announcement, the business explained that its space was being di
 
 ### Colt's **Pig Stand**
 
-<figure><img src="/images/colts-bbq.png" alt=""><figcaption>photo courtesy Georgezilla</figcaption></figure>
+<figure><img src="/images/colts-bbq.png" alt=""><figcaption>Photo courtesy Georgezilla</figcaption></figure>
 
 **Former location: 1340 Saxon Blvd., Orange City | Closed November 25**
 
@@ -252,7 +252,7 @@ Florida business licensing records now identify the restaurant's food-service li
 
 ### Thai by Thai
 
-<figure><img src="/images/thai-thai-pc.png" alt=""><figcaption>photo courtesy staff</figcaption></figure>
+<figure><img src="/images/thai-thai-pc.png" alt=""><figcaption>Photo: GoDoDaytona staff</figcaption></figure>
 
 **Former location: 250 Palm Coast Parkway NE, Palm Coast | Closed August 31**
 
