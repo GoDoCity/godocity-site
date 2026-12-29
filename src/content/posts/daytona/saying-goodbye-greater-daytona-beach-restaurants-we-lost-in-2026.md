@@ -17,7 +17,7 @@ thumbnail: /images/takeya-flame.webp
 imageDisplay: fill
 heroImage: /images/takeya-ob.jpg
 city: daytona
-featured: false
+featured: true
 relevantUntil: 2027-01-03
 showTableOfContents: true
 ---
