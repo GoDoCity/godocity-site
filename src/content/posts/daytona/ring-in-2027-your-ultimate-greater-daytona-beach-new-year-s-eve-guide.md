@@ -18,7 +18,7 @@ imageDisplay: ''
 heroImage: /images/hammock-nye-2027.webp
 city: daytona
 featured: true
-relevantUntil: ''
+relevantUntil: 2026-12-31
 showTableOfContents: true
 ---
 
