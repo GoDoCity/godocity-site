@@ -22,6 +22,7 @@
 import { getCollection } from "astro:content";
 import { getCityEvents, ENGINE_CITIES } from "./events.js";
 import { getCityConfig  } from "./cityConfigs.js";
+import { cmsEventDate } from "./cmsEventSource";
 
 export async function getMergedCityEvents(city: string): Promise<any[]> {
   // ── 1. Engine / sheet events ────────────────────────────────────────
@@ -48,6 +49,8 @@ export async function getMergedCityEvents(city: string): Promise<any[]> {
         ...e,
         data: {
           ...e.data,
+          eventDate: cmsEventDate(e, "eventDate"),
+          endDate:   cmsEventDate(e, "endDate"),
           // Normalise: featured or paid-ad-slot CMS events are treated as sponsored in the feed
           sponsored: e.data.sponsored === true || e.data.featured === true || e.data.isSponsored === true,
         },

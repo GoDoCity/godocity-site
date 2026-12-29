@@ -16,6 +16,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { geocodeAddress } from "../../lib/geocode";
+import { cmsEventDate } from "../../lib/cmsEventSource";
 
 export const prerender = true;
 
@@ -29,12 +30,6 @@ function absolutise(src: string | undefined | null): string | null {
   if (!src) return null;
   if (/^https?:\/\//i.test(src)) return src;
   return `${ORIGIN}${src.startsWith("/") ? "" : "/"}${src}`;
-}
-
-function toIso(v: unknown): string | null {
-  if (!v) return null;
-  const d = new Date(v as any);
-  return isNaN(d.getTime()) ? null : d.toISOString();
 }
 
 export const GET: APIRoute = async () => {
@@ -64,8 +59,8 @@ export const GET: APIRoute = async () => {
         market_id:      "daytona",
         title:          e.data.title,
         description:    e.data.description ?? null,
-        start_datetime: toIso(e.data.eventDate),
-        end_datetime:   toIso(e.data.endDate),
+        start_datetime: cmsEventDate(e, "eventDate"),
+        end_datetime:   cmsEventDate(e, "endDate"),
         venue_name:     e.data.location ?? null,
         venue_address:  e.data.address ?? null,
         latitude:       lat,

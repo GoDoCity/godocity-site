@@ -8,7 +8,9 @@
 import Base from "../../../layouts/Base.astro";
 import { getCollection } from "astro:content";
 import { getCityEvents, cityDisplayName } from "../../../lib/events.js";
-import { allCitySlugs, getDisplayName, getCityConfig } from "../../../lib/cityConfigs.js";
+import { allCitySlugs, getDisplayName, getCityConfig, getTimeZoneForCity } from "../../../lib/cityConfigs.js";
+import { cmsEventDate } from "../../../lib/cmsEventSource.ts";
+import { eventDayLabels } from "../../../lib/eventDate.js";
 import NewsletterBanner from "../../../components/NewsletterBanner.astro";
 
 export async function getStaticPaths() {
@@ -39,7 +41,7 @@ try {
     })
     .map((e: any) => ({
       ...e,
-      data: { ...e.data, sponsored: e.data.sponsored === true || e.data.featured === true },
+      data: { ...e.data, eventDate: cmsEventDate(e, "eventDate"), sponsored: e.data.sponsored === true || e.data.featured === true },
     }));
 } catch {}
 
@@ -81,10 +83,7 @@ const CATEGORY_IMG: Record<string, string> = {
         <section class="tbt" id="tbt" aria-label="Top-billed featured events">
           <div class="tbtTrack">
             {(tickerEvents as any[]).map((e: any, idx: number) => {
-              const d    = new Date(e.data.eventDate);
-              const mon  = isNaN(d.getTime()) ? "???" : d.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
-              const day  = isNaN(d.getTime()) ? "??" : d.getDate();
-              const dow  = isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-US", { weekday: "long" });
+              const { mon, day, dowFull: dow } = eventDayLabels(e.data.eventDate, getTimeZoneForCity(city));
               const slug = e.slug.split("/").pop();
               const href = e.data.url ?? `/${city}/events/${slug}/`;
               const isExt = !!e.data.url;
