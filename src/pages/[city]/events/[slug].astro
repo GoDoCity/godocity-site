@@ -3,6 +3,9 @@ import Base from "../../../layouts/Base.astro";
 import InteractiveMap from "../../../components/InteractiveMap.astro";
 import { getCollection } from "astro:content";
 import { geocodeAddress } from "../../../lib/geocode.ts";
+import { getTimeZoneForCity } from "../../../lib/cityConfigs.js";
+import { cmsEventDate } from "../../../lib/cmsEventSource.ts";
+import { byEventDay, eventDayKey, eventDayLabels, eventDayLong } from "../../../lib/eventDate.js";
 
 export async function getStaticPaths() {
   const events = await getCollection("events");
@@ -22,16 +25,13 @@ const city = data.city ?? event.slug.split("/")[0];
 const cityCap = city.charAt(0).toUpperCase() + city.slice(1);
 
 /* ── Date labels ── */
-const d = new Date(data.eventDate);
-const dateLabel = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-
-let endLabel = "";
-if (data.endDate) {
-  const end = new Date(data.endDate);
-  if (end.toDateString() !== d.toDateString()) {
-    endLabel = end.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-  }
-}
+const timeZone  = getTimeZoneForCity(city);
+const startDate = cmsEventDate(event, "eventDate");
+const endDate   = cmsEventDate(event, "endDate");
+const startKey  = eventDayKey(startDate, timeZone);
+const endKey    = eventDayKey(endDate, timeZone) || startKey;
+const dateLabel = eventDayLong(startDate, timeZone);
+const endLabel  = endKey !== startKey ? eventDayLong(endDate, timeZone) : "";
 
 const { Content } = await event.render();
 
@@ -48,12 +48,8 @@ function addUtm(url) {
 }
 
 /* ── Google Calendar link ── */
-function gcalDate(dt) {
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}`;
-}
-const gcalStart = gcalDate(d);
-const gcalEnd   = data.endDate ? gcalDate(new Date(data.endDate)) : gcalDate(d);
+const gcalStart = startKey.replaceAll("-", "");
+const gcalEnd   = endKey.replaceAll("-", "");
 const gcalUrl   = `https://calendar.google.com/calendar/render?action=TEMPLATE`
   + `&text=${encodeURIComponent(data.title)}`
   + `&dates=${gcalStart}/${gcalEnd}`
@@ -61,17 +57,13 @@ const gcalUrl   = `https://calendar.google.com/calendar/render?action=TEMPLATE`
   + `&location=${encodeURIComponent((data.location ?? "") + (data.address ? ", " + data.address : ""))}`;
 
 /* ── iCal data URI ── */
-function pad(n) { return String(n).padStart(2, "0"); }
-function icsDate(dt) {
-  return `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}`;
-}
 const icsContent = [
   "BEGIN:VCALENDAR",
   "VERSION:2.0",
   "PRODID:-//GoDoDaytona//EN",
   "BEGIN:VEVENT",
-  `DTSTART;VALUE=DATE:${icsDate(d)}`,
-  `DTEND;VALUE=DATE:${data.endDate ? icsDate(new Date(data.endDate)) : icsDate(d)}`,
+  `DTSTART;VALUE=DATE:${gcalStart}`,
+  `DTEND;VALUE=DATE:${gcalEnd}`,
   `SUMMARY:${data.title}`,
   `DESCRIPTION:${(data.description ?? "").replace(/\n/g, "\\n")}`,
   `LOCATION:${(data.location ?? "") + (data.address ? ", " + data.address : "")}`,
@@ -125,24 +117,21 @@ const mapPin  = [{
 }];
 
 /* ── Related events ── */
-const today = new Date();
-today.setHours(0, 0, 0, 0);
+const todayKey = eventDayKey(new Date(), timeZone);
 
 let allEvents = [];
 try { allEvents = await getCollection("events"); } catch { allEvents = []; }
 
 const relatedEvents = allEvents
   .filter(e => {
-    const eDate = new Date(e.data.eventDate);
-    eDate.setHours(0, 0, 0, 0);
     return (
       e.slug !== event.slug &&
-      eDate >= today &&
+      eventDayKey(cmsEventDate(e, "eventDate"), timeZone) >= todayKey &&
       (e.data.category === data.category ||
         (e.data.city ?? e.slug.split("/")[0]).toLowerCase() === city.toLowerCase())
     );
   })
-  .sort((a, b) => new Date(a.data.eventDate).getTime() - new Date(b.data.eventDate).getTime())
+  .sort((a, b) => byEventDay(cmsEventDate(a, "eventDate"), cmsEventDate(b, "eventDate"), timeZone))
   .slice(0, 4);
 
 /* ── Related guides ── */
@@ -294,10 +283,7 @@ const pageUrl = Astro.url.href;
           </div>
           <div class="relatedGrid">
             {relatedEvents.map(e => {
-              const ed  = new Date(e.data.eventDate);
-              const mon = ed.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
-              const day = ed.getDate();
-              const dow = ed.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
+              const { mon, day, dow } = eventDayLabels(cmsEventDate(e, "eventDate"), timeZone);
               const eCity = (e.data.city ?? e.slug.split("/")[0]).toLowerCase().trim();
               const eSlug = (e.slug.split("/").pop() ?? "").toLowerCase();
               const href = e.data.url

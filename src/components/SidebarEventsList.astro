@@ -32,6 +32,8 @@ import {
   ENGINE_API_BASE,
   EVENTS_HUB_BASE,
 } from "../lib/events.js";
+import { getTimeZoneForCity } from "../lib/cityConfigs.js";
+import { eventDayLabels } from "../lib/eventDate.js";
 
 interface Props {
   events: any[];
@@ -46,6 +48,7 @@ const { events, city, featureTop = true } = Astro.props;
 
 const marketSlug = String(city ?? "").toLowerCase().trim();
 const isLive = ENGINE_CITIES.has(marketSlug);
+const timeZone = getTimeZoneForCity(marketSlug);
 
 // Split the feed when featureTop is on: sponsored events lead the rotating
 // slot; with none in the stream, fall back to the nearest-upcoming picks so
@@ -62,14 +65,10 @@ const hasAny = rotating.length > 0 || staticList.length > 0;
 
 // Shared row-field derivation (server render) — used by both zones.
 function rowFields(e: any) {
-  const d       = new Date(e.data.eventDate);
   const evCity  = (e.data.city ?? (e.slug?.split("/")[0] ?? city)).toLowerCase().trim();
   const evSlug  = e.slug?.split("/").pop() ?? "";
   return {
-    dow:     d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase(),
-    day:     d.getDate(),
-    mon:     d.toLocaleDateString("en-US", { month: "short" }).toUpperCase(),
-    monFull: d.toLocaleDateString("en-US", { month: "short" }),
+    ...eventDayLabels(e.data.eventDate, timeZone), // the event's own local day
     href:    e.data.url ?? `/${evCity}/events/${evSlug}/`,
     cityLbl: cityDisplayName(evCity),
     isExt:   !!e.data.url,
@@ -82,6 +81,7 @@ function rowFields(e: any) {
   data-sel-live={isLive ? "1" : undefined}
   data-sel-engine={isLive ? ENGINE_API_BASE : undefined}
   data-sel-market={isLive ? marketSlug : undefined}
+  data-sel-tz={isLive ? timeZone : undefined}
   data-sel-hub={isLive ? EVENTS_HUB_BASE : undefined}
   data-sel-city-display={isLive ? JSON.stringify(CITY_DISPLAY) : undefined}
   data-sel-feature-top={featureTop ? "1" : undefined}
@@ -163,6 +163,8 @@ function rowFields(e: any) {
 </div>
 
 <script>
+  import { byEventDay, eventDayKey, eventDayLabels } from "../lib/eventDate.js";
+
   /* Client-side live sync — engine cities only (wrapper carries data-sel-live).
      Mirrors the server pipeline in events.js: map engine rows → drop past
      events (yesterday EST cutoff, sponsored always pass) → chronological
@@ -202,10 +204,6 @@ function rowFields(e: any) {
   /* Yesterday in EST/EDT — same HARD_CUTOFF rule as events.js */
   const cutoff = new Date(Date.now() - 86_400_000)
     .toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-
-  function dateKey(raw: unknown): string {
-    return String(raw ?? "").split("T")[0];
-  }
 
   function isSponsored(tags: unknown): boolean {
     if (!tags) return false;
@@ -257,19 +255,8 @@ function rowFields(e: any) {
     return cal;
   }
 
-  function fmt(e: any) {
-    const d = new Date(e.start_datetime);
-    const ok = !isNaN(d.getTime());
-    return {
-      dow: ok ? d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase() : "",
-      day: ok ? String(d.getDate()) : "",
-      mon: ok ? d.toLocaleDateString("en-US", { month: "short" }).toUpperCase() : "",
-      monFull: ok ? d.toLocaleDateString("en-US", { month: "short" }) : "",
-    };
-  }
-
-  function buildRow(e: any, map: Record<string, string>, hub: string, market: string): HTMLElement {
-    const { dow, day, mon, monFull } = fmt(e);
+  function buildRow(e: any, map: Record<string, string>, hub: string, market: string, tz: string): HTMLElement {
+    const { dow, day, mon, monFull } = eventDayLabels(e.start_datetime, tz);
     const sponsored = isSponsored(e.partner_tags);
 
     const a = el("a", `sel-row${sponsored ? " is-sponsored" : ""}`) as HTMLAnchorElement;
@@ -290,8 +277,8 @@ function rowFields(e: any) {
     return a;
   }
 
-  function buildSlide(e: any, map: Record<string, string>, hub: string, market: string, active: boolean): HTMLElement {
-    const { dow, day, mon, monFull } = fmt(e);
+  function buildSlide(e: any, map: Record<string, string>, hub: string, market: string, tz: string, active: boolean): HTMLElement {
+    const { dow, day, mon, monFull } = eventDayLabels(e.start_datetime, tz);
     const sponsored = isSponsored(e.partner_tags);
 
     const a = el("a", `sel-fslide${active ? " sel-fslide--active" : ""}`) as HTMLAnchorElement;
@@ -312,10 +299,10 @@ function rowFields(e: any) {
     return a;
   }
 
-  function buildFeature(rotating: any[], map: Record<string, string>, hub: string, market: string): HTMLElement {
+  function buildFeature(rotating: any[], map: Record<string, string>, hub: string, market: string, tz: string): HTMLElement {
     const feature = el("div", "sel-feature");
     feature.setAttribute("aria-label", "Featured events");
-    rotating.forEach((e, i) => feature.append(buildSlide(e, map, hub, market, i === 0)));
+    rotating.forEach((e, i) => feature.append(buildSlide(e, map, hub, market, tz, i === 0)));
     if (rotating.length > 1) {
       const dots = el("div", "sel-fdots");
       rotating.forEach((_, i) => {
@@ -365,6 +352,7 @@ function rowFields(e: any) {
     const engine = wrap.dataset.selEngine ?? "";
     const market = wrap.dataset.selMarket ?? "";
     const hub = wrap.dataset.selHub ?? "";
+    const tz = wrap.dataset.selTz || "America/New_York"; // the city's zone, not the reader's
     if (!engine || !market) return;
 
     let map: Record<string, string> = {};
@@ -374,8 +362,8 @@ function rowFields(e: any) {
     if (!events) return; // fetch failed — keep the build-time snapshot (still rotating)
 
     const upcoming = events
-      .filter((e: any) => isSponsored(e.partner_tags) || dateKey(e.start_datetime) >= cutoff)
-      .sort((a: any, b: any) => dateKey(a.start_datetime).localeCompare(dateKey(b.start_datetime)));
+      .filter((e: any) => isSponsored(e.partner_tags) || eventDayKey(e.start_datetime, tz) >= cutoff)
+      .sort((a: any, b: any) => byEventDay(a.start_datetime, b.start_datetime, tz));
     if (upcoming.length === 0) return; // empty feed — keep the snapshot
 
     if (wrap.dataset.selFeatureTop) {
@@ -384,9 +372,9 @@ function rowFields(e: any) {
       const rotIds    = new Set(rotating.map((e: any) => e.id));
       const rest      = upcoming.filter((e: any) => !rotIds.has(e.id)).slice(0, 6);
 
-      const feature = buildFeature(rotating, map, hub, market);
+      const feature = buildFeature(rotating, map, hub, market, tz);
       const listDiv = el("div", "sel-list");
-      for (const e of rest) listDiv.append(buildRow(e, map, hub, market));
+      for (const e of rest) listDiv.append(buildRow(e, map, hub, market, tz));
 
       const w = wrap as any;
       if (typeof w._selStop === "function") w._selStop(); // clear the snapshot's timer
@@ -396,7 +384,7 @@ function rowFields(e: any) {
     }
 
     const listDiv = el("div", "sel-list");
-    for (const e of upcoming.slice(0, 6)) listDiv.append(buildRow(e, map, hub, market));
+    for (const e of upcoming.slice(0, 6)) listDiv.append(buildRow(e, map, hub, market, tz));
     wrap.replaceChildren(listDiv);
   }
 
