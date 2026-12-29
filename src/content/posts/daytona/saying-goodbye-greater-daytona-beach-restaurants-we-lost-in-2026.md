@@ -22,6 +22,8 @@ relevantUntil: 2027-01-03
 showTableOfContents: true
 ---
 
+_Featured photo: the former Takeya Japanese Steak House in Ormond Beach. Photo courtesy of Dom B._
+
 _From decades-old neighborhood favorites to restaurants that barely had time to find their footing, we look back at the places that served their final meals in 2026._
 
 Some of the hardest goodbyes this year came in the form of a note taped to a restaurant's front door.
