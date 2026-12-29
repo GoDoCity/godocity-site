@@ -21,6 +21,9 @@ import SidebarEventsList from "../components/SidebarEventsList.astro";
 import SidebarTipCallout from "../components/SidebarTipCallout.astro";
 
 interface Props {
+  /** Share image and Article fields for search (see SeoHead.astro). */
+  image?: string;
+  article?: Record<string, any>;
   title: string;
   subtitle?: string;
   cityBase?: string;
@@ -29,7 +32,7 @@ interface Props {
   hideHeader?: boolean;
 }
 
-const { title, subtitle, cityBase = "daytona", topic = "", showToC = false, hideHeader = false } = Astro.props;
+const { title, subtitle, cityBase = "daytona", topic = "", showToC = false, hideHeader = false, image, article } = Astro.props;
 
 /* ── Events for sidebar ── */
 const eventList = (await getMergedCityEvents(cityBase)).slice(0, 6);
@@ -45,7 +48,7 @@ const topicEmoji: Record<string, string> = {
 const emoji = topicEmoji[topic] ?? "📖";
 ---
 
-<Base title={title} subtitle={subtitle} cityBase={cityBase}>
+<Base title={title} subtitle={subtitle} cityBase={cityBase} image={image} article={article}>
 
   <section class="gl-wrap">
 

@@ -1,0 +1,98 @@
+---
+/**
+ * Analytics.astro — Cloudflare Web Analytics + Google Analytics 4, production
+ * builds only, each switched on by its own build variable (Cloudflare Pages →
+ * godocity-site → Settings → Variables, Production):
+ *
+ *   PUBLIC_CF_WEB_ANALYTICS_TOKEN  — Web Analytics site token (cookie-free).
+ *                                    Skip it if the dashboard's automatic
+ *                                    Web Analytics toggle is used instead.
+ *   PUBLIC_GA4_MEASUREMENT_ID      — "G-XXXXXXX".
+ *
+ * Neither set → nothing is loaded. Preview builds never load either.
+ *
+ * Privacy: no email, name or free text is ever sent. Any query parameter that
+ * could carry personal data (email, name, phone, token, or any value with "@")
+ * is removed from page_location and page_referrer before GA4 sees them.
+ * Google signals and ad personalisation are off.
+ *
+ * Reporting dimensions sent with every GA4 hit:
+ *   market     — city slug ("daytona"), or "network"
+ *   page_type  — home | article | event | form | page
+ * Register both as event-scoped custom dimensions in GA4 (Admin → Custom
+ * definitions). content_group carries the market too.
+ *
+ * Conversions: pages call window.godoTrack(name, params). It forwards to GA4
+ * and drops any parameter not on the allow-list below. Mark "sign_up" and
+ * "generate_lead" as key events in GA4.
+ */
+import { isProductionBuild, marketFromPath } from "../lib/seo/site.js";
+
+interface Props { market?: string; pageType?: string }
+
+const cfToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
+const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+const enabled = isProductionBuild();
+const path = Astro.url.pathname;
+const market = Astro.props.market || marketFromPath(path) || "network";
+const pageType =
+  Astro.props.pageType ||
+  (/^\/(?:[a-z-]+\/)?$/.test(path) ? "home"
+    : /\/(subscribe|advertise|contact|connect)\/|submit/.test(path) ? "form"
+    : "page");
+const gaConfig = { market, page_type: pageType };
+---
+{enabled && cfToken && (
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>
+)}
+{enabled && ga4Id && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
+    <script is:inline define:vars={{ ga4Id, gaConfig }}>
+      (function () {
+        var PII_KEYS = /^(e-?mail|name|first_?name|last_?name|phone|tel|address|token|code|key)$/i;
+        function clean(u) {
+          if (!u) return u;
+          try {
+            var url = new URL(u, location.origin);
+            var drop = [];
+            url.searchParams.forEach(function (v, k) { if (PII_KEYS.test(k) || v.indexOf("@") > -1) drop.push(k); });
+            drop.forEach(function (k) { url.searchParams.delete(k); });
+            url.hash = "";
+            return url.toString();
+          } catch (e) { return u.split("?")[0]; }
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("consent", "default", {
+          ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted",
+        });
+        window.gtag("js", new Date());
+        window.gtag("set", { allow_google_signals: false, allow_ad_personalization_signals: false });
+        window.gtag("config", ga4Id, {
+          page_location: clean(location.href),
+          page_referrer: clean(document.referrer),
+          content_group: gaConfig.market,
+          market: gaConfig.market,
+          page_type: gaConfig.page_type,
+        });
+      })();
+    </script>
+  </>
+)}
+<script is:inline define:vars={{ market }}>
+  // window.godoTrack(name, params): the one way pages report conversions.
+  // Safe to call whether or not GA4 is loaded. Only allow-listed, non-personal
+  // parameters are forwarded.
+  (function () {
+    var ALLOWED = { method: 1, signup_source: 1, status: 1, form: 1, package: 1, budget: 1, event_id: 1, link_domain: 1 };
+    window.godoTrack = function (name, params) {
+      var out = { market: market };
+      params = params || {};
+      for (var k in params) {
+        if (ALLOWED[k] && params[k] != null && String(params[k]).indexOf("@") === -1) out[k] = String(params[k]).slice(0, 60);
+      }
+      if (typeof window.gtag === "function") window.gtag("event", name, out);
+    };
+  })();
+</script>

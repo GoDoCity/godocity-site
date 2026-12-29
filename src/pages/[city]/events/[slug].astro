@@ -156,7 +156,25 @@ const relatedGuides = allGuides
 const pageUrl = Astro.url.href;
 ---
 
-<Base title={`${data.title} | GoDo${cityCap}`} subtitle={`Good news for ${cityCap}`} cityBase={city}>
+<Base
+  title={`${data.title} | GoDo${cityCap}`}
+  subtitle={`Good news for ${cityCap}`}
+  cityBase={city}
+  description={data.description || `${data.title} at ${data.location}, ${dateLabel}.`}
+  image={data.image}
+  event={{
+    name: data.title,
+    startDate: data.eventDate,
+    endDate: data.endDate,
+    venue: data.location,
+    address: data.address,
+    lat: data.lat,
+    lng: data.lng,
+    description: data.description,
+    image: data.image,
+    ticketUrl: data.url,
+  }}
+>
 
   {/* ── HERO IMAGE ── */}
   {data.image && (

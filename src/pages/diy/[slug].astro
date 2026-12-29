@@ -31,7 +31,19 @@ function diyThumb(e) {
 }
 ---
 
-<Base title={`${data.title} | GoDoCity DIY`}>
+<Base
+  title={`${data.title} | GoDoCity DIY`}
+  description={data.intro}
+  image={data.heroImage || undefined}
+  article={{
+    headline: data.title,
+    description: data.intro,
+    image: data.heroImage || undefined,
+    published: data.pubDate,
+    authorName: data.author,
+    section: "DIY",
+  }}
+>
   <div class="diyPageWrap">
     <DiyPill
       title={data.title}

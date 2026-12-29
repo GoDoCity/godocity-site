@@ -1,0 +1,92 @@
+---
+/**
+ * SeoHead.astro — every search and sharing tag for a page, rendered inside
+ * Base.astro's <head>. Pages pass what they know; everything else has a
+ * market-aware default (src/lib/seo/site.js).
+ *
+ * Emits: <title>, meta description, canonical (always https://godocity.com),
+ * robots (noindex on preview builds and when asked), Open Graph, Twitter card,
+ * article:* times, and one JSON-LD @graph (Organization, WebSite on home
+ * pages, BreadcrumbList, Article/NewsArticle or Event).
+ */
+import {
+  canonicalUrl, absoluteUrl, marketFromPath, brandFor, marketDescription,
+  marketShareImage, clampDescription, isGenericDescription, isProductionBuild, canonicalPath,
+} from "../lib/seo/site.js";
+import { organization, website, breadcrumbList, article as articleNode, event as eventNode, graph, serialize } from "../lib/seo/jsonld.js";
+import { autoBreadcrumbs, pageNameFromTitle } from "../lib/seo/breadcrumbs.js";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  /** "article" for editorial pages; default "website". */
+  type?: "website" | "article";
+  /** Keep this page out of search results (admin tools, thank-you pages). */
+  noindex?: boolean;
+  /** Override the canonical path (default: this page's path). */
+  canonical?: string;
+  /** Article/NewsArticle fields (see lib/seo/jsonld.js article()). */
+  article?: Record<string, any>;
+  /** Event fields (see lib/seo/jsonld.js event()). */
+  event?: Record<string, any>;
+  /** Breadcrumb override, or false for none. Default: from the path. */
+  breadcrumbs?: { name: string; path: string }[] | false;
+  /** Extra schema.org nodes for this page. */
+  jsonLd?: Record<string, any>[];
+}
+
+const p = Astro.props;
+const path = canonicalPath(p.canonical ?? Astro.url.pathname);
+const market = marketFromPath(path);
+const brand = brandFor(market);
+
+const title = /GoDo/i.test(p.title) ? p.title : `${p.title} | ${brand}`;
+const description = clampDescription(
+  !isGenericDescription(p.description) ? p.description : p.article?.description || marketDescription(market),
+);
+const image = absoluteUrl(p.image || p.article?.image || p.event?.image || marketShareImage(market));
+const url = canonicalUrl(path);
+const type = p.type ?? (p.article ? "article" : "website");
+// An event more than 30 days past drops out of search (the page stays up).
+const eventEnd = p.event ? new Date(p.event.endDate || p.event.startDate) : null;
+const eventLongPast = eventEnd && !Number.isNaN(eventEnd.getTime()) && Date.now() - eventEnd.getTime() > 30 * 864e5;
+const noindex = p.noindex || eventLongPast || !isProductionBuild();
+
+const isHome = path === "/" || (market && path === `/${market}/`);
+const crumbs = p.breadcrumbs === false ? null : breadcrumbList(p.breadcrumbs ?? autoBreadcrumbs(path, pageNameFromTitle(p.title)));
+const ld = graph([
+  organization(),
+  isHome ? website(market) : null,
+  crumbs,
+  p.article ? articleNode({ ...p.article, path, description: p.article.description || description, market }) : null,
+  p.event ? eventNode({ ...p.event, path, market }) : null,
+  ...(p.jsonLd ?? []),
+]);
+const art = p.article;
+const iso = (d: any) => (d ? new Date(d).toISOString() : undefined);
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+{noindex
+  ? <meta name="robots" content="noindex, nofollow" />
+  : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+<meta property="og:site_name" content={brand} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={image} />
+{p.imageAlt && <meta property="og:image:alt" content={p.imageAlt} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+{art?.published && <meta property="article:published_time" content={iso(art.published)} />}
+{(art?.modified || art?.published) && <meta property="article:modified_time" content={iso(art.modified || art.published)} />}
+{art?.section && <meta property="article:section" content={art.section} />}
+{art?.authorName && <meta property="article:author" content={art.authorName} />}
+{ld && <script type="application/ld+json" set:html={serialize(ld)} />}
