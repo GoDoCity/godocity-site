@@ -1,6 +1,6 @@
 ---
 title: "Ring in 2027: Your Ultimate Greater Daytona Beach New Year's Eve Guide"
-pubDate: 2026-12-29
+pubDate: 2026-12-31
 author: Charles King
 category: Events
 subtopic: Holiday
@@ -36,7 +36,7 @@ _Event information and publicly listed ticket status last reviewed December 30, 
 
 ### New Year's Eve on Main Street — Daytona Beach
 
-<figure><img src="/images/db-nye-ai-enhanced.png" alt=""><figcaption>Photo courtesy of GoDoDaytona staff</figcaption></figure>
+<figure><img src="/images/db-nye-ai-enhanced.png" alt="Fireworks over a crowded Main Street in Daytona Beach on New Year's Eve, AI-enhanced illustrative image"><figcaption>AI-enhanced illustrative image. Photo courtesy of GoDoDaytona staff</figcaption></figure>
 
 Daytona Beach's biggest New Year's Eve street celebration returns for its 20th year, closing Main Street between Atlantic Avenue and Peninsula Drive to vehicle traffic and turning it into one enormous pedestrian party.
 
@@ -475,7 +475,7 @@ You don't need to spend hundreds of dollars to have a good New Year's Eve.
 
 Daytona Beach's Main Street celebration, Flagler Beach's surfboard drop and Ormond Beach's Winter Wonderland are all free to attend. The seven library celebrations offer free daytime entertainment, while New Smyrna Beach's Countdown Jam brings free live music to Flagler Avenue.
 
-Main Street Station and Avanu also offer free general admission or RSVPs, while The Bounty Bash has a $10 cover and Beachside Tavern offers $15 advance tickets through December 30.
+Main Street Station and Avanu also offer free general admission or RSVPs, while The Bounty Bash has a $10 cover and Beachside Tavern tickets are $25 on New Year's Eve.
 
 Keep in mind that food, drinks and parking may cost extra.
 
