@@ -22,15 +22,17 @@ relevantUntil: 2026-12-31
 showTableOfContents: true
 ---
 
-New York has its famous ball drop. Flagler Beach has a surfboard. And in Ormond Beach, they're bringing snow to Florida.
+The countdown to 2027 is on, and if you're still figuring out where to spend New Year's Eve, there's no shortage of ways to celebrate close to home.
 
-There are plenty of ways to say goodbye to 2026 around Greater Daytona Beach, whether you're planning a night out with friends, looking for a romantic dinner for two or hoping to celebrate with the kids and still be home before midnight.
+New York may have its famous ball drop, but Flagler Beach has a surfboard. In Ormond Beach, families can enjoy a little Florida snow and fireworks at 9 p.m. And on Daytona Beach's Main Street, the party continues into the early hours of the new year.
 
-We've rounded up New Year's Eve celebrations across Volusia and Flagler counties, from free community gatherings to elaborate hotel parties and everything in between.
+We've refreshed our guide for the December 31 celebrations across Volusia and Flagler counties, with updated ticket information, four sold-out events to be aware of, seven free library celebrations for the little ones and safe ways to get home. Whether you're looking for a free countdown, a live band, dinner for two or an all-out midnight celebration, there's still time to make a plan.
 
-New Year's Eve falls on Thursday, December 31. Unless otherwise noted, all events below take place that day. Published prices may exclude taxes, gratuities and ticketing fees. Check with individual venues for remaining availability and age restrictions before heading out.
+**Three free countdowns to put on your radar:** Ormond Beach's Winter Wonderland at 9 p.m., Daytona Beach's Main Street ball drop and oceanfront fireworks at midnight, and Flagler Beach's surfboard drop at midnight.
 
-_Event information and publicly listed ticket status last reviewed December 30, 2026. Ticket and restaurant availability can change throughout the day._
+All events below take place Thursday, December 31, unless otherwise noted. Times are Eastern. Published prices may exclude taxes, gratuities and ticketing fees. Check with individual venues for current ticket inventory, dinner reservations and age restrictions before heading out.
+
+*Updated for December 31, 2026. Event information and publicly listed ticket status were reviewed December 30. Availability and schedules may change.*
 
 # **Fireworks, ball drops and community celebrations**
 
@@ -62,7 +64,7 @@ All activities are advertised as free, with food available for purchase.
 
 ### New Year's Eve Surfboard Drop — Flagler Beach
 
-<figure><img src="/images/flagler-surf-drop.jpg" alt=""><figcaption>photo courtesy flaglernewsweekly.com </figcaption></figure>
+<figure><img src="/images/flagler-surf-drop.jpg" alt="Spectators watching fireworks behind a palm tree in Flagler Beach"><figcaption>photo courtesy flaglernewsweekly.com </figcaption></figure>
 
 Flagler Beach puts its own coastal spin on a New Year's Eve tradition. Instead of dropping a ball at midnight, the community lowers a surfboard.
 
@@ -70,7 +72,7 @@ The fourth annual celebration at Veterans Park includes music, games, food, a mo
 
 - **When:** 7 p.m.–1 a.m.
 - **Where:** Veterans Park, 105 S. Second St., Flagler Beach
-- **Admission:** Free
+- **Admission:** Free and open to the public, according to [AskFlagler](https://askflagler.com/new-years-eve-flagler-county-2026/)
 - [Celebration details](https://www.visitflagler.com/blog/5-ways-to-ring-in-the-new-year-right-in-palm-coast-and-the-flagler-beaches/)
 
 # **Family-friendly celebrations**
@@ -133,7 +135,7 @@ The early celebration includes food, arcade credits and unlimited play on eligib
 - **When:** Early celebration at 4 p.m.; late celebration at 9 p.m.
 - **Where:** 1507 Cornerstone Blvd., Daytona Beach
 - **Ages:** All ages
-- **Admission:** Ticketed; check booking pages for package prices
+- **Admission:** Ticketed. Both booking pages displayed a purchase option December 30; check package prices and remaining inventory before buying.
 - [Early celebration tickets](https://www.prekindle.com/event/76999-celebrate-new-years-eve-early-at-dandb-daytona-beach)
 - [Late celebration tickets](https://www.prekindle.com/event/21475-midnight-looks-better-at-dave-and-busters-daytona-beach)
 
@@ -141,7 +143,7 @@ The early celebration includes food, arcade credits and unlimited play on eligib
 
 ### Neon Party at Main Street Station — Daytona Beach
 
-<figure><img src="/images/main-st-station-nye.webp" alt="{original}"><figcaption>Photo courtesy Main Street Station</figcaption></figure>
+<figure><img src="/images/main-st-station-nye.webp" alt="Main Street Station poster for its Glow Into 2027 party on December 31 at 316 Main Street, Daytona Beach {original}"><figcaption>Photo courtesy Main Street Station</figcaption></figure>
 
 Pull out those neon shirts and glow bracelets. Main Street Station is hosting Papa Wheelee on its main stage and DJ Sparky for an evening of live music and dancing in the middle of Daytona's street celebration.
 
@@ -157,11 +159,11 @@ General admission is free, while a $100 VIP package includes reserved seating, d
 
 The Bank is bringing CRASHROCKET to Main Street for its New Year's Eve celebration.
 
-Various ticket and reservation packages are available through the venue's ticketing page.
+The venue's ticketing page listed a range of admission and reservation packages December 30.
 
 - **When:** 7 p.m.–2 a.m.
 - **Where:** 701 Main St., Daytona Beach
-- **Admission:** Ticket options start at $44.35, including fees
+- **Admission:** Ticket options were listed from $44.35, including fees, on December 30; check availability.
 - [Tickets and information](https://tickets.bestofdaytona.com/events/new-years-eve-2027-12-31-2026)
 
 ### New Year's Eve at Coyote Ugly — Daytona Beach
@@ -206,7 +208,7 @@ Jerry's Tiki Bar is hosting the Tommy Mac Band for a New Year's Eve performance 
 
 ### Flagler Avenue Countdown Jam — New Smyrna Beach
 
-<figure><img src="/images/nsb-flagler-av-nye-27.jpg" alt="{original}"><figcaption>Photo courtesy of Flagler Avenue Hospitality Group </figcaption></figure>
+<figure><img src="/images/nsb-flagler-av-nye-27.jpg" alt="Countdown Jam show schedule for December 26 to 31 on Flagler Avenue in New Smyrna Beach {original}"><figcaption>Photo courtesy of Flagler Avenue Hospitality Group </figcaption></figure>
 
 New Year's Eve festivities are already underway on Flagler Avenue. The Countdown Jam Music Festival runs December 26–31, with free live performances at multiple participating venues.
 
@@ -221,26 +223,26 @@ Check the festival organizer's schedule for individual performers and showtimes.
 
 Beachside Tavern is welcoming 2027 with live music from Trae Pierce and the T'Stones.
 
-Advance tickets cost $15 through December 30, increasing to $25 on New Year's Eve. Admission is limited, and table reservations are offered separately.
+Admission is $25 on New Year's Eve, both online and at the door if space remains. Table reservations are offered separately.
 
 - **When:** Doors open at 7 p.m.; music begins at 8 p.m.
 - **Where:** 690 E. Third Ave., New Smyrna Beach
-- **Admission:** $15 advance; $25 on December 31. The organizer's ticket page remained on sale December 30.
+- **Admission:** $25 on December 31. The organizer's ticket page remained on sale December 30; check current inventory.
 - **Ages:** 21+
 - **Parking:** Free
 - [Purchase tickets](https://www.eventbrite.com/e/new-years-eve-party-with-trae-pierce-and-the-tstones-tickets-2003892405127)
 
 ### New Year's Eve at Avanu on Flagler — New Smyrna Beach
 
-<figure><img src="/images/nsb-flagler-avenu.jpg" alt="{original}"><figcaption>Photo courtesy Flagler Avanu</figcaption></figure>
+<figure><img src="/images/nsb-flagler-avenu.jpg" alt="Avanu on Flagler New Year's Eve poster: December 31 at 8 p.m., music by JimmyAli and a midnight toast {original}"><figcaption>Photo courtesy Flagler Avanu</figcaption></figure>
 
 DJ JimmyAli will provide the soundtrack for Avanu's New Year's Eve party, with music leading up to a midnight toast.
 
-The organizer is offering free RSVPs.
+The organizer's ticketing page advertised free RSVPs on December 30.
 
 - **When:** 8 p.m.–midnight
 - **Where:** 392 Flagler Ave., New Smyrna Beach
-- **Admission:** Free RSVP; food and drinks additional
+- **Admission:** Free RSVP; food and drinks additional. Check that RSVPs remain available.
 - [Event details and RSVP](https://tickets.bestofdaytona.com/events/new-years-eve-at-avanu-on-flagler-12-31-2026)
 
 ### Tru Adkins at Sharky's — New Smyrna Beach
@@ -303,14 +305,14 @@ A glass of champagne is included.
 - **When:** 4–10:30 p.m.
 - **Where:** 1870 Victory Circle, Daytona Beach
 - **Price:** $90 per person, plus additional charges
-- **Reservations:** 386-323-9777, ext. 5182
+- **Reservations:** Call 386-323-9777, ext. 5182 to confirm remaining seating.
 - [Menu and information](https://www.blueflamedaytona.com/event/the-champagne-grand-prix-br-new-years-eve-dinner/)
 
 ### Dinner and Party on the Lawn at Cast & Crew — Daytona Beach
 
 The Renaissance Daytona Beach Oceanfront Hotel is offering a four-course chef's tasting menu, followed by an outdoor celebration with a DJ, fire pits and views of the midnight fireworks.
 
-Dinner guests are invited to continue the evening at the lawn party.
+Dinner guests are invited to continue the evening at the lawn party. Confirm dinner reservations before heading out.
 
 - **When:** Dinner from 5–10 p.m.; lawn party begins at 9 p.m.
 - **Where:** 640 N. Atlantic Ave., Daytona Beach
@@ -330,13 +332,14 @@ Diners can also purchase a $50 add-on ticket for entry to the hotel's New Year's
 
 ### New Year's Eve at Azure — Daytona Beach Shores
 
-<figure><img src="/images/dbs-azure.jpg" alt=""><figcaption>Photo courtesy The Shores Resort and Spa</figcaption></figure>
+<figure><img src="/images/dbs-azure.jpg" alt="Glass of sparkling wine beside a plated dish on a candlelit table"><figcaption>Photo courtesy The Shores Resort and Spa</figcaption></figure>
 
 The Shores Resort & Spa is offering a special three-course dinner at its oceanfront restaurant, Azure. The regular à la carte menu will also be available.
 
 - **When:** 5–9 p.m.
 - **Where:** 2637 S. Atlantic Ave., Daytona Beach Shores
 - **Price:** $84 per adult for the holiday dinner
+- **Reservations:** Call 866-934-7467 or use the reservation link to confirm seating.
 - [Menu and reservations](https://www.shoresresort.com/events/new-years-eve-dinner/)
 
 ### Five-Course Chef's Dinner at The Bounty — New Smyrna Beach
@@ -348,6 +351,7 @@ Dinner tickets also include admission to the Bounty Bash later that evening.
 - **When:** Cocktail hour at 5:30 p.m.; dinner from 6:30–8:30 p.m.
 - **Where:** 414 Flagler Ave., New Smyrna Beach
 - **Price:** $125 per person, plus tax and gratuity; beverages additional
+- **Reservations:** Advance dinner booking; confirm remaining seating.
 - [Menu and dinner reservations](https://flaglertavern.com/the-bounty/an-extraordinary-new-years-eve-in-the-bounty-dine-dance-welcome-2027/)
 
 ### New Year's Eve at Riverpark Terrace — New Smyrna Beach
@@ -364,13 +368,13 @@ Riverpark Terrace has announced a special holiday menu and live music from Amy A
 
 ### Hard Rockers & High Rollers — Daytona Beach
 
-<figure><img src="/images/hard-rock-nye-2027.webp" alt="{original}"><figcaption>photo courtesy Hard Rock Daytona </figcaption></figure>
+<figure><img src="/images/hard-rock-nye-2027.webp" alt="Hard Rock Hotel Daytona Beach poster for Hard Rockers and High Rollers, a Casino Royale themed party on December 31 {original}"><figcaption>photo courtesy Hard Rock Daytona </figcaption></figure>
 
 Hard Rock Hotel Daytona Beach is taking inspiration from Casino Royale for its New Year's Eve party, complete with casino-style games, live music, DJs, food stations and midnight fireworks.
 
 General admission includes an open bar from 8–11 p.m. The VIP package offers earlier entry, reserved seating, a premium buffet, extended bar service and event valet parking.
 
-Overnight packages are also available.
+Overnight packages are also advertised; confirm room and party-package availability.
 
 - **When:** 8 p.m.–1 a.m.; VIP entry at 7 p.m.
 - **Where:** 918 N. Atlantic Ave., Daytona Beach
@@ -395,7 +399,7 @@ If you're considering a New Year's Eve staycation, The Shores is hosting a beach
 
 - **When:** 9 p.m.–1 a.m.
 - **Where:** 2637 S. Atlantic Ave., Daytona Beach Shores
-- **Admission:** Overnight hotel reservation required
+- **Admission:** Overnight hotel reservation required; confirm room availability.
 - [Celebration and accommodation information](https://www.shoresresort.com/events/a-new-years-eve-celebration/)
 
 ### Black Tie New Year's Eve at Chill Bar — Flagler Beach (SOLD OUT)
@@ -409,7 +413,7 @@ The rooftop bar at Compass Hotel by Margaritaville is hosting a black-tie-themed
 
 ### New Year's Eve at Hammock Beach — Palm Coast
 
-<figure><img src="/images/hammock-nye-2027.webp" alt=""><figcaption>Photo courtesy of Hammock Beach Golf Resort & Spa</figcaption></figure>
+<figure><img src="/images/hammock-nye-2027.webp" alt="Two people toasting with champagne as others hold sparklers"><figcaption>Photo courtesy of Hammock Beach Golf Resort & Spa</figcaption></figure>
 
 Hammock Beach Golf Resort & Spa is offering several New Year's Eve experiences, including a grand buffet, live entertainment, children's activities and a midnight fireworks display.
 
@@ -434,9 +438,9 @@ The public celebration at Artisan Alley Garage includes a costume contest, live 
 - **Admission:** $150 per person; general admission was available on the fundraiser's ticket page December 30.
 - [Purchase tickets](https://www.zeffy.com/en-US/ticketing/cheers-to-100-years)
 
-### New Year's Eve Beach Campfires — Daytona Beach
+### New Year's Eve Beach Campfires — Daytona Beach (SHARED EVENT SOLD OUT)
 
-<figure><img src="/images/db-bonfire-nsb.webp" alt="{fill}"><figcaption>Image courtesy DB-Bonfire-NSB</figcaption></figure>
+<figure><img src="/images/db-bonfire-nsb.webp" alt="Countdown Social promotional image of friends around beach campfires with fireworks over a pier {fill}"><figcaption>Image courtesy DB-Bonfire-NSB</figcaption></figure>
 
 Instead of watching the fireworks from Main Street, you can spend the evening around a reserved beach bonfire near the Daytona Beach Pier.
 
@@ -475,7 +479,7 @@ You don't need to spend hundreds of dollars to have a good New Year's Eve.
 
 Daytona Beach's Main Street celebration, Flagler Beach's surfboard drop and Ormond Beach's Winter Wonderland are all free to attend. The seven library celebrations offer free daytime entertainment, while New Smyrna Beach's Countdown Jam brings free live music to Flagler Avenue.
 
-Main Street Station and Avanu also offer free general admission or RSVPs, while The Bounty Bash has a $10 cover and Beachside Tavern tickets are $25 on New Year's Eve.
+Main Street Station offers free general admission, and Avanu advertises free RSVPs. The Bounty Bash has a $10 cover, while The Cove's house-music party is $20 and Beachside Tavern's day-of admission is $25 if space remains.
 
 Keep in mind that food, drinks and parking may cost extra.
 
@@ -483,9 +487,11 @@ Keep in mind that food, drinks and parking may cost extra.
 
 **Parking:** Main Street will be closed to vehicle traffic between A1A and Peninsula Drive during the Daytona Beach celebration. The Ocean Center's parking garage at 701 Earl St. is one nearby option. Its published rates include $15 daily event parking and a $30 overnight charge beginning at 3 a.m. Confirm the applicable rate on arrival. The garage and Ocean Center surface lots accept cards, not cash.
 
+**Beach fireworks:** Personal fireworks are not allowed on Volusia County beaches, including on New Year's Eve. Leave the show to the professionals. [Beach safety rules](https://www.volusia.org/services/public-protection/beach-safety/beach-safety-tips.stml)
+
 **Transportation:** Volusia County has announced that VoTran, VoAccess and VoRide will not operate on New Year's Day. Don't assume public transportation will be available to take you home after midnight.
 
-**Reservations:** With New Year's Eve approaching, contact your chosen restaurant or venue before leaving home, even if its booking page is still online.
+**Reservations:** For New Year's Eve, call your chosen restaurant or venue before leaving home, even if its booking page is still online. A public event listing is not a guarantee of remaining seats or tickets.
 
 **Getting home:** Arrange a designated driver, taxi, rideshare or overnight accommodation in advance if you plan to drink. Allow extra time for pickup near major celebrations and road closures. 
 
