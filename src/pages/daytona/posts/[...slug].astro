@@ -147,7 +147,7 @@ const subtopicLabel = tagLabelFromKey(subtopicKey).toUpperCase();
 
 ---
 
-<Base title={title} subtitle={subtitle} cityBase="daytona" share={{ type: "article", description: post.data.description, image: hero || undefined }}>
+<Base title={title} subtitle={subtitle} cityBase="daytona" description={post.data.description} image={hero || undefined} article={{ headline: title }}>
   <section class="section">
     <div class="pageWrap">
       <div class="postLayout">
