@@ -4,7 +4,13 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { getThemeForCity } from "../lib/cityConfigs.js";
 
-const { title, subtitle, cityBase } = Astro.props;
+const { title, subtitle, cityBase, share } = Astro.props;
+
+/* Link-preview tags (Facebook, Messages, X), only for pages that pass
+   share={{ description, image, type }}. Always the public godocity.com address. */
+const SITE = "https://godocity.com";
+const shareUrl = `${SITE}${Astro.url.pathname.replace(/\/?$/, "/")}`;
+const shareImage = share?.image ? encodeURI(decodeURI(new URL(share.image, SITE).toString())) : null;
 
 // Theme is resolved from cityConfigs.js — add new cities there, not here.
 const theme = getThemeForCity(cityBase);
@@ -18,7 +24,18 @@ const theme = getThemeForCity(cityBase);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@400;700;900&family=Neonderthaw&family=Yellowtail&family=Monoton&family=Roboto:wght@400;900&family=Roboto+Condensed:wght@400;900&display=swap" rel="stylesheet" />
     <title>{title}</title>
-    <meta name="description" content={subtitle ?? "GoDoCity – multi-city local content platform"} />
+    <meta name="description" content={share?.description || (subtitle ?? "GoDoCity – multi-city local content platform")} />
+    {share && (
+      <>
+        <link rel="canonical" href={shareUrl} />
+        <meta property="og:type" content={share.type ?? "website"} />
+        <meta property="og:title" content={title} />
+        <meta property="og:url" content={shareUrl} />
+        {share.description && <meta property="og:description" content={share.description} />}
+        {shareImage && <meta property="og:image" content={shareImage} />}
+        <meta name="twitter:card" content={shareImage ? "summary_large_image" : "summary"} />
+      </>
+    )}
     <link rel="stylesheet" href="/styles/themes.css?v=1.2" />
   </head>
   <style is:global>
