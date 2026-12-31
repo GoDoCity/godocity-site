@@ -31,7 +31,7 @@ const post = async (body) => {
 test("a new subscriber counts once and stores the first-touch campaign", async () => {
   const calls = stub();
   const r = await post({ email: "a@b.co", source: "article-sidebar", market: "daytona", attribution: FB });
-  assert.equal(r.body.new, true);
+  assert.deepEqual([r.body.new, r.body.conversion], [true, "new_subscriber"]);
   const fields = calls.at(-1).body.fields;
   assert.deepEqual(fields, {
     signup_source: "article-sidebar", signup_market: "daytona", signup_utm_source: "facebook", signup_utm_medium: "paid",
@@ -46,20 +46,20 @@ test("existing subscribers, honeypot hits and failures never count, and never ov
   assert.equal(calls.length, 1, "lookup only");
   calls = stub({ existing: { id: "9", status: "active", groups: [] } });
   const joined = await post({ email: "a@b.co", attribution: FB });
-  assert.deepEqual([joined.body.status, joined.body.new], ["created", undefined]);
+  assert.deepEqual([joined.body.status, joined.body.new, joined.body.conversion], ["created", undefined, "new_market"]);
   assert.equal(calls.at(-1).body, undefined, "fields untouched");
   stub({ existing: { id: "9", status: "unsubscribed", groups: [] } });
   assert.equal((await post({ email: "a@b.co" })).body.new, undefined);
   calls = stub();
-  assert.equal((await post({ email: "a@b.co", nl_hp: "bot" })).body.new, undefined);
+  assert.equal((await post({ email: "a@b.co", nl_hp: "bot" })).body.conversion, undefined);
   assert.equal(calls.length, 0, "honeypot never reaches MailerLite");
   for (const s of [422, 500]) {
     stub({ createStatus: s });
     const r = await post({ email: "a@b.co" });
-    assert.deepEqual([r.body.ok, r.body.new], [false, undefined]);
+    assert.deepEqual([r.body.ok, r.body.conversion], [false, undefined]);
   }
   stub({ createStatus: 200 }); // a double click: the parallel request already created it
-  assert.equal((await post({ email: "a@b.co" })).body.new, undefined);
+  assert.equal((await post({ email: "a@b.co" })).body.conversion, undefined);
 });
 
 test("fields stay off until the MailerLite fields exist", async () => {
@@ -118,6 +118,21 @@ test("a sign-up box hands the address over once, never in the URL", () => {
   const b = visit(`${S}/daytona/subscribe/`, { store: a.store });
   assert.deepEqual({ ...b.api.take() }, { email: "a@b.co", source: "newsletter-banner" });
   assert.equal(b.api.take(), null, "a refresh finds nothing");
+});
+
+test("tracked Facebook and Instagram article links are stored with the sign-up", async () => {
+  for (const [network, referrer] of [["facebook", "https://l.facebook.com/"], ["instagram", "https://l.instagram.com/"]]) {
+    const landing = "/daytona/posts/new-year/";
+    const article = visit(`${S}${landing}?utm_source=${network}&utm_medium=social&utm_campaign=new-year-2027&fbclid=X`, { referrer });
+    visit(`${S}/daytona/events/`, { referrer: `${S}${landing}`, store: article.store }); // reads another page first
+    const page = visit(`${S}/daytona/subscribe/`, { referrer: `${S}/daytona/events/`, store: article.store });
+    const calls = stub();
+    await post({ email: "a@b.co", source: "subscribe-page", market: "daytona", attribution: page.api.attribution() });
+    assert.deepEqual(calls.at(-1).body.fields, {
+      signup_source: "subscribe-page", signup_market: "daytona", signup_utm_source: network, signup_utm_medium: "social",
+      signup_utm_campaign: "new-year-2027", signup_landing: landing,
+    });
+  }
 });
 
 test("daysPhrase", () => {

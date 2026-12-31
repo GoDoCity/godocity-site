@@ -6,8 +6,9 @@
  *            godoevents-site's /api/newsletter proxy for the events pages.
  *   → 200 {ok:true, status:"created"|"existing"|"waitlisted", list, market}
  *         only when MailerLite reports the subscriber active in the group.
- *         plus new:true only when the address was new to MailerLite. Count that
- *         and nothing else: a honeypot hit answers "created" without it.
+ *         plus conversion "new_subscriber" | "new_market" | "waitlist" when
+ *         something new happened, and new:true when the address was new to
+ *         MailerLite. Count only `conversion`: a honeypot hit has none.
  *         "waitlisted" = a city whose newsletter hasn't launched (its waitlist).
  *   → 400 {ok:false, error}  invalid / refused / previously unsubscribed
  *   → 503 {ok:false, error}  MAILERLITE_API_KEY not bound in Pages env
@@ -20,7 +21,7 @@
  * then saw a success screen without being subscribed. The legacy name is no
  * longer read.
  */
-import { subscribeToNewsletter, normalizeSource } from "../_lib/mailerlite.js";
+import { attributionFields, subscribeToNewsletter, normalizeSource } from "../_lib/mailerlite.js";
 import { getNewsletterGroupId } from "../../src/lib/cityConfigs.js";
 
 export async function onRequestPost({ request, env }) {
@@ -57,8 +58,14 @@ export async function onRequestPost({ request, env }) {
     attribution: data.attribution,
   });
 
+  if (result.conversion) {
+    // One countable line per genuine conversion, with no personal data.
+    const a = attributionFields(data.attribution);
+    console.log(JSON.stringify({ event: "signup_conversion", type: result.conversion, new_to_network: !!result.new, market: result.market, utm_source: a.signup_utm_source, utm_medium: a.signup_utm_medium, utm_campaign: a.signup_utm_campaign }));
+  }
+
   if (!isJson) return back(result.ok ? result.status : result.reason);
-  if (result.ok) return json({ ok: true, status: result.status, list: result.list, market: result.market, ...(result.new ? { new: true } : {}) });
+  if (result.ok) return json({ ok: true, status: result.status, list: result.list, market: result.market, conversion: result.conversion, new: result.new });
   switch (result.reason) {
     case "invalid":
       return json({ ok: false, error: "That doesn't look like a valid email address." }, 400);

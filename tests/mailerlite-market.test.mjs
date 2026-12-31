@@ -10,7 +10,9 @@ const ASHEVILLE_WAIT = "900000000000000001";
 const MACON_WAIT = "900000000000000002";
 
 /**
- * A small stateful MailerLite: GET /subscribers/{email}, POST /subscribers,
+ * A small stateful MailerLite: GET /subscribers/{email}, POST /subscribers (an
+ * upsert: 201 when new, else 200 and supplied fields REPLACE the old values, as
+ * documented), PUT /subscribers/{id},
  * POST /subscribers/{id}/groups/{group}. Records every call.
  */
 function fakeMailerLite(seed = []) {
@@ -28,9 +30,21 @@ function fakeMailerLite(seed = []) {
       return s ? out(200, s) : new Response('{"message":"Not found"}', { status: 404 });
     }
     if (method === "POST" && u.pathname === "/api/subscribers") {
+      const old = subs.get(body.email);
+      if (old) {
+        Object.assign(old.fields, body.fields);
+        for (const id of body.groups) if (!old.groups.some((g) => g.id === id)) old.groups.push({ id });
+        return out(200, old);
+      }
       const s = { id: String(2000 + subs.size), email: body.email, status: "active", fields: body.fields ?? {}, groups: body.groups.map((id) => ({ id })) };
       subs.set(body.email, s);
       return out(201, s);
+    }
+    if (method === "PUT" && (m = u.pathname.match(/^\/api\/subscribers\/(\d+)$/))) {
+      const s = [...subs.values()].find((x) => x.id === m[1]);
+      Object.assign(s.fields, body.fields);
+      if (body.groups) s.groups = body.groups.map((id) => ({ id }));
+      return out(200, s);
     }
     if (method === "POST" && (m = u.pathname.match(/^\/api\/subscribers\/(\d+)\/groups\/(\d+)$/))) {
       const s = [...subs.values()].find((x) => x.id === m[1]);
@@ -51,10 +65,12 @@ const env = {
 test("new subscriber, no market → Daytona group, first-touch source and market", async () => {
   const ml = fakeMailerLite();
   const r = await subscribeToNewsletter(env, "New@B.co", { source: "events-feed" });
-  assert.deepEqual(r, { ok: true, new: true, status: "created", list: "newsletter", market: "daytona" });
-  const create = ml.writes()[0];
+  assert.deepEqual(r, { ok: true, new: true, conversion: "new_subscriber", status: "created", list: "newsletter", market: "daytona" });
+  const [create, put] = ml.writes();
   assert.deepEqual(create.body.groups, [DEFAULT_GROUP_ID]);
-  assert.deepEqual(create.body.fields, { signup_source: "events-feed", signup_market: "daytona" });
+  assert.equal(create.body.fields, undefined, "never on the upsert, which could overwrite");
+  assert.deepEqual(Object.keys(put.body), ["fields"], "groups and status are left alone");
+  assert.deepEqual(put.body.fields, { signup_source: "events-feed", signup_market: "daytona" });
   assert.ok(create.body.opted_in_at);
   assert.equal(create.body.status, undefined, "status is never sent");
 });
@@ -64,14 +80,14 @@ test("original acquisition source is preserved on a later sign-up", async () => 
   await subscribeToNewsletter(env, "a@b.co", { source: "event-submit", market: "daytona" });
   const again = await subscribeToNewsletter(env, "a@b.co", { source: "subscribe-page", market: "daytona" });
   assert.equal(again.status, "existing");
-  assert.equal(ml.writes().length, 1, "the second sign-up writes nothing");
+  assert.equal(ml.writes().length, 2, "the second sign-up writes nothing");
   assert.deepEqual(ml.subs.get("a@b.co").fields, { signup_source: "event-submit", signup_market: "daytona" });
 });
 
 test("joining a second market adds a group without touching the first, or the fields", async () => {
   const ml = fakeMailerLite([{ email: "a@b.co", status: "active", fields: { signup_source: "post", signup_market: "daytona" }, groups: [{ id: DAYTONA }], opted_in_at: "2026-01-01 00:00:00" }]);
   const r = await subscribeToNewsletter(env, "a@b.co", { source: "events-feed", market: "asheville" });
-  assert.deepEqual(r, { ok: true, status: "waitlisted", list: "waitlist", market: "asheville" });
+  assert.deepEqual(r, { ok: true, conversion: "waitlist", status: "waitlisted", list: "waitlist", market: "asheville" });
   const [add] = ml.writes();
   assert.equal(add.path, `/api/subscribers/1000/groups/${ASHEVILLE_WAIT}`);
   assert.equal(add.body, undefined, "the group-assign call carries no fields, status or consent data");
@@ -85,7 +101,7 @@ test("each unlaunched city has its own waitlist; a new subscriber lands there", 
   const ml = fakeMailerLite();
   assert.equal((await subscribeToNewsletter(env, "x@b.co", { market: "macon", source: "events-feed" })).status, "waitlisted");
   assert.deepEqual(ml.writes()[0].body.groups, [MACON_WAIT]);
-  assert.deepEqual(ml.writes()[0].body.fields, { signup_source: "events-feed", signup_market: "macon" });
+  assert.deepEqual(ml.subs.get("x@b.co").fields, { signup_source: "events-feed", signup_market: "macon" });
 });
 
 test("a city with no newsletter and no waitlist group is refused, with no call", async () => {
@@ -120,13 +136,62 @@ test("source labels: one rule, malformed labels become 'unknown'", async () => {
   assert.equal(normalizeSource(""), "unknown");
   const ml = fakeMailerLite();
   await subscribeToNewsletter(env, "a@b.co", { source: "Robert'); DROP" });
-  assert.equal(ml.writes()[0].body.fields.signup_source, "unknown");
+  assert.equal(ml.subs.get("a@b.co").fields.signup_source, "unknown");
 });
 
 test("fields are only written when enabled", async () => {
   const ml = fakeMailerLite();
   await subscribeToNewsletter({ MAILERLITE_API_KEY: "k" }, "a@b.co", { source: "post" });
+  assert.equal(ml.writes().length, 1);
   assert.equal(ml.writes()[0].body.fields, undefined);
+});
+
+test("simultaneous sign-ups: the first source is kept and only one counts", async () => {
+  for (const order of [[0, 1], [1, 0]]) {
+    const ml = fakeMailerLite();
+    const real = globalThis.fetch;
+    // Hold both lookups until both have answered 404, then let the creates land in the given order.
+    let looked = 0, open;
+    const both = new Promise((r) => (open = r));
+    let n = 0;
+    globalThis.fetch = async (url, init = {}) => {
+      if (!init.method) { const res = await real(url, init); if (++looked === 2) open(); await both; return res; }
+      if (init.method === "POST") await new Promise((r) => setTimeout(r, 15 * order[n++]));
+      if (init.method === "PUT") await new Promise((r) => setTimeout(r, 40)); // the field write lands last
+      return real(url, init);
+    };
+    const src = ["facebook", "instagram"];
+    const res = await Promise.all(src.map((s) => subscribeToNewsletter(env, "a@b.co", { source: "subscribe-page", attribution: { source: s, landing: `/${s}/` } })));
+    const winner = order.indexOf(0);
+    assert.deepEqual(res.map((r) => r.conversion), winner === 0 ? ["new_subscriber", undefined] : [undefined, "new_subscriber"]);
+    assert.ok(res.every((r) => r.ok), "both readers see success");
+    const { fields, groups } = ml.subs.get("a@b.co");
+    assert.equal(fields.signup_utm_source, src[winner]);
+    assert.equal(fields.signup_landing, `/${src[winner]}/`, "never a mix of two visits");
+    assert.deepEqual(groups, [{ id: DEFAULT_GROUP_ID }]);
+  }
+});
+
+test("conversion types: new subscriber, new market, waitlist, and nothing on a repeat", async () => {
+  const ml = fakeMailerLite([{ email: "old@b.co", status: "active", groups: [{ id: ASHEVILLE_WAIT }] }]);
+  const kind = async (email, market) => { const r = await subscribeToNewsletter(env, email, { market }); return [r.conversion, r.new]; };
+  assert.deepEqual(await kind("new@b.co", "daytona"), ["new_subscriber", true]);
+  assert.deepEqual(await kind("new@b.co", "daytona"), [undefined, undefined]);
+  assert.deepEqual(await kind("old@b.co", "daytona"), ["new_market", undefined]);
+  assert.deepEqual(await kind("old@b.co", "asheville"), [undefined, undefined], "already waiting");
+  assert.deepEqual(await kind("new@b.co", "macon"), ["waitlist", undefined], "an existing subscriber");
+  assert.deepEqual(await kind("fresh@b.co", "macon"), ["waitlist", true], "a newcomer");
+  assert.deepEqual(ml.subs.get("old@b.co").groups.map((g) => g.id), [ASHEVILLE_WAIT, DAYTONA], "memberships only grow");
+});
+
+test("a failed source write is retried once and never fails the sign-up", async () => {
+  const ml = fakeMailerLite();
+  const real = globalThis.fetch;
+  let puts = 0;
+  globalThis.fetch = async (url, init = {}) => (init.method === "PUT" && ++puts ? new Response("down", { status: 500 }) : real(url, init));
+  const r = await subscribeToNewsletter(env, "a@b.co", { source: "post" });
+  assert.deepEqual([r.ok, r.conversion, puts], [true, "new_subscriber", 2]);
+  assert.equal(ml.subs.size, 1);
 });
 
 test("waitlist config parsing ignores malformed entries", () => {

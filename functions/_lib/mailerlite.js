@@ -19,12 +19,15 @@
  *   MAILERLITE_SIGNUP_FIELDS (optional, "1" to enable) — writes the custom
  *                        fields in SIGNUP_FIELDS when a NEW subscriber is
  *                        created. Create every one as a text field in
- *                        MailerLite (Subscribers → Fields) BEFORE enabling.
+ *                        MailerLite BEFORE enabling (docs/signup-tracking.md);
+ *                        MailerLite silently ignores fields it doesn't know.
  *
  * What a sign-up may change, and what it never touches:
  *   - A new address is created in the market's group (newsletter or
- *     waitlist), with opted_in_at/optin_ip and, if enabled, the first-touch
- *     signup_source/signup_market. Those fields are never written again.
+ *     waitlist), with opted_in_at/optin_ip. If enabled, the first-touch
+ *     SIGNUP_FIELDS follow in a second call, made only by the request
+ *     MailerLite answered 201 (created). A simultaneous request gets 200 and
+ *     writes no fields, so it can't overwrite them. Never written again.
  *   - An existing ACTIVE subscriber is only ADDED to the market's group
  *     (POST /subscribers/{id}/groups/{group}). Other groups, fields, status
  *     and opted_in_at are left as they are, so joining a second market never
@@ -112,8 +115,12 @@ export function groupFor(env, market) {
  * Returns { ok: true, status: "created" | "existing" | "waitlisted", list, market } or
  *         { ok: false, reason: "not_configured" | "invalid" | "market_unavailable" | "unsubscribed" | "unconfirmed" | "rejected" | "error", detail? }.
  *   created    — new subscriber, or an existing one newly added to this market
- *   new:true   — only on "created"/"waitlisted" when the address was not in
- *                MailerLite at all: the one signal to count as a conversion
+ *   conversion — what to count, or absent when nothing new happened:
+ *                "new_subscriber"  first time in the network, newsletter list
+ *                "new_market"      existing subscriber joining another market
+ *                "waitlist"        joined a market's waitlist
+ *   new:true   — the address was not in MailerLite at all (tells a waitlist
+ *                sign-up by a newcomer from one by an existing subscriber)
  *   existing   — already in this market's group; nothing changed
  *   waitlisted — added to (or already on) the market's waitlist
  * ok:true means MailerLite reports the subscriber active and in the group.
@@ -129,9 +136,10 @@ export async function subscribeToNewsletter(env, rawEmail, { ip, source, market,
   if (!env.MAILERLITE_API_KEY) return { ok: false, reason: "not_configured" };
   const label = normalizeSource(source);
   const { group, list } = target;
-  const done = (fresh, isNew = false) => ({
+  const done = (fresh, isNew = false, counts = fresh) => ({
     ok: true,
     ...(isNew ? { new: true } : {}),
+    ...(counts ? { conversion: list === "waitlist" ? "waitlist" : isNew ? "new_subscriber" : "new_market" } : {}),
     status: list === "waitlist" ? "waitlisted" : fresh ? "created" : "existing",
     list,
     market: slug || "daytona",
@@ -176,16 +184,18 @@ export async function subscribeToNewsletter(env, rawEmail, { ip, source, market,
   async function create() {
     const body = { email, groups: [group], opted_in_at: mlTimestamp(new Date()) };
     if (ip) body.optin_ip = ip;
-    if (env.MAILERLITE_SIGNUP_FIELDS === "1") {
-      body.fields = { ...attributionFields(attribution), signup_source: label, signup_market: slug || "daytona" };
-    }
     const res = await call(`/subscribers`, { method: "POST", body: JSON.stringify(body) });
     const text = await res.text().catch(() => "");
     if (res.status === 200 || res.status === 201) {
       let sub = null;
       try { sub = JSON.parse(text)?.data ?? null; } catch {}
       const inGroup = !Array.isArray(sub?.groups) || sub.groups.some((g) => String(g.id) === group);
-      if (sub?.status === "active" && inGroup) return done(true, res.status === 201); // 200 = a parallel request created it first
+      if (sub?.status === "active" && inGroup) {
+        // 200 = a simultaneous request created it first: that one counts and writes the fields.
+        const isNew = res.status === 201;
+        if (isNew) await saveFirstTouch(sub.id);
+        return done(true, isNew, isNew);
+      }
       console.warn(`[mailerlite] create ${res.status} but status=${sub?.status} inGroup=${inGroup} (${label})`);
       return { ok: false, reason: sub?.status === "unsubscribed" ? "unsubscribed" : "rejected", detail: res.status };
     }
@@ -194,6 +204,23 @@ export async function subscribeToNewsletter(env, rawEmail, { ip, source, market,
     // re-import those, by design), typo'd domain, role account, etc.
     if (res.status === 422) return { ok: false, reason: /unsubscribed/i.test(text) ? "unsubscribed" : "rejected", detail: 422 };
     return { ok: false, reason: "error", detail: res.status };
+  }
+
+  /** Fields only: leaving out groups and status keeps them as they are. A failure never fails the sign-up. */
+  async function saveFirstTouch(id) {
+    if (env.MAILERLITE_SIGNUP_FIELDS !== "1" || !id) return;
+    const body = JSON.stringify({ fields: { ...attributionFields(attribution), signup_source: label, signup_market: slug || "daytona" } });
+    let last;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await call(`/subscribers/${encodeURIComponent(id)}`, { method: "PUT", body });
+        if (res.ok) return;
+        last = res.status;
+      } catch (err) {
+        last = err?.message ?? err;
+      }
+    }
+    console.warn(`[mailerlite] sign-up source not saved: ${last} (${label})`);
   }
 }
 

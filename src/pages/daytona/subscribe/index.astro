@@ -147,8 +147,8 @@ const PERKS = [
         .then(function (d) {
           if (d && d.ok) {
             showDone(d.status);
-            // A genuine new subscriber, confirmed by MailerLite. Analytics may listen for this; nothing does yet.
-            if (d.new === true) window.dispatchEvent(new CustomEvent("godo:signup", { detail: { market: d.market, source: source || "subscribe-page" } }));
+            // Confirmed by MailerLite: new_subscriber, new_market or waitlist. Analytics may listen for this; nothing does yet.
+            if (d.conversion) window.dispatchEvent(new CustomEvent("godo:signup", { detail: { type: d.conversion, newToNetwork: d.new === true, market: d.market, source: source || "subscribe-page" } }));
           } else showError((d && d.error) || ERRORS.error);
         })
         .catch(function () { showError("Couldn't reach the server. Check your connection and try again."); })
