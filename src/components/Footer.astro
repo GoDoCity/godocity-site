@@ -3,7 +3,7 @@
  * Footer should ONLY render in the true page footer.
  * If you see this at the top, Footer is being rendered somewhere else (Header or post template).
  */
-import { getShortName } from "../lib/cityConfigs.js";
+import { getShortName, getNewsletterGroupId } from "../lib/cityConfigs.js";
 
 const year = new Date().getFullYear();
 
@@ -18,6 +18,7 @@ const siteName = Astro.props?.title ?? (rawBase ? `GoDo${getShortName(rawBase)}`
     <div class="footerCols">
       <div class="footerCol">
         <div class="footerHead">Resources</div>
+        {getNewsletterGroupId(cityBase.slice(1)) && <a class="footerLink" href={`${cityBase}/subscribe/`}>Newsletter</a>}
         <a class="footerLink" href={`${cityBase}/advertise/`}>Advertise</a>
         <a class="footerLink" href={`${cityBase}/topics/`}>Topics</a>
         <a class="footerLink" href={`${cityBase}/events/`}>Events</a>

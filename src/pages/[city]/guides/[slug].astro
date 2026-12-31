@@ -237,8 +237,8 @@ const CK_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
               <em>Good News <strong>{getShortName(city)}!</strong></em>
             </div>
             <div class="nlBoxSub">Join GoDo{getShortName(city)} for the daily brief on local news, fresh openings, and must-see events.</div>
-            <form class="nlForm" action={`/${city}/subscribe/`} method="get">
-              <input class="nlInput" type="email" name="email"
+            <form class="nlForm" action={`/${city}/subscribe/`} method="get" data-signup="guide">
+              <input class="nlInput" type="email" aria-label="Email address"
                 placeholder="your@email.com" required autocomplete="email" />
               <button class="nlSubmit" type="submit">SIGN UP</button>
             </form>
@@ -461,8 +461,8 @@ const CK_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
             <em>Good News <strong>{city.charAt(0).toUpperCase() + city.slice(1)}!</strong></em>
           </div>
           <div class="nlBoxSub">Get the best local stories delivered free to your inbox every morning.</div>
-          <form class="nlForm" action={`/${city}/subscribe/`} method="get">
-            <input class="nlInput" type="email" name="email"
+          <form class="nlForm" action={`/${city}/subscribe/`} method="get" data-signup="guide">
+            <input class="nlInput" type="email" aria-label="Email address"
               placeholder="your@email.com" required autocomplete="email" />
             <button class="nlSubmit" type="submit">SIGN UP</button>
           </form>

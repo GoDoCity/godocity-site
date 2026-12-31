@@ -317,8 +317,8 @@ try {
           <div class="moduleCard newsletterCard">
             <div class="moduleTitle nlHeroTitle">Good News {getShortName(city)}!</div>
             <div class="moduleSubtext">Join GoDo{getShortName(city)} for the daily brief on local news, fresh openings, and must-see events.</div>
-            <form class="newsletterForm" action={`/${city}/subscribe/`} method="get">
-              <input class="newsletterInput" type="email" name="email" placeholder="Enter your email address" aria-label="Email address" />
+            <form class="newsletterForm" action={`/${city}/subscribe/`} method="get" data-signup="topic-page">
+              <input class="newsletterInput" type="email" placeholder="Enter your email address" aria-label="Email address" />
               <button class="newsletterButton" type="submit">SIGN UP</button>
             </form>
             <div class="moduleFineprint">100% free. Unsubscribe anytime.</div>

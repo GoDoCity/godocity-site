@@ -28,6 +28,15 @@ export const CITY_CONFIGS = {
     brand1: "#0077be",
     /** Hero photo for /[city]/vibe/ (under /public). Omit to use DEFAULT_VIBE_HERO (vibeBoard.js). */
     vibeHeroImage: "/images/vibe-cafe-hero.webp",
+    /**
+     * MailerLite group that receives this market's newsletter sign-ups
+     * (functions/_lib/mailerlite.js). "GoDoDaytona Subscribers" — the group the
+     * M/W/F edition is sent to. Omit on a market whose newsletter hasn't
+     * launched: its sign-ups are then refused, never added to another city.
+     */
+    newsletterGroupId: "204602202213320428",
+    /** Edition days and send time shown to readers (src/lib/newsletterSchedule.js). */
+    newsletterSchedule: { days: ["mon", "wed", "thu", "fri", "sat"], sendTime: "6:15 AM" },
     /** Vibe Board moderation contact. Omit to use DEFAULT_VIBE_CONTACT (vibeBoard.js). */
     contactEmail: "daytona@godocity.com",
     /** Vibe Check question — reused as the sidebar poll question */
@@ -251,6 +260,17 @@ export function getVibeCheck(slug) {
     question: vc.question ?? cfg?.vibeCheckText ?? "What's the vibe this week?",
     options: vc.options.map((o) => ({ label: String(o) })),
   };
+}
+
+/**
+ * MailerLite group id for a market's newsletter, or null when that market has
+ * no newsletter yet.
+ * @param {string} slug
+ * @returns {string | null}
+ */
+export function getNewsletterGroupId(slug) {
+  const id = getCityConfig(slug)?.newsletterGroupId;
+  return id ? String(id) : null;
 }
 
 /**

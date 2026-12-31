@@ -91,8 +91,8 @@ const hasEvents      = hasFeaturedAds || eventList.length > 0;
     <div class="nlBox">
       <div class="nlBoxHead"><em>Good News <strong>{cityCap}!</strong></em></div>
       <div class="nlBoxSub">Join GoDo{cityCap} for the daily brief on local news, fresh openings, and must-see events.</div>
-      <form class="nlForm" action={`/${city}/subscribe/`} method="get">
-        <input class="nlInput" type="email" name="email"
+      <form class="nlForm" action={`/${city}/subscribe/`} method="get" data-signup="article-sidebar">
+        <input class="nlInput" type="email" aria-label="Email address"
           placeholder="your@email.com" required autocomplete="email" />
         <button class="nlSubmit" type="submit">SIGN UP</button>
       </form>
