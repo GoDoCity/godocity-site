@@ -2,6 +2,8 @@ backend:
   name: github
   repo: GoDoCity/godocity-site
   branch: main
+  # Unpublished work editors may open with /admin/?branch=<name>. /admin/ alone always opens main.
+  other_branches: ["content/jan1-weekend"]
   base_url: https://sveltia-cms-auth.yellowcabking.workers.dev
 
 media_folder: "public/images"
