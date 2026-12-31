@@ -4,12 +4,12 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { getThemeForCity } from "../lib/cityConfigs.js";
 
-const { title, subtitle, cityBase, description, image, article } = Astro.props;
+const { title, subtitle, cityBase, seoTitle, description, image, article } = Astro.props;
 
 /* Link-preview tags (Facebook, Messages, X), only for pages that pass `article`.
    description / image / article are the same props as PR 549's SeoHead, which
    replaces this block: when merging 549, take its side of this file and of
-   daytona/posts/[...slug].astro. Always the public godocity.com address. */
+   daytona/posts/[...slug].astro, then carry seoTitle over. Always the public godocity.com address. */
 const SITE = "https://godocity.com";
 const shareUrl = `${SITE}${Astro.url.pathname.replace(/\/?$/, "/")}`;
 const shareImage = image ? encodeURI(decodeURI(new URL(image, SITE).toString())) : null;
@@ -25,7 +25,7 @@ const theme = getThemeForCity(cityBase);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@400;700;900&family=Neonderthaw&family=Yellowtail&family=Monoton&family=Roboto:wght@400;900&family=Roboto+Condensed:wght@400;900&display=swap" rel="stylesheet" />
-    <title>{title}</title>
+    <title>{seoTitle?.trim() || title}</title>
     <meta name="description" content={description || (subtitle ?? "GoDoCity – multi-city local content platform")} />
     {article && (
       <>

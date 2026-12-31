@@ -39,6 +39,8 @@ const posts = defineCollection({
     featured:    z.boolean().optional(),
     // Newsletter only: last edition date this article may lead (see godoevents-site lead.ts). The website ignores it.
     relevantUntil: z.preprocess((v) => (v === "" || v === null ? undefined : v), z.coerce.date().optional()),
+    /** Browser-tab and search title; the headline (title) is used when blank. */
+    seoTitle: z.string().nullish(),
     showTableOfContents: z.boolean().default(true),
     map_locations: z.array(z.object({
       label:   z.string(),
