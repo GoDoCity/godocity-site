@@ -1,5 +1,6 @@
 ---
-title: "Ring in 2027: Your Ultimate Greater Daytona Beach New Year's Eve Guide"
+title: "Still Looking for New Year's Eve Plans? Your Updated Greater Daytona Beach Guide to Ringing in 2027"
+seoTitle: "New Year's Eve 2027 in Daytona Beach: Last-Minute Event Guide"
 pubDate: 2026-12-31
 author: Charles King
 category: Events
@@ -12,7 +13,7 @@ tags:
   - Dining
   - Live Music
   - Family Activities
-description: From fireworks over the Atlantic and a midnight surfboard drop to waterfront dining, live music and celebrations for those who can't quite make it to midnight, here's where to spend the final hours of 2026.
+description: "Still looking for New Year's Eve plans? Explore updated celebrations across Greater Daytona Beach, including fireworks, free events, live music, dining, ticket availability and safe-ride options."
 thumbnail: /images/july-4-2017-4.jpg
 imageDisplay: ''
 heroImage: /images/hammock-nye-2027.webp
