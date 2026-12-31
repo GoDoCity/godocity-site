@@ -20,8 +20,8 @@ tags:
   - Flagler Beach
   - West Volusia
 description: "Explore Greater Daytona Beach Jan. 1–3, 2027, with food festivals, live music, First Day hikes, art walks, family outings and the final holiday lights."
-thumbnail: /images/jan1-2027-daytona-beach-shoreline.jpg
-heroImage: /images/jan1-2027-daytona-beach-shoreline.jpg
+thumbnail: /images/jan1-2027-ponce-inlet-lighthouse-hero.jpg
+heroImage: /images/jan1-2027-ponce-inlet-lighthouse-hero.jpg
 imageDisplay: fill
 city: daytona
 featured: true
@@ -29,7 +29,7 @@ relevantUntil: 2027-01-03
 showTableOfContents: true
 ---
 
-*Daytona Beach shoreline (file photo). Photo: [Yinan Chen / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gfp-florida-daytona-beach-the-beach.jpg), public domain.*
+*Ponce Inlet Lighthouse and its historic grounds (2020 file photo, cropped and resized). Photo: [NathanKenn / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ponce-de-Leon-Lighthouse_NathanKennPhoto.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
 
 There’s something refreshing about turning the calendar to January in Greater Daytona Beach. The holiday crowds are beginning to wind down, there’s a full three-day weekend ahead, and you don’t have to travel far to find a new adventure.
 
@@ -275,6 +275,8 @@ Wind down the weekend downtown with an open jam session at Cristy B’s Comedy C
 - **More information:** [Cristy B’s upcoming events](https://tickets.bestofdaytona.com/organizations/cristy-b)
 
 ## A few more ways to enjoy the weekend
+
+<figure><img src="/images/jan1-2027-daytona-beach-shoreline.jpg" alt="Daytona Beach shoreline with beach chairs, ocean and hotels"><figcaption>Daytona Beach shoreline (file photo). Photo: <a href="https://commons.wikimedia.org/wiki/File:Gfp-florida-daytona-beach-the-beach.jpg">Yinan Chen / Wikimedia Commons</a>, public domain.</figcaption></figure>
 
 Not everything needs to be an organized event. Head to the beach for an early morning shoreline walk, spend an afternoon exploring downtown DeLand, take a scenic drive along the Ormond Beach riverfront and the Loop, or pack a picnic and make time for a favorite outdoor spot. Check any individual park or business hours before making a special trip on New Year’s Day.
 
