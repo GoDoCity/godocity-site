@@ -20,12 +20,16 @@ tags:
   - Flagler Beach
   - West Volusia
 description: "Explore Greater Daytona Beach Jan. 1–3, 2027, with food festivals, live music, First Day hikes, art walks, family outings and the final holiday lights."
+thumbnail: /images/jan1-2027-daytona-beach-shoreline.jpg
+heroImage: /images/jan1-2027-daytona-beach-shoreline.jpg
 imageDisplay: fill
 city: daytona
 featured: true
 relevantUntil: 2027-01-03
 showTableOfContents: true
 ---
+
+*Daytona Beach shoreline (file photo). Photo: [Yinan Chen / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gfp-florida-daytona-beach-the-beach.jpg), public domain.*
 
 There’s something refreshing about turning the calendar to January in Greater Daytona Beach. The holiday crowds are beginning to wind down, there’s a full three-day weekend ahead, and you don’t have to travel far to find a new adventure.
 
@@ -45,6 +49,8 @@ Come hungry. The traveling FoodeesFest brings more than 40 food and beverage ven
 - **More information:** [FoodeesFest](https://www.foodeesfest.com/event/daytona-beach-fl-2027)
 
 ### Ponce Inlet Lighthouse & Museum — Ponce Inlet
+
+<figure><img src="/images/jan1-2027-ponce-inlet-lighthouse.jpg" alt="Red brick Ponce Inlet Lighthouse viewed from the museum grounds {original}"><figcaption>Ponce Inlet Lighthouse (file photo). Photo: <a href="https://commons.wikimedia.org/wiki/File:Ponce_Inlet_Lighthouse_02.jpg">ErgoSum88 / Wikimedia Commons</a>, public domain.</figcaption></figure>
 
 Start the year with a fresh perspective at one of our area’s most recognizable landmarks. Explore the historic keeper’s buildings and maritime exhibits, and, if you’re up for the climb, head up Florida’s tallest lighthouse.
 
@@ -106,6 +112,8 @@ Trade the New Year’s Day couch for a walk through Tomoka State Park. Rangers a
 
 ### First Day Hikes and manatee viewing — Orange City
 
+<figure><img src="/images/jan1-2027-blue-spring-manatees.jpg" alt="A group of manatees swimming in Blue Spring State Park {original}"><figcaption>Manatees gathering at Blue Spring State Park in February 2004. Sightings depend on conditions. Photo: <a href="https://commons.wikimedia.org/wiki/File:Manatees_in_Blue_Spring2.jpg">Mwanner / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption></figure>
+
 Winter is one of the most rewarding times to visit Blue Spring State Park. Manatees often seek out the spring’s warmer waters during cold weather, and four guided walks along the spring boardwalk on New Year’s Day offer a chance to learn more about the park’s wildlife. Manatee sightings depend on conditions and are never guaranteed.
 
 - **When:** Guided walks begin at 9 a.m., 11 a.m., 1 p.m. and 3 p.m.; the park opens at 8 a.m.
@@ -165,6 +173,8 @@ Keep the first evening of the year going with a pair of live music listings on t
 ## Saturday, January 2 — Art, markets and live entertainment
 
 ### First Saturday on Canal Street — New Smyrna Beach
+
+<figure><img src="/images/jan1-2027-new-smyrna-canal-street.jpg" alt="Historic downtown storefronts looking south on Sams Avenue toward Canal Street"><figcaption>Looking toward Canal Street in historic New Smyrna Beach (2009 file photo, resized). Photo: <a href="https://commons.wikimedia.org/wiki/File:New_Smyrna_Hist_Dist_street01.jpg">Ebyabe / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>.</figcaption></figure>
 
 One of the best ways to spend the first Saturday of the year is to park, walk and explore historic downtown New Smyrna Beach. From morning produce stalls to an afternoon artisan stroll and evening gallery visits, Canal Street offers enough to build a full day around.
 
@@ -245,6 +255,8 @@ Get to know some of the wildlife that makes our coastal community special. The M
 - **More information:** [Hours and admission](https://www.marinesciencecenter.com/visit/hours-admission.stml)
 
 ### Dunlawton Sugar Mill Gardens — Port Orange
+
+<figure><img src="/images/jan1-2027-sugar-mill-gardens.jpg" alt="Entrance gates and wooded path at Dunlawton Sugar Mill Gardens"><figcaption>The entrance to Dunlawton Sugar Mill Gardens (2009 file photo, resized). Photo: <a href="https://commons.wikimedia.org/wiki/File:Port_Orange_Sugar_Mill_Ruins_Gardens_entr01.jpg">Ebyabe / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>.</figcaption></figure>
 
 Tucked away off Old Sugar Mill Road, this quiet botanical garden combines shady paths, the remains of a historic sugar factory and the quirky concrete dinosaurs left behind by a former roadside attraction. It is a wonderful way to introduce children to local history while enjoying some time outdoors.
 
