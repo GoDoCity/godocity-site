@@ -84,11 +84,11 @@ const emoji = topicEmoji[topic] ?? "📖";
               <em>Good News <strong>{getShortName(cityBase)}!</strong></em>
             </div>
             <div class="gl-nl-sub">Join GoDo{getShortName(cityBase)} for the daily brief on local news, fresh openings, and must-see events.</div>
-            <form class="gl-nl-form" action={`/${cityBase}/subscribe/`} method="get">
+            <form class="gl-nl-form" action={`/${cityBase}/subscribe/`} method="get" data-signup="guide">
               <input
                 class="gl-nl-input"
-                type="email"
-                name="email"
+                type="email" aria-label="Email address"
+               
                 placeholder="your@email.com"
                 required
                 autocomplete="email"

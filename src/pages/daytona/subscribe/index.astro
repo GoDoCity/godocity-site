@@ -2,9 +2,9 @@
 /**
  * /daytona/subscribe/ — GoDoDaytona newsletter sign-up (MailerLite).
  *
- * Every "Sign up" form on the site GETs here with ?email=. This page is
- * static, so the email is handled client-side: the field is prefilled and the
- * script POSTs it to /api/subscribe (functions/api/subscribe.js), which holds
+ * Every sign-up box on the site hands its address here through sessionStorage
+ * (public/js/signup.js; old ?email= links still work). This page is static, so
+ * the script prefills the field and POSTs it to /api/subscribe (functions/api/subscribe.js), which holds
  * the MailerLite key server-side. A bare GET never subscribes anyone — only
  * the page script (which link scanners don't run) or a form submit does.
  * The email is then stripped from the address bar.
@@ -13,6 +13,12 @@
  * with ?status=created|existing|invalid|rejected|not_configured|error.
  */
 import Base from "../../../layouts/Base.astro";
+import { getCityConfig } from "../../../lib/cityConfigs.js";
+import { daysPhrase } from "../../../lib/newsletterSchedule.js";
+
+const MARKET = "daytona";
+const { days, sendTime } = getCityConfig(MARKET).newsletterSchedule;
+const nextEdition = `${sendTime} on the next edition day (${daysPhrase(days)})`;
 
 const PERKS = [
   { title: "Local news that matters", body: "The Daytona-area stories worth your morning, summed up so you can read them in minutes." },
@@ -24,7 +30,7 @@ const PERKS = [
 
 <Base
   title="Subscribe — GoDoDaytona"
-  subtitle="Get the free GoDoDaytona newsletter: Daytona news, events and weather in your inbox five mornings a week: Monday and Wednesday through Saturday."
+  subtitle={`Get the free GoDoDaytona newsletter: Daytona news, events and weather in your inbox every ${daysPhrase(days)}.`}
   cityBase="daytona"
 >
   <section class="section">
@@ -34,13 +40,14 @@ const PERKS = [
           <p class="sbKicker">GoDo Daytona / Newsletter</p>
           <h1 class="sbTitle">Good News, Daytona.</h1>
           <p class="sbLede">
-            The free GoDoDaytona newsletter lands in your inbox at <strong>6:15 AM every Monday and Wednesday through Saturday</strong>:
+            The free GoDoDaytona newsletter lands in your inbox at <strong>{sendTime} every {daysPhrase(days)}</strong>:
             the local stories, events and forecast for Daytona Beach, Ormond Beach, Port Orange, New Smyrna and the rest of the 386.
           </p>
         </div>
 
         <div class="sbCard" id="sbCard">
-          <form class="sbForm" id="sbForm" action="/api/subscribe" method="post" novalidate>
+          <form class="sbForm" id="sbForm" action="/api/subscribe" method="post" data-market={MARKET} data-next={nextEdition} novalidate>
+            <input type="hidden" name="market" value={MARKET} />
             <label class="sbLabel" for="sbEmail">Your email address</label>
             <div class="sbRow">
               <input
@@ -51,6 +58,7 @@ const PERKS = [
                 autocomplete="email"
                 inputmode="email"
                 placeholder="you@example.com"
+                aria-describedby="sbMsg"
                 required
               />
               <button class="sbBtn" id="sbBtn" type="submit">Sign up free</button>
@@ -65,7 +73,7 @@ const PERKS = [
           <div class="sbDone" id="sbDone" hidden>
             <p class="sbDoneIcon" aria-hidden="true">✓</p>
             <h2 class="sbDoneTitle" id="sbDoneTitle" tabindex="-1">You're in!</h2>
-            <p class="sbDoneBody" id="sbDoneBody">Look for your first GoDoDaytona at 6:15 AM on the next Monday, Wednesday or Friday.</p>
+            <p class="sbDoneBody" id="sbDoneBody">Look for your first GoDoDaytona at {nextEdition}.</p>
             <p class="sbDoneTip">Tip: add <strong>daytona@godocity.com</strong> to your contacts so we don't land in spam.</p>
             <a class="sbDoneLink" href="/daytona/">Back to GoDoDaytona →</a>
           </div>
@@ -85,7 +93,7 @@ const PERKS = [
   </section>
 
   <script is:inline>
-  (function () {
+  document.addEventListener("DOMContentLoaded", function () { // after /js/signup.js (defer)
     var form = document.getElementById("sbForm");
     var input = document.getElementById("sbEmail");
     var btn = document.getElementById("sbBtn");
@@ -113,7 +121,7 @@ const PERKS = [
     function showDone(status) {
       if (status === "existing") {
         doneTitle.textContent = "You're already on the list";
-        doneBody.textContent = "That address is already subscribed. Your next GoDoDaytona arrives at 6:15 AM on the next Monday, Wednesday or Friday.";
+        doneBody.textContent = "That address is already subscribed. Your next GoDoDaytona arrives at " + form.dataset.next + ".";
       }
       input.value = "";
       input.removeAttribute("aria-invalid");
@@ -122,7 +130,7 @@ const PERKS = [
       doneTitle.focus();
     }
 
-    function submit(email) {
+    function submit(email, source) {
       email = (email || "").trim();
       if (!EMAIL_RE.test(email)) { showError(ERRORS.invalid); input.focus(); return; }
       btn.disabled = true;
@@ -133,12 +141,15 @@ const PERKS = [
       fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email, nl_hp: form.nl_hp.value, source: "subscribe-page" }),
+        body: JSON.stringify({ email: email, nl_hp: form.nl_hp.value, source: source || "subscribe-page", market: form.dataset.market, attribution: window.godoSignup ? window.godoSignup.attribution() : undefined }),
       })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (d) {
-          if (d && d.ok) showDone(d.status);
-          else showError((d && d.error) || ERRORS.error);
+          if (d && d.ok) {
+            showDone(d.status);
+            // Confirmed by MailerLite: new_subscriber, new_market or waitlist. Analytics may listen for this; nothing does yet.
+            if (d.conversion) window.dispatchEvent(new CustomEvent("godo:signup", { detail: { type: d.conversion, newToNetwork: d.new === true, market: d.market, source: source || "subscribe-page" } }));
+          } else showError((d && d.error) || ERRORS.error);
         })
         .catch(function () { showError("Couldn't reach the server. Check your connection and try again."); })
         .finally(function () { btn.disabled = false; btn.textContent = "Sign up free"; });
@@ -151,9 +162,10 @@ const PERKS = [
 
     // Arrivals from the site's other sign-up forms (?email=) or a no-JS post (?status=).
     var params = new URLSearchParams(location.search);
-    var incoming = params.get("email");
+    var handoff = window.godoSignup && window.godoSignup.take();
+    var incoming = (handoff && handoff.email) || params.get("email");
     var status = params.get("status");
-    if (incoming || status) {
+    if (params.get("email") || status) {
       history.replaceState(null, "", location.pathname + location.hash); // keep the address out of history
     }
     if (status === "created" || status === "existing") {
@@ -162,9 +174,9 @@ const PERKS = [
       showError(ERRORS[status] || ERRORS.error);
     } else if (incoming) {
       input.value = incoming.trim();
-      submit(incoming);
+      submit(incoming, handoff && handoff.source);
     }
-  })();
+  });
   </script>
 
   <style>
@@ -179,6 +191,7 @@ const PERKS = [
       padding: 24px; border-radius: 16px; background: var(--card-surface);
       border: 1px solid var(--card-line); border-top: 4px solid var(--brand-coral); box-shadow: var(--card-shadow);
     }
+    .sbForm[hidden] { display: none !important; } /* site-wide form styles override [hidden] */
     .sbLabel { display: block; margin: 0 0 8px; font-weight: 800; font-size: 14px; color: var(--brand-navy); }
     .sbRow { display: flex; gap: 10px; flex-wrap: wrap; }
     .sbInput {

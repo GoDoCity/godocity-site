@@ -1,9 +1,15 @@
 /**
  * functions/api/subscribe.js — newsletter sign-up.
  *
- * POST /api/subscribe   (JSON {email, source?, nl_hp?} or form-urlencoded)
- *   → 200 {ok:true, status:"created"|"existing"}  only when MailerLite reports
- *                                                  the subscriber active
+ * POST /api/subscribe   (JSON {email, source?, market?, attribution?, nl_hp?} or form-urlencoded)
+ *   market — a city slug (src/lib/cityConfigs.js); omitted = Daytona. Sent by
+ *            godoevents-site's /api/newsletter proxy for the events pages.
+ *   → 200 {ok:true, status:"created"|"existing"|"waitlisted", list, market}
+ *         only when MailerLite reports the subscriber active in the group.
+ *         plus conversion "new_subscriber" | "new_market" | "waitlist" when
+ *         something new happened, and new:true when the address was new to
+ *         MailerLite. Count only `conversion`: a honeypot hit has none.
+ *         "waitlisted" = a city whose newsletter hasn't launched (its waitlist).
  *   → 400 {ok:false, error}  invalid / refused / previously unsubscribed
  *   → 503 {ok:false, error}  MAILERLITE_API_KEY not bound in Pages env
  *   → 502 {ok:false, error}  MailerLite failed
@@ -15,7 +21,8 @@
  * then saw a success screen without being subscribed. The legacy name is no
  * longer read.
  */
-import { subscribeToNewsletter } from "../_lib/mailerlite.js";
+import { attributionFields, subscribeToNewsletter, normalizeSource } from "../_lib/mailerlite.js";
+import { getNewsletterGroupId } from "../../src/lib/cityConfigs.js";
 
 export async function onRequestPost({ request, env }) {
   let data = {};
@@ -32,7 +39,8 @@ export async function onRequestPost({ request, env }) {
   // instead of a JSON body. The email is not echoed into that URL.
   const back = (status) => {
     if (isJson) return null;
-    const url = new URL("/daytona/subscribe/", request.url);
+    const market = String(data.market || "").trim().toLowerCase();
+    const url = new URL(`/${getNewsletterGroupId(market) ? market : "daytona"}/subscribe/`, request.url);
     url.searchParams.set("status", status);
     return Response.redirect(url.toString(), 303);
   };
@@ -44,14 +52,27 @@ export async function onRequestPost({ request, env }) {
 
   const result = await subscribeToNewsletter(env, data.email, {
     ip: request.headers.get("cf-connecting-ip") || undefined,
-    source: String(data.source || "subscribe-page").slice(0, 40),
+    // Same label rule as godoevents-site's proxy; a malformed label is "unknown".
+    source: data.source ? normalizeSource(data.source) : "subscribe-page",
+    market: data.market ? String(data.market) : undefined,
+    attribution: data.attribution,
   });
 
+  if (result.conversion) {
+    // One countable line per genuine conversion, with no personal data.
+    const a = attributionFields(data.attribution);
+    console.log(JSON.stringify({ event: "signup_conversion", type: result.conversion, new_to_network: !!result.new, market: result.market, utm_source: a.signup_utm_source, utm_medium: a.signup_utm_medium, utm_campaign: a.signup_utm_campaign }));
+  }
+
   if (!isJson) return back(result.ok ? result.status : result.reason);
-  if (result.ok) return json({ ok: true, status: result.status });
+  if (result.ok) return json({ ok: true, status: result.status, list: result.list, market: result.market, conversion: result.conversion, new: result.new });
   switch (result.reason) {
     case "invalid":
       return json({ ok: false, error: "That doesn't look like a valid email address." }, 400);
+    case "market_unavailable":
+      return json({ ok: false, error: "The newsletter for that city hasn't launched yet." }, 400);
+    case "unconfirmed":
+      return json({ ok: false, error: "That address is waiting to be confirmed. Check your inbox for our confirmation email." }, 400);
     case "unsubscribed":
       return json({ ok: false, error: "That address unsubscribed earlier, so we can't re-add it automatically. Email daytona@godocity.com and we'll restore it." }, 400);
     case "rejected":

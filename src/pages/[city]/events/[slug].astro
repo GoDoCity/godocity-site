@@ -248,8 +248,8 @@ const pageUrl = Astro.url.href;
           <div class="sideNl">
             <div class="sideNlHead"><em>Good News <strong>{cityCap}!</strong></em></div>
             <div class="sideNlSub">Join GoDo{cityCap} for the daily brief on local news, fresh openings, and must-see events.</div>
-            <form class="sideNlForm" action={`/${city}/subscribe/`} method="get">
-              <input class="sideNlInput" type="email" name="email"
+            <form class="sideNlForm" action={`/${city}/subscribe/`} method="get" data-signup="event-page">
+              <input class="sideNlInput" type="email" aria-label="Email address"
                 placeholder="your@email.com" required autocomplete="email" />
               <button class="sideNlBtn" type="submit">SIGN UP</button>
             </form>
