@@ -1,0 +1,18 @@
+{
+  "edition": "2027-01-01",
+  "city": "daytona",
+  "enabled": true,
+  "placement": "lead",
+  "source_post": "new-years-weekend-greater-daytona-beach-2027",
+  "if_bumped": "move-down",
+  "allow_repeat": false,
+  "relevant_until": "2027-01-03",
+  "label": "Weekend Plans",
+  "headline": "New Year, New Adventures: Your Guide to This Weekend",
+  "intro": "Happy New Year, Greater Daytona Beach! Start 2027 with a three-day food festival, scenic First Day hikes, live music, downtown art walks, family outings and one last chance to see the holiday lights. We've rounded up things to do Friday through Sunday, including free options and what you need to know before you go.",
+  "items": [],
+  "cta_label": "Explore Your New Year's Weekend →",
+  "cta_url": "https://godocity.com/daytona/posts/new-years-weekend-greater-daytona-beach-2027/",
+  "image": "/images/jan1-2027-ponce-inlet-lighthouse-hero.jpg",
+  "photo_caption": "Ponce Inlet Lighthouse (2020 file photo, cropped). NathanKenn / Wikimedia Commons, CC BY-SA 4.0."
+}
